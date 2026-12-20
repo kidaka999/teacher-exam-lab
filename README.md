@@ -60,6 +60,16 @@ CEFR กำหนดความสามารถทางภาษาและ
 5. เลือก branch `main` และ folder `/ (root)` แล้วกด Save
 6. เปิด URL ที่ GitHub Pages แสดงให้หลังเผยแพร่
 
+## ติดตั้งและใช้งานแบบ PWA
+
+- เผยแพร่ผ่าน GitHub Pages หรือ HTTPS ก่อน (ระหว่างพัฒนาสามารถใช้ `localhost`)
+- Android: เปิดเว็บไซต์ด้วย Chrome แล้วเลือก **Install app** หรือ **Add to Home screen**
+- iPhone/iPad: เปิดด้วย Safari เลือก **Share → Add to Home Screen**
+- การใช้งาน Offline ต้องเปิดเว็บขณะออนไลน์และรอให้ Service Worker ติดตั้งก่อน การเปิดครั้งแรกขณะ Offline ยังไม่สามารถติดตั้งหรือดาวน์โหลดไฟล์แอปได้
+- ไฟล์ของแอปและคลังข้อสอบจะถูกแคชไว้ ส่วนโปรไฟล์และผลสอบยังอยู่ใน LocalStorage เดิม ไม่ถูกส่งหรือบันทึกลง Cache Storage
+- Service Worker จะรอให้แท็บที่ใช้เวอร์ชันเดิมปิดก่อนเปิดใช้งานเวอร์ชันใหม่ เพื่อหลีกเลี่ยงการผสมไฟล์คนละเวอร์ชัน เมื่อเผยแพร่การเปลี่ยนแปลงใด ๆ ใน Service Worker หรือไฟล์ที่แคช ให้เพิ่ม `cacheVersion` ใน `service-worker.js` ด้วย
+- ไฟล์ Manifest และ Service Worker ใช้ path สัมพัทธ์ จึงรองรับทั้งโดเมน root และ GitHub Project Pages เช่น `/teacher-exam-lab/`
+
 ## ข้อจำกัดสำคัญ
 
 - LocalStorage เก็บข้อมูลเฉพาะ browser profile และอุปกรณ์นั้น
@@ -75,11 +85,19 @@ CEFR กำหนดความสามารถทางภาษาและ
 ```text
 teacher-exam-lab-v0.3/
 ├── index.html
+├── manifest.webmanifest
+├── service-worker.js
+├── offline.html
 ├── README.md
 ├── TESTING.md
 ├── package.json
 ├── css/
 │   └── styles.css
+├── icons/
+│   ├── icon-192.png
+│   ├── icon-512.png
+│   ├── icon-maskable-512.png
+│   └── apple-touch-icon.png
 ├── data/
 │   ├── A1-VOCABULARY-SOURCES.md
 │   └── a1-vocabulary.csv
@@ -91,7 +109,8 @@ teacher-exam-lab-v0.3/
     ├── vocab.js
     ├── vocabEngine.js
     ├── storage.js
-    └── dataService.js
+    ├── dataService.js
+    └── pwa.js
 ```
 
 `dataService.js` เป็นชั้นกลางระหว่างหน้าจอกับระบบจัดเก็บข้อมูล เพื่อช่วยให้เปลี่ยนไปใช้ฐานข้อมูลออนไลน์ได้ง่ายขึ้น อย่างไรก็ตาม การเพิ่มระบบออนไลน์ยังต้องพัฒนาเรื่อง asynchronous operations, authentication, security rules และ data migration เพิ่มเติม
