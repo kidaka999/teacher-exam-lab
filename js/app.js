@@ -21,6 +21,9 @@ let history = dataService.getHistory();
 let currentIndex = 0, answers = [], timerInterval = null, secondsLeft = 900, examStarted = false;
 let vocabQuestions = [], vocabAnswers = [], vocabRevealed = [], vocabIndex = 0, vocabActive = false, vocabInstantReveal = false, vocabFlashMode = false, vocabFlashTimer = null, vocabRoundLevel = "A1";
 
+const pageIds = new Set($$(".page").map(page => page.id.slice(5)));
+let currentPage = "dashboard";
+
 function setProfileUI(){
   const displayName = profile.name || "ผู้เข้าสอบ";
   const welcomeName = $("#welcomeName");
@@ -31,7 +34,10 @@ function setProfileUI(){
   $("#profileName").value = profile.name || "";
   $("#profileGoal").value = profile.goal || "";
 }
-function navigate(page){
+function navigate(page, fromHistory = false){
+  if (!pageIds.has(page)) return;
+  if (!fromHistory && page !== currentPage) window.history.pushState({page}, "", window.location.href);
+  currentPage = page;
   if(page === "vocab") resetVocabSetup();
   if(page !== "vocab"){clearTimeout(vocabFlashTimer);vocabFlashTimer=null;}
   $$(".page").forEach(p=>p.classList.toggle("active",p.id===`page-${page}`));
@@ -42,6 +48,11 @@ function navigate(page){
   if(page==="dashboard"||page==="history"||page==="analytics") renderAll();
   window.scrollTo({top:0, behavior:"smooth"});
 }
+window.history.replaceState({page:currentPage}, "", window.location.href);
+window.addEventListener("popstate",event=>{
+  const page = event.state && pageIds.has(event.state.page) ? event.state.page : "dashboard";
+  navigate(page, true);
+});
 $$(".nav-link").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
 $$("[data-page]").filter(el=>!el.classList.contains("nav-link")).forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
 $$("[data-page-link]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();navigate(b.dataset.pageLink)}));
