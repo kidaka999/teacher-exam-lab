@@ -75,8 +75,10 @@ npm test
 ## 7. PWA, การอัปเดต และ Offline
 
 - [ ] เปิด Manifest ได้ทั้งที่ URL root และ GitHub Project Pages path `/teacher-exam-lab/` โดยไม่พบ icon หรือ start URL 404
+- [ ] Light/Dark Mode อัปเดต `<meta name="theme-color">` เป็นสีพื้นหลังบนของธีมที่เลือก และ Manifest ใช้สี Light เป็นค่าเริ่มต้น
 - [ ] เปิดผ่าน HTTPS (หรือ localhost) แล้ว Service Worker ลงทะเบียนด้วย scope ของเว็บปัจจุบัน
 - [ ] Android Chrome แสดงตัวเลือกติดตั้ง และเปิดแอปแล้วไม่มีแถบ URL
+- [ ] ตรวจสี System Status Bar ใน Chrome และ PWA Standalone บนอุปกรณ์ Android/HyperOS จริง โดยยืนยันสีไอคอนกับระบบปฏิบัติการ
 - [ ] iPhone/iPad Safari เพิ่มไปยัง Home Screen ได้ และเปิดแบบ Standalone
 - [ ] เปิดเว็บออนไลน์จน Service Worker ติดตั้งและแคชไฟล์เสร็จ จากนั้นเปิดแอปใหม่ขณะ Offline แล้วใช้งานหน้าและคลังข้อสอบได้
 - [ ] เมื่อไม่มีไฟล์หน้าแอปใน Cache แต่มี Service Worker ทำงาน หน้า Offline fallback แสดงได้

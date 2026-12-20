@@ -5,9 +5,11 @@ import { createVocabQuestions, getRetryIds, scoreVocabAnswers, selectVocabulary,
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const themeToggle = $("#themeToggle");
+const themeColorMeta = $('meta[name="theme-color"]');
 function applyTheme(theme){
   const isDark = theme === "dark";
   document.body.classList.toggle("dark-theme", isDark);
+  themeColorMeta.setAttribute("content", isDark ? "#121825" : "#f8faff");
   themeToggle.setAttribute("aria-pressed", String(isDark));
   themeToggle.setAttribute("aria-label", isDark ? "เปิดโหมดสว่าง" : "เปิดโหมดมืด");
   themeToggle.querySelector("span").textContent = isDark ? "☀" : "☾";
