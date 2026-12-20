@@ -1,0 +1,579 @@
+﻿ID,English,Thai,Topic
+a1-001,baby,ทารก,People & family
+a1-002,boy,เด็กผู้ชาย,People & family
+a1-003,girl,เด็กผู้หญิง,People & family
+a1-004,man,ผู้ชาย,People & family
+a1-005,woman,ผู้หญิง,People & family
+a1-006,child,เด็ก,People & family
+a1-007,children,เด็กหลายคน,People & family
+a1-008,person,บุคคล,People & family
+a1-009,people,ผู้คน,People & family
+a1-010,friend,เพื่อน,People & family
+a1-011,family,ครอบครัว,People & family
+a1-012,mother,แม่,People & family
+a1-013,father,พ่อ,People & family
+a1-014,mum,แม่,People & family
+a1-015,mom,แม่,People & family
+a1-016,dad,พ่อ,People & family
+a1-017,parent,ผู้ปกครอง,People & family
+a1-018,brother,พี่ชายหรือน้องชาย,People & family
+a1-019,sister,พี่สาวหรือน้องสาว,People & family
+a1-020,son,ลูกชาย,People & family
+a1-021,daughter,ลูกสาว,People & family
+a1-022,husband,สามี,People & family
+a1-023,wife,ภรรยา,People & family
+a1-024,uncle,ลุงหรืออา,People & family
+a1-025,aunt,ป้าหรือน้า,People & family
+a1-026,cousin,ลูกพี่ลูกน้อง,People & family
+a1-027,grandmother,ย่า/ยาย,People & family
+a1-028,grandfather,ปู่/ตา,People & family
+a1-029,grandparent,ปู่ย่าตายาย,People & family
+a1-030,teacher,ครู,People & family
+a1-031,student,นักเรียน,People & family
+a1-032,doctor,แพทย์,People & family
+a1-033,nurse,พยาบาล,People & family
+a1-034,police officer,เจ้าหน้าที่ตำรวจ,People & family
+a1-035,farmer,เกษตรกร,People & family
+a1-036,worker,คนงาน,People & family
+a1-037,waiter,พนักงานเสิร์ฟ,People & family
+a1-038,waitress,พนักงานเสิร์ฟหญิง,People & family
+a1-039,customer,ลูกค้า,People & family
+a1-040,visitor,ผู้มาเยือน,People & family
+a1-041,neighbour,เพื่อนบ้าน,People & family
+a1-042,friendship,มิตรภาพ,People & family
+a1-043,name,ชื่อ,People & family
+a1-044,age,อายุ,People & family
+a1-045,house,บ้าน,Home & objects
+a1-046,home,บ้าน/ที่พักอาศัย,Home & objects
+a1-047,apartment,อพาร์ตเมนต์,Home & objects
+a1-048,flat,แฟลต/ห้องชุด,Home & objects
+a1-049,room,ห้อง,Home & objects
+a1-050,bedroom,ห้องนอน,Home & objects
+a1-051,bathroom,ห้องน้ำ,Home & objects
+a1-052,kitchen,ห้องครัว,Home & objects
+a1-053,living room,ห้องนั่งเล่น,Home & objects
+a1-054,dining room,ห้องรับประทานอาหาร,Home & objects
+a1-055,garden,สวน,Home & objects
+a1-056,door,ประตู,Home & objects
+a1-057,window,หน้าต่าง,Home & objects
+a1-058,wall,ผนัง,Home & objects
+a1-059,floor,พื้น,Home & objects
+a1-060,roof,หลังคา,Home & objects
+a1-061,bed,เตียง,Home & objects
+a1-062,chair,เก้าอี้,Home & objects
+a1-063,table,โต๊ะ,Home & objects
+a1-064,desk,โต๊ะทำงาน,Home & objects
+a1-065,sofa,โซฟา,Home & objects
+a1-066,armchair,เก้าอี้นวม,Home & objects
+a1-067,cupboard,ตู้เก็บของ,Home & objects
+a1-068,wardrobe,ตู้เสื้อผ้า,Home & objects
+a1-069,shelf,ชั้นวางของ,Home & objects
+a1-070,lamp,โคมไฟ,Home & objects
+a1-071,light,ไฟ/แสง,Home & objects
+a1-072,clock,นาฬิกา,Home & objects
+a1-073,mirror,กระจกเงา,Home & objects
+a1-074,picture,รูปภาพ,Home & objects
+a1-075,photo,ภาพถ่าย,Home & objects
+a1-076,telephone,โทรศัพท์,Home & objects
+a1-077,phone,โทรศัพท์,Home & objects
+a1-078,computer,คอมพิวเตอร์,Home & objects
+a1-079,television,โทรทัศน์,Home & objects
+a1-080,TV,ทีวี,Home & objects
+a1-081,radio,วิทยุ,Home & objects
+a1-082,camera,กล้องถ่ายรูป,Home & objects
+a1-083,key,กุญแจ,Home & objects
+a1-084,bag,กระเป๋า,Home & objects
+a1-085,box,กล่อง,Home & objects
+a1-086,bottle,ขวด,Home & objects
+a1-087,cup,ถ้วย,Home & objects
+a1-088,plate,จาน,Home & objects
+a1-089,bowl,ชาม,Home & objects
+a1-090,spoon,ช้อน,Home & objects
+a1-091,fork,ส้อม,Home & objects
+a1-092,knife,มีด,Home & objects
+a1-093,towel,ผ้าเช็ดตัว,Home & objects
+a1-094,soap,สบู่,Home & objects
+a1-095,brush,แปรง,Home & objects
+a1-096,food,อาหาร,Food & drink
+a1-097,drink,เครื่องดื่ม,Food & drink
+a1-098,water,น้ำ,Food & drink
+a1-099,milk,นม,Food & drink
+a1-100,coffee,กาแฟ,Food & drink
+a1-101,tea,ชา,Food & drink
+a1-102,juice,น้ำผลไม้,Food & drink
+a1-103,bread,ขนมปัง,Food & drink
+a1-104,rice,ข้าว,Food & drink
+a1-105,noodles,ก๋วยเตี๋ยว/บะหมี่,Food & drink
+a1-106,pasta,พาสต้า,Food & drink
+a1-107,meat,เนื้อสัตว์,Food & drink
+a1-108,chicken,เนื้อไก่,Food & drink
+a1-109,beef,เนื้อวัว,Food & drink
+a1-110,pork,เนื้อหมู,Food & drink
+a1-111,fish,ปลา,Food & drink
+a1-112,egg,ไข่,Food & drink
+a1-113,cheese,ชีส,Food & drink
+a1-114,butter,เนย,Food & drink
+a1-115,sugar,น้ำตาล,Food & drink
+a1-116,salt,เกลือ,Food & drink
+a1-117,pepper,พริกไทย,Food & drink
+a1-118,fruit,ผลไม้,Food & drink
+a1-119,vegetable,ผัก,Food & drink
+a1-120,apple,แอปเปิล,Food & drink
+a1-121,banana,กล้วย,Food & drink
+a1-122,orange,ส้ม,Food & drink
+a1-123,lemon,มะนาว,Food & drink
+a1-124,mango,มะม่วง,Food & drink
+a1-125,grape,องุ่น,Food & drink
+a1-126,watermelon,แตงโม,Food & drink
+a1-127,strawberry,สตรอว์เบอร์รี,Food & drink
+a1-128,potato,มันฝรั่ง,Food & drink
+a1-129,tomato,มะเขือเทศ,Food & drink
+a1-130,onion,หัวหอม,Food & drink
+a1-131,carrot,แครอท,Food & drink
+a1-132,bean,ถั่ว,Food & drink
+a1-133,pea,ถั่วลันเตา,Food & drink
+a1-134,salad,สลัด,Food & drink
+a1-135,sandwich,แซนด์วิช,Food & drink
+a1-136,pizza,พิซซ่า,Food & drink
+a1-137,burger,เบอร์เกอร์,Food & drink
+a1-138,soup,ซุป,Food & drink
+a1-139,cake,เค้ก,Food & drink
+a1-140,ice cream,ไอศกรีม,Food & drink
+a1-141,chocolate,ช็อกโกแลต,Food & drink
+a1-142,cookie,คุกกี้,Food & drink
+a1-143,biscuit,ขนมปังกรอบ,Food & drink
+a1-144,breakfast,อาหารเช้า,Food & drink
+a1-145,lunch,อาหารกลางวัน,Food & drink
+a1-146,dinner,อาหารเย็น,Food & drink
+a1-147,meal,มื้ออาหาร,Food & drink
+a1-148,restaurant,ร้านอาหาร,Food & drink
+a1-149,menu,เมนูอาหาร,Food & drink
+a1-150,clothes,เสื้อผ้า,Clothes & body
+a1-151,shirt,เสื้อเชิ้ต,Clothes & body
+a1-152,T-shirt,เสื้อยืด,Clothes & body
+a1-153,trousers,กางเกงขายาว,Clothes & body
+a1-154,pants,กางเกงขายาว,Clothes & body
+a1-155,shorts,กางเกงขาสั้น,Clothes & body
+a1-156,jeans,กางเกงยีนส์,Clothes & body
+a1-157,skirt,กระโปรง,Clothes & body
+a1-158,dress,ชุดเดรส,Clothes & body
+a1-159,coat,เสื้อโค้ต,Clothes & body
+a1-160,jacket,เสื้อแจ็กเก็ต,Clothes & body
+a1-161,sweater,เสื้อกันหนาว,Clothes & body
+a1-162,shoes,รองเท้า,Clothes & body
+a1-163,boots,รองเท้าบูต,Clothes & body
+a1-164,socks,ถุงเท้า,Clothes & body
+a1-165,hat,หมวก,Clothes & body
+a1-166,cap,หมวกแก๊ป,Clothes & body
+a1-167,scarf,ผ้าพันคอ,Clothes & body
+a1-168,watch,นาฬิกาข้อมือ,Clothes & body
+a1-169,glasses,แว่นตา,Clothes & body
+a1-170,body,ร่างกาย,Clothes & body
+a1-171,head,ศีรษะ,Clothes & body
+a1-172,face,ใบหน้า,Clothes & body
+a1-173,hair,เส้นผม,Clothes & body
+a1-174,eye,ดวงตา,Clothes & body
+a1-175,ear,หู,Clothes & body
+a1-176,nose,จมูก,Clothes & body
+a1-177,mouth,ปาก,Clothes & body
+a1-178,tooth,ฟัน,Clothes & body
+a1-179,teeth,ฟันหลายซี่,Clothes & body
+a1-180,neck,คอ,Clothes & body
+a1-181,shoulder,ไหล่,Clothes & body
+a1-182,arm,แขน,Clothes & body
+a1-183,hand,มือ,Clothes & body
+a1-184,finger,นิ้วมือ,Clothes & body
+a1-185,leg,ขา,Clothes & body
+a1-186,foot,เท้า,Clothes & body
+a1-187,feet,เท้าหลายข้าง,Clothes & body
+a1-188,knee,เข่า,Clothes & body
+a1-189,back,หลัง,Clothes & body
+a1-190,stomach,ท้อง,Clothes & body
+a1-191,heart,หัวใจ,Clothes & body
+a1-192,animal,สัตว์,Animals & nature
+a1-193,cat,แมว,Animals & nature
+a1-194,dog,สุนัข,Animals & nature
+a1-195,bird,นก,Animals & nature
+a1-196,horse,ม้า,Animals & nature
+a1-197,cow,วัว,Animals & nature
+a1-198,pig,หมู,Animals & nature
+a1-199,sheep,แกะ,Animals & nature
+a1-200,goat,แพะ,Animals & nature
+a1-201,duck,เป็ด,Animals & nature
+a1-202,rabbit,กระต่าย,Animals & nature
+a1-203,mouse,หนู,Animals & nature
+a1-204,monkey,ลิง,Animals & nature
+a1-205,elephant,ช้าง,Animals & nature
+a1-206,lion,สิงโต,Animals & nature
+a1-207,tiger,เสือ,Animals & nature
+a1-208,bear,หมี,Animals & nature
+a1-209,snake,งู,Animals & nature
+a1-210,frog,กบ,Animals & nature
+a1-211,spider,แมงมุม,Animals & nature
+a1-212,bee,ผึ้ง,Animals & nature
+a1-213,butterfly,ผีเสื้อ,Animals & nature
+a1-214,insect,แมลง,Animals & nature
+a1-215,pet,สัตว์เลี้ยง,Animals & nature
+a1-216,zoo,สวนสัตว์,Animals & nature
+a1-217,farm,ฟาร์ม,Animals & nature
+a1-218,flower,ดอกไม้,Animals & nature
+a1-219,tree,ต้นไม้,Animals & nature
+a1-220,plant,พืช,Animals & nature
+a1-221,grass,หญ้า,Animals & nature
+a1-222,leaf,ใบไม้,Animals & nature
+a1-223,forest,ป่า,Animals & nature
+a1-224,river,แม่น้ำ,Animals & nature
+a1-225,sea,ทะเล,Animals & nature
+a1-226,beach,ชายหาด,Animals & nature
+a1-227,mountain,ภูเขา,Animals & nature
+a1-228,island,เกาะ,Animals & nature
+a1-229,lake,ทะเลสาบ,Animals & nature
+a1-230,sun,ดวงอาทิตย์,Animals & nature
+a1-231,moon,ดวงจันทร์,Animals & nature
+a1-232,star,ดาว,Animals & nature
+a1-233,sky,ท้องฟ้า,Animals & nature
+a1-234,cloud,เมฆ,Animals & nature
+a1-235,rain,ฝน,Animals & nature
+a1-236,snow,หิมะ,Animals & nature
+a1-237,wind,ลม,Animals & nature
+a1-238,weather,สภาพอากาศ,Animals & nature
+a1-239,school,โรงเรียน,School & learning
+a1-240,class,ชั้นเรียน,School & learning
+a1-241,classroom,ห้องเรียน,School & learning
+a1-242,lesson,บทเรียน,School & learning
+a1-243,subject,วิชา,School & learning
+a1-244,English,ภาษาอังกฤษ,School & learning
+a1-245,science,วิทยาศาสตร์,School & learning
+a1-246,geography,ภูมิศาสตร์,School & learning
+a1-247,history,ประวัติศาสตร์,School & learning
+a1-248,art,ศิลปะ,School & learning
+a1-249,music,ดนตรี,School & learning
+a1-250,sport,กีฬา,School & learning
+a1-251,book,หนังสือ,School & learning
+a1-252,notebook,สมุดบันทึก,School & learning
+a1-253,page,หน้า (หนังสือ),School & learning
+a1-254,paper,กระดาษ,School & learning
+a1-255,pen,ปากกา,School & learning
+a1-256,pencil,ดินสอ,School & learning
+a1-257,rubber,ยางลบ,School & learning
+a1-258,ruler,ไม้บรรทัด,School & learning
+a1-259,letter,ตัวอักษร/จดหมาย,School & learning
+a1-260,word,คำศัพท์,School & learning
+a1-261,sentence,ประโยค,School & learning
+a1-262,question,คำถาม,School & learning
+a1-263,answer,คำตอบ,School & learning
+a1-264,dictionary,พจนานุกรม,School & learning
+a1-265,exam,การสอบ,School & learning
+a1-266,test,แบบทดสอบ,School & learning
+a1-267,homework,การบ้าน,School & learning
+a1-268,exercise,แบบฝึกหัด,School & learning
+a1-269,example,ตัวอย่าง,School & learning
+a1-270,number,ตัวเลข,School & learning
+a1-271,map,แผนที่,School & learning
+a1-272,place,สถานที่,Places & travel
+a1-273,city,เมือง,Places & travel
+a1-274,town,เมืองเล็ก,Places & travel
+a1-275,village,หมู่บ้าน,Places & travel
+a1-276,country,ประเทศ,Places & travel
+a1-277,street,ถนน,Places & travel
+a1-278,road,ถนน,Places & travel
+a1-279,park,สวนสาธารณะ,Places & travel
+a1-280,shop,ร้านค้า,Places & travel
+a1-281,supermarket,ซูเปอร์มาร์เก็ต,Places & travel
+a1-282,market,ตลาด,Places & travel
+a1-283,bank,ธนาคาร,Places & travel
+a1-284,hospital,โรงพยาบาล,Places & travel
+a1-285,office,สำนักงาน,Places & travel
+a1-286,hotel,โรงแรม,Places & travel
+a1-287,airport,สนามบิน,Places & travel
+a1-288,station,สถานี,Places & travel
+a1-289,bus stop,ป้ายรถโดยสาร,Places & travel
+a1-290,bus,รถโดยสาร,Places & travel
+a1-291,train,รถไฟ,Places & travel
+a1-292,plane,เครื่องบิน,Places & travel
+a1-293,car,รถยนต์,Places & travel
+a1-294,bicycle,จักรยาน,Places & travel
+a1-295,bike,จักรยาน,Places & travel
+a1-296,motorbike,รถจักรยานยนต์,Places & travel
+a1-297,taxi,รถแท็กซี่,Places & travel
+a1-298,boat,เรือ,Places & travel
+a1-299,airplane,เครื่องบิน,Places & travel
+a1-300,ticket,ตั๋ว,Places & travel
+a1-301,passport,หนังสือเดินทาง,Places & travel
+a1-302,suitcase,กระเป๋าเดินทาง,Places & travel
+a1-303,trip,การเดินทาง/ทริป,Places & travel
+a1-304,journey,การเดินทาง,Places & travel
+a1-305,holiday,วันหยุด,Places & travel
+a1-306,vacation,วันหยุดพักผ่อน,Places & travel
+a1-307,cinema,โรงภาพยนตร์,Places & travel
+a1-308,museum,พิพิธภัณฑ์,Places & travel
+a1-309,library,ห้องสมุด,Places & travel
+a1-310,theatre,โรงละคร,Places & travel
+a1-311,pool,สระว่ายน้ำ,Places & travel
+a1-312,gym,โรงยิม,Places & travel
+a1-313,be,เป็น/อยู่/คือ,Everyday verbs
+a1-314,have,มี,Everyday verbs
+a1-315,do,ทำ,Everyday verbs
+a1-316,go,ไป,Everyday verbs
+a1-317,come,มา,Everyday verbs
+a1-318,get,ได้รับ/ไปถึง,Everyday verbs
+a1-319,make,ทำ/สร้าง,Everyday verbs
+a1-320,say,พูด,Everyday verbs
+a1-321,speak,พูด,Everyday verbs
+a1-322,talk,พูดคุย,Everyday verbs
+a1-323,tell,บอก,Everyday verbs
+a1-324,ask,ถาม,Everyday verbs
+a1-325,know,รู้,Everyday verbs
+a1-326,think,คิด,Everyday verbs
+a1-327,understand,เข้าใจ,Everyday verbs
+a1-328,learn,เรียนรู้,Everyday verbs
+a1-329,study,ศึกษา,Everyday verbs
+a1-330,teach,สอน,Everyday verbs
+a1-331,read,อ่าน,Everyday verbs
+a1-332,write,เขียน,Everyday verbs
+a1-333,spell,สะกดคำ,Everyday verbs
+a1-334,listen,ฟัง,Everyday verbs
+a1-335,hear,ได้ยิน,Everyday verbs
+a1-336,see,เห็น,Everyday verbs
+a1-337,look,มอง,Everyday verbs
+a1-338,smile,ยิ้ม,Everyday verbs
+a1-339,laugh,หัวเราะ,Everyday verbs
+a1-340,cry,ร้องไห้,Everyday verbs
+a1-341,like,ชอบ,Everyday verbs
+a1-342,love,รัก,Everyday verbs
+a1-343,want,ต้องการ,Everyday verbs
+a1-344,need,จำเป็นต้อง/ต้องการ,Everyday verbs
+a1-345,use,ใช้,Everyday verbs
+a1-346,work,ทำงาน,Everyday verbs
+a1-347,play,เล่น,Everyday verbs
+a1-348,run,วิ่ง,Everyday verbs
+a1-349,walk,เดิน,Everyday verbs
+a1-350,sit,นั่ง,Everyday verbs
+a1-351,stand,ยืน,Everyday verbs
+a1-352,sleep,นอนหลับ,Everyday verbs
+a1-353,wake,ตื่นนอน,Everyday verbs
+a1-354,eat,กิน,Everyday verbs
+a1-355,cook,ทำอาหาร,Everyday verbs
+a1-356,buy,ซื้อ,Everyday verbs
+a1-357,pay,จ่ายเงิน,Everyday verbs
+a1-358,sell,ขาย,Everyday verbs
+a1-359,give,ให้,Everyday verbs
+a1-360,take,เอา/หยิบ,Everyday verbs
+a1-361,bring,นำมา,Everyday verbs
+a1-362,carry,ถือ/แบก,Everyday verbs
+a1-363,open,เปิด,Everyday verbs
+a1-364,close,ปิด,Everyday verbs
+a1-365,start,เริ่มต้น,Everyday verbs
+a1-366,stop,หยุด,Everyday verbs
+a1-367,finish,เสร็จสิ้น,Everyday verbs
+a1-368,help,ช่วยเหลือ,Everyday verbs
+a1-369,clean,ทำความสะอาด,Everyday verbs
+a1-370,wash,ล้าง/ซัก,Everyday verbs
+a1-371,wear,สวมใส่,Everyday verbs
+a1-372,put,วาง/ใส่,Everyday verbs
+a1-373,find,หา/พบ,Everyday verbs
+a1-374,look for,ค้นหา,Everyday verbs
+a1-375,meet,พบ/พบปะ,Everyday verbs
+a1-376,visit,เยี่ยมเยือน,Everyday verbs
+a1-377,live,อาศัยอยู่,Everyday verbs
+a1-378,stay,พัก/อยู่,Everyday verbs
+a1-379,travel,เดินทาง,Everyday verbs
+a1-380,drive,ขับรถ,Everyday verbs
+a1-381,ride,ขี่,Everyday verbs
+a1-382,swim,ว่ายน้ำ,Everyday verbs
+a1-383,dance,เต้น,Everyday verbs
+a1-384,sing,ร้องเพลง,Everyday verbs
+a1-385,fly,บิน,Everyday verbs
+a1-386,fall,ตก/ล้ม,Everyday verbs
+a1-387,happen,เกิดขึ้น,Everyday verbs
+a1-388,wait,รอ,Everyday verbs
+a1-389,remember,จำได้,Everyday verbs
+a1-390,forget,ลืม,Everyday verbs
+a1-391,choose,เลือก,Everyday verbs
+a1-392,change,เปลี่ยน,Everyday verbs
+a1-393,try,พยายาม/ลอง,Everyday verbs
+a1-394,move,เคลื่อนย้าย,Everyday verbs
+a1-395,turn,เลี้ยว/หมุน,Everyday verbs
+a1-396,follow,ติดตาม,Everyday verbs
+a1-397,good,ดี,Adjectives & feelings
+a1-398,bad,แย่/ไม่ดี,Adjectives & feelings
+a1-399,big,ใหญ่,Adjectives & feelings
+a1-400,small,เล็ก,Adjectives & feelings
+a1-401,large,ใหญ่,Adjectives & feelings
+a1-402,little,เล็กน้อย,Adjectives & feelings
+a1-403,long,ยาว,Adjectives & feelings
+a1-404,short,สั้น/เตี้ย,Adjectives & feelings
+a1-405,tall,สูง,Adjectives & feelings
+a1-406,high,สูง,Adjectives & feelings
+a1-407,low,ต่ำ,Adjectives & feelings
+a1-408,old,เก่า/แก่,Adjectives & feelings
+a1-409,new,ใหม่,Adjectives & feelings
+a1-410,young,อายุน้อย,Adjectives & feelings
+a1-411,beautiful,สวยงาม,Adjectives & feelings
+a1-412,pretty,น่ารัก/สวย,Adjectives & feelings
+a1-413,ugly,น่าเกลียด,Adjectives & feelings
+a1-414,happy,มีความสุข,Adjectives & feelings
+a1-415,sad,เศร้า,Adjectives & feelings
+a1-416,angry,โกรธ,Adjectives & feelings
+a1-417,tired,เหนื่อย,Adjectives & feelings
+a1-418,hungry,หิว,Adjectives & feelings
+a1-419,thirsty,กระหายน้ำ,Adjectives & feelings
+a1-420,sick,ป่วย,Adjectives & feelings
+a1-421,ill,ป่วย,Adjectives & feelings
+a1-422,healthy,สุขภาพดี,Adjectives & feelings
+a1-423,hot,ร้อน,Adjectives & feelings
+a1-424,cold,หนาว/เย็น,Adjectives & feelings
+a1-425,warm,อบอุ่น,Adjectives & feelings
+a1-426,cool,เย็น/เจ๋ง,Adjectives & feelings
+a1-427,fast,เร็ว,Adjectives & feelings
+a1-428,slow,ช้า,Adjectives & feelings
+a1-429,easy,ง่าย,Adjectives & feelings
+a1-430,difficult,ยาก,Adjectives & feelings
+a1-431,hard,ยาก/แข็ง,Adjectives & feelings
+a1-432,interesting,น่าสนใจ,Adjectives & feelings
+a1-433,boring,น่าเบื่อ,Adjectives & feelings
+a1-434,funny,ตลก,Adjectives & feelings
+a1-435,nice,ดี/น่ารัก,Adjectives & feelings
+a1-436,kind,ใจดี,Adjectives & feelings
+a1-437,friendly,เป็นมิตร,Adjectives & feelings
+a1-438,busy,ยุ่ง,Adjectives & feelings
+a1-439,free,ว่าง/ฟรี,Adjectives & feelings
+a1-440,expensive,แพง,Adjectives & feelings
+a1-441,cheap,ราคาถูก,Adjectives & feelings
+a1-442,rich,ร่ำรวย,Adjectives & feelings
+a1-443,poor,ยากจน,Adjectives & feelings
+a1-444,strong,แข็งแรง,Adjectives & feelings
+a1-445,weak,อ่อนแอ,Adjectives & feelings
+a1-446,dirty,สกปรก,Adjectives & feelings
+a1-447,right,ถูกต้อง/ขวา,Adjectives & feelings
+a1-448,wrong,ผิด,Adjectives & feelings
+a1-449,correct,ถูกต้อง,Adjectives & feelings
+a1-450,ready,พร้อม,Adjectives & feelings
+a1-451,important,สำคัญ,Adjectives & feelings
+a1-452,possible,เป็นไปได้,Adjectives & feelings
+a1-453,sure,แน่ใจ,Adjectives & feelings
+a1-454,famous,มีชื่อเสียง,Adjectives & feelings
+a1-455,popular,เป็นที่นิยม,Adjectives & feelings
+a1-456,special,พิเศษ,Adjectives & feelings
+a1-457,same,เหมือนกัน,Adjectives & feelings
+a1-458,different,แตกต่าง,Adjectives & feelings
+a1-459,full,เต็ม,Adjectives & feelings
+a1-460,empty,ว่างเปล่า,Adjectives & feelings
+a1-461,closed,ปิด,Adjectives & feelings
+a1-462,true,จริง,Adjectives & feelings
+a1-463,false,เท็จ,Adjectives & feelings
+a1-464,time,เวลา,"Time, numbers & colours"
+a1-465,day,วัน,"Time, numbers & colours"
+a1-466,week,สัปดาห์,"Time, numbers & colours"
+a1-467,month,เดือน,"Time, numbers & colours"
+a1-468,year,ปี,"Time, numbers & colours"
+a1-469,morning,ตอนเช้า,"Time, numbers & colours"
+a1-470,afternoon,ตอนบ่าย,"Time, numbers & colours"
+a1-471,evening,ตอนเย็น,"Time, numbers & colours"
+a1-472,night,กลางคืน,"Time, numbers & colours"
+a1-473,today,วันนี้,"Time, numbers & colours"
+a1-474,tomorrow,พรุ่งนี้,"Time, numbers & colours"
+a1-475,yesterday,เมื่อวาน,"Time, numbers & colours"
+a1-476,weekend,วันสุดสัปดาห์,"Time, numbers & colours"
+a1-477,Monday,วันจันทร์,"Time, numbers & colours"
+a1-478,Tuesday,วันอังคาร,"Time, numbers & colours"
+a1-479,Wednesday,วันพุธ,"Time, numbers & colours"
+a1-480,Thursday,วันพฤหัสบดี,"Time, numbers & colours"
+a1-481,Friday,วันศุกร์,"Time, numbers & colours"
+a1-482,Saturday,วันเสาร์,"Time, numbers & colours"
+a1-483,Sunday,วันอาทิตย์,"Time, numbers & colours"
+a1-484,January,มกราคม,"Time, numbers & colours"
+a1-485,February,กุมภาพันธ์,"Time, numbers & colours"
+a1-486,March,มีนาคม,"Time, numbers & colours"
+a1-487,April,เมษายน,"Time, numbers & colours"
+a1-488,May,พฤษภาคม,"Time, numbers & colours"
+a1-489,June,มิถุนายน,"Time, numbers & colours"
+a1-490,July,กรกฎาคม,"Time, numbers & colours"
+a1-491,August,สิงหาคม,"Time, numbers & colours"
+a1-492,September,กันยายน,"Time, numbers & colours"
+a1-493,October,ตุลาคม,"Time, numbers & colours"
+a1-494,November,พฤศจิกายน,"Time, numbers & colours"
+a1-495,December,ธันวาคม,"Time, numbers & colours"
+a1-496,hour,ชั่วโมง,"Time, numbers & colours"
+a1-497,minute,นาที,"Time, numbers & colours"
+a1-498,second,วินาที,"Time, numbers & colours"
+a1-499,first,ที่หนึ่ง/แรก,"Time, numbers & colours"
+a1-500,third,ที่สาม,"Time, numbers & colours"
+a1-501,last,สุดท้าย,"Time, numbers & colours"
+a1-502,next,ถัดไป,"Time, numbers & colours"
+a1-503,one,หนึ่ง,"Time, numbers & colours"
+a1-504,two,สอง,"Time, numbers & colours"
+a1-505,three,สาม,"Time, numbers & colours"
+a1-506,four,สี่,"Time, numbers & colours"
+a1-507,five,ห้า,"Time, numbers & colours"
+a1-508,six,หก,"Time, numbers & colours"
+a1-509,seven,เจ็ด,"Time, numbers & colours"
+a1-510,eight,แปด,"Time, numbers & colours"
+a1-511,nine,เก้า,"Time, numbers & colours"
+a1-512,ten,สิบ,"Time, numbers & colours"
+a1-513,eleven,สิบเอ็ด,"Time, numbers & colours"
+a1-514,twelve,สิบสอง,"Time, numbers & colours"
+a1-515,twenty,ยี่สิบ,"Time, numbers & colours"
+a1-516,thirty,สามสิบ,"Time, numbers & colours"
+a1-517,forty,สี่สิบ,"Time, numbers & colours"
+a1-518,fifty,ห้าสิบ,"Time, numbers & colours"
+a1-519,hundred,หนึ่งร้อย,"Time, numbers & colours"
+a1-520,thousand,หนึ่งพัน,"Time, numbers & colours"
+a1-521,colour,สี,"Time, numbers & colours"
+a1-522,red,สีแดง,"Time, numbers & colours"
+a1-523,blue,สีน้ำเงิน,"Time, numbers & colours"
+a1-524,green,สีเขียว,"Time, numbers & colours"
+a1-525,yellow,สีเหลือง,"Time, numbers & colours"
+a1-526,black,สีดำ,"Time, numbers & colours"
+a1-527,white,สีขาว,"Time, numbers & colours"
+a1-528,brown,สีน้ำตาล,"Time, numbers & colours"
+a1-529,pink,สีชมพู,"Time, numbers & colours"
+a1-530,purple,สีม่วง,"Time, numbers & colours"
+a1-531,grey,สีเทา,"Time, numbers & colours"
+a1-532,hello,สวัสดี,Common words & expressions
+a1-533,hi,สวัสดี,Common words & expressions
+a1-534,goodbye,ลาก่อน,Common words & expressions
+a1-535,bye,ลาก่อน,Common words & expressions
+a1-536,please,กรุณา/โปรด,Common words & expressions
+a1-537,thank you,ขอบคุณ,Common words & expressions
+a1-538,thanks,ขอบคุณ,Common words & expressions
+a1-539,sorry,ขอโทษ,Common words & expressions
+a1-540,welcome,ยินดีต้อนรับ,Common words & expressions
+a1-541,yes,ใช่,Common words & expressions
+a1-542,no,ไม่,Common words & expressions
+a1-543,okay,ตกลง/โอเค,Common words & expressions
+a1-544,maybe,อาจจะ,Common words & expressions
+a1-545,always,เสมอ,Common words & expressions
+a1-546,usually,โดยปกติ,Common words & expressions
+a1-547,often,บ่อยครั้ง,Common words & expressions
+a1-548,sometimes,บางครั้ง,Common words & expressions
+a1-549,never,ไม่เคย,Common words & expressions
+a1-550,very,มาก,Common words & expressions
+a1-551,really,จริง ๆ,Common words & expressions
+a1-552,again,อีกครั้ง,Common words & expressions
+a1-553,here,ที่นี่,Common words & expressions
+a1-554,there,ที่นั่น,Common words & expressions
+a1-555,now,ตอนนี้,Common words & expressions
+a1-556,soon,เร็ว ๆ นี้,Common words & expressions
+a1-557,late,สาย/ช้า,Common words & expressions
+a1-558,early,เร็ว/แต่เช้า,Common words & expressions
+a1-559,near,ใกล้,Common words & expressions
+a1-560,far,ไกล,Common words & expressions
+a1-561,inside,ข้างใน,Common words & expressions
+a1-562,outside,ข้างนอก,Common words & expressions
+a1-563,under,ใต้,Common words & expressions
+a1-564,above,เหนือ,Common words & expressions
+a1-565,behind,ข้างหลัง,Common words & expressions
+a1-566,between,ระหว่าง,Common words & expressions
+a1-567,next to,ถัดจาก,Common words & expressions
+a1-568,in front of,ข้างหน้า,Common words & expressions
+a1-569,with,กับ,Common words & expressions
+a1-570,without,โดยไม่มี,Common words & expressions
+a1-571,and,และ,Common words & expressions
+a1-572,but,แต่,Common words & expressions
+a1-573,because,เพราะว่า,Common words & expressions
+a1-574,or,หรือ,Common words & expressions
+a1-575,before,ก่อน,Common words & expressions
+a1-576,after,หลังจาก,Common words & expressions
+a1-577,about,เกี่ยวกับ,Common words & expressions
+a1-578,around,รอบ ๆ,Common words & expressions

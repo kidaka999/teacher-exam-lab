@@ -1,0 +1,387 @@
+import { questions } from "./questions.js";
+import { dataService } from "./dataService.js";
+import { createVocabQuestions, getRetryIds, scoreVocabAnswers, selectVocabulary, getLevelAvailability, getVocabularyCounts } from "./vocabEngine.js";
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const themeToggle = $("#themeToggle");
+function applyTheme(theme){
+  const isDark = theme === "dark";
+  document.body.classList.toggle("dark-theme", isDark);
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.setAttribute("aria-label", isDark ? "เปิดโหมดสว่าง" : "เปิดโหมดมืด");
+  themeToggle.querySelector("span").textContent = isDark ? "☀" : "☾";
+  themeToggle.querySelector(".theme-toggle-text").textContent = isDark ? "โหมดสว่าง" : "โหมดมืด";
+}
+const savedTheme = localStorage.getItem("tel_theme_v1");
+applyTheme(savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+themeToggle.addEventListener("click",()=>{const theme=document.body.classList.contains("dark-theme") ? "light" : "dark";localStorage.setItem("tel_theme_v1",theme);applyTheme(theme);});
+let profile = dataService.getProfile();
+let history = dataService.getHistory();
+let currentIndex = 0, answers = [], timerInterval = null, secondsLeft = 900, examStarted = false;
+let vocabQuestions = [], vocabAnswers = [], vocabRevealed = [], vocabIndex = 0, vocabActive = false, vocabInstantReveal = false, vocabFlashMode = false, vocabFlashTimer = null, vocabRoundLevel = "A1";
+
+function setProfileUI(){
+  const displayName = profile.name || "ผู้เข้าสอบ";
+  const welcomeName = $("#welcomeName");
+  if (welcomeName) welcomeName.textContent = displayName;
+  $("#topUserName").textContent = displayName;
+  $("#avatarSmall").textContent = displayName.trim().charAt(0) || "ผ";
+  $("#profileAvatar").textContent = displayName.trim().charAt(0) || "ผ";
+  $("#profileName").value = profile.name || "";
+  $("#profileGoal").value = profile.goal || "";
+}
+function navigate(page){
+  if(page === "vocab") resetVocabSetup();
+  if(page !== "vocab"){clearTimeout(vocabFlashTimer);vocabFlashTimer=null;}
+  $$(".page").forEach(p=>p.classList.toggle("active",p.id===`page-${page}`));
+  $$(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+  const nav = $("#mainNav");
+  nav.classList.remove("open");
+  $("#mobileMenu").setAttribute("aria-expanded", "false");
+  if(page==="dashboard"||page==="history"||page==="analytics") renderAll();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+$$(".nav-link").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
+$$("[data-page]").filter(el=>!el.classList.contains("nav-link")).forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
+$$("[data-page-link]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();navigate(b.dataset.pageLink)}));
+$$("[data-go]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.go)));
+$("#mobileMenu").addEventListener("click",()=>{
+  const nav = $("#mainNav");
+  const isOpen = nav.classList.toggle("open");
+  $("#mobileMenu").setAttribute("aria-expanded", String(isOpen));
+});
+
+// Hero carousel controls
+let activeHeroSlide = 0;
+function showHeroSlide(index){
+  const slides = $$(".hero-slide");
+  const dots = $$(".hero-dot");
+  if (!slides.length) return;
+  activeHeroSlide = (index + slides.length) % slides.length;
+  slides.forEach((slide,i)=>slide.classList.toggle("active",i===activeHeroSlide));
+  dots.forEach((dot,i)=>dot.classList.toggle("active",i===activeHeroSlide));
+}
+$("#heroPrev").addEventListener("click",()=>showHeroSlide(activeHeroSlide-1));
+$("#heroNext").addEventListener("click",()=>showHeroSlide(activeHeroSlide+1));
+$$(".hero-dot").forEach(dot=>dot.addEventListener("click",()=>showHeroSlide(Number(dot.dataset.slideTo))));
+
+// Search suggestions guide users to the currently available practice set.
+const practiceSearch = $("#practiceSearch");
+const searchResultNote = $("#searchResultNote");
+function runPracticeSearch(term){
+  const query = term.trim().toLocaleLowerCase("th-TH");
+  const availableTerms = ["vocabulary","a1 vocabulary","คลังคำศัพท์","โคตรพ่อโคตรแม่คำศัพท์","คำศัพท์ภาษาอังกฤษ","ภาษาอังกฤษ","แบบทดสอบ 10 ข้อ","ครูผู้ช่วย ภาค ก"];
+  const matched = !query || availableTerms.some(item=>item.toLocaleLowerCase("th-TH").includes(query) || query.includes(item.toLocaleLowerCase("th-TH")));
+  if (matched){
+    searchResultNote.textContent = query ? "พบแบบฝึกภาษาอังกฤษที่พร้อมใช้งาน" : "เลือกหัวข้อเพื่อเริ่มฝึกภาษาอังกฤษ";
+    return true;
+  }
+  searchResultNote.textContent = "ยังไม่มีแบบฝึกหัวข้อนี้ในต้นแบบเวอร์ชันปัจจุบัน";
+  return false;
+}
+practiceSearch.addEventListener("input",()=>{
+  $("#practiceSearch").closest(".search-field").classList.toggle("has-value",Boolean(practiceSearch.value));
+  runPracticeSearch(practiceSearch.value);
+});
+$$("[data-search]").forEach(button=>button.addEventListener("click",()=>{
+  practiceSearch.value = button.dataset.search;
+  $("#practiceSearch").closest(".search-field").classList.add("has-value");
+  runPracticeSearch(button.dataset.search);
+  if(runPracticeSearch(button.dataset.search)) navigate(button.dataset.search.toLocaleLowerCase("th-TH").includes("a1") || button.dataset.search.includes("คลังคำศัพท์") ? "vocab" : "exam");
+}));
+$("#clearSearch").addEventListener("click",()=>{
+  practiceSearch.value = "";
+  $("#practiceSearch").closest(".search-field").classList.remove("has-value");
+  runPracticeSearch("");
+});
+
+function average(){return history.length?history.reduce((s,x)=>s+x.percent,0)/history.length:0;}
+function chartHTML(records){
+  if(!records.length)return '<div class="empty-state">ทำแบบทดสอบเพื่อดูกราฟพัฒนาการ</div>';
+  const list=records.slice(0,5).reverse();
+  return `<div class="bar-chart">${list.map((r,i)=>`<div class="bar-col"><span class="bar-value">${r.percent}%</span><div class="bar" style="height:${Math.max(3,r.percent)}%"></div><span class="bar-label">ครั้ง ${i+1}</span></div>`).join("")}</div>`;
+}
+function renderDashboard(){
+  $("#statAttempts").textContent=history.length;
+  $("#statAverage").textContent=history.length?`${average().toFixed(1)}%`:"—";
+  $("#statBest").textContent=history.length?`${Math.max(...history.map(x=>x.percent))}%`:"—";
+  $("#statCorrect").textContent=history.reduce((s,x)=>s+x.correct,0);
+  $("#dashboardChart").innerHTML=chartHTML(history);
+  if(history.length){
+    const x=history[0];
+    const recentSummary = x.score!==undefined ? `คะแนนสุทธิ ${Number(x.score).toFixed(1)}/${x.total} · ถูก ${x.correct} · ผิด ${x.wrong} · ไม่รู้ ${x.unknown}` : `${x.correct}/${x.total} ข้อ`;
+    $("#recentActivity").innerHTML=`<div class="analysis-line"><span>${new Date(x.date).toLocaleString("th-TH")}</span><strong>${Number(x.percent).toFixed(x.score!==undefined?1:0)}%</strong></div><p class="muted small">${recentSummary} · ${x.title}</p>`;
+  }else $("#recentActivity").innerHTML="ยังไม่มีประวัติการสอบ<br>เริ่มทำแบบทดสอบเพื่อบันทึกผล";
+}
+function renderHistory(){
+  if(!history.length){$("#historyTable").innerHTML='<div class="empty-state">ยังไม่มีประวัติการสอบ</div>';return;}
+  $("#historyTable").innerHTML=`<div class="table-wrap"><table><thead><tr><th>วันที่</th><th>แบบทดสอบ</th><th>คะแนน</th><th>ผล</th></tr></thead><tbody>${history.map(x=>`<tr><td>${new Date(x.date).toLocaleString("th-TH")}</td><td>${x.title}</td><td>${x.score!==undefined?`${Number(x.score).toFixed(1)}/${x.total}`:`${x.correct}/${x.total}`}</td><td><span class="score-pill">${Number(x.percent).toFixed(x.score!==undefined?1:0)}%</span></td></tr>`).join("")}</tbody></table></div>`;
+}
+function renderAnalytics(){
+  $("#analyticsAverage").textContent=history.length?`${average().toFixed(1)}%`:"—";
+  $("#analyticsAttempts").textContent=history.length;
+  $("#analyticsChart").innerHTML=chartHTML(history);
+  const levels=["A1","A2","B1","B2"];
+  $("#cefrAnalytics").innerHTML=levels.map(level=>{const records=history.filter(item=>item.cefrLevel===level);const levelAvg=records.length?`${(records.reduce((sum,item)=>sum+item.percent,0)/records.length).toFixed(1)}%`:"—";return `<div class="cefr-analytics-item"><strong>${level}</strong><span>${records.length} ครั้ง</span><b>${levelAvg}</b></div>`}).join("");
+  if(!history.length){$("#strengthWeakness").textContent="ทำแบบทดสอบเพื่อดูการวิเคราะห์";return;}
+  const avg=average();
+  $("#strengthWeakness").innerHTML=`<div class="analysis-line"><span>ภาพรวม</span><strong>${avg.toFixed(1)}%</strong></div><p class="muted small">${avg>=80?"ผลการฝึกอยู่ในระดับดีมาก รักษาความสม่ำเสมอและลองทำข้อสอบที่ยากขึ้น":avg>=60?"มีพื้นฐานที่ดี ควรทบทวนข้อที่ผิดและเพิ่มความหลากหลายของโจทย์":"ควรทบทวนคำศัพท์และทำแบบฝึกหัดเพิ่มเติมก่อนเพิ่มระดับความยาก"}</p><div class="analysis-line"><span>คะแนนสูงสุด</span><strong>${Math.max(...history.map(x=>x.percent))}%</strong></div><div class="analysis-line"><span>คะแนนต่ำสุด</span><strong>${Math.min(...history.map(x=>x.percent))}%</strong></div><p class="muted small">หมายเหตุ: ชุดตัวอย่างนี้วัดเฉพาะ Vocabulary จึงยังไม่สามารถเปรียบเทียบจุดแข็งระหว่างหมวดวิชาได้</p>`;
+}
+function renderAll(){history=dataService.getHistory();renderDashboard();renderHistory();renderAnalytics();}
+function startTimer(){
+  clearInterval(timerInterval);secondsLeft=900;updateTimer();
+  timerInterval=setInterval(()=>{secondsLeft--;updateTimer();if(secondsLeft<=0){clearInterval(timerInterval);finishExam(true);}},1000);
+}
+function updateTimer(){const m=String(Math.floor(secondsLeft/60)).padStart(2,"0"),s=String(secondsLeft%60).padStart(2,"0");$("#timer").textContent=`${m}:${s}`;}
+function startExam(){
+  currentIndex=0;answers=Array(questions.length).fill(null);examStarted=true;
+  $("#examIntro").classList.add("hidden");$("#examResult").classList.add("hidden");$("#examWorkspace").classList.remove("hidden");
+  startTimer();renderQuestion();
+}
+function renderQuestion(){
+  const q=questions[currentIndex];
+  $("#questionCounter").textContent=`ข้อ ${currentIndex+1} จาก ${questions.length}`;
+  $("#questionNumber").textContent=`QUESTION ${String(currentIndex+1).padStart(2,"0")}`;
+  $("#questionText").textContent=q.question;
+  $("#answeredCounter").textContent=`ตอบแล้ว ${answers.filter(x=>x!==null).length}/${questions.length}`;
+  $("#examProgress").style.width=`${((currentIndex+1)/questions.length)*100}%`;
+  $("#answerOptions").innerHTML=q.options.map((o,i)=>`<label class="option ${answers[currentIndex]===i?"selected":""}"><input type="radio" name="answer" value="${i}" ${answers[currentIndex]===i?"checked":""}><span class="option-key">${"ABCD"[i]}.</span><span>${o}</span></label>`).join("");
+  $$("#answerOptions input").forEach(input=>input.addEventListener("change",e=>{answers[currentIndex]=Number(e.target.value);renderQuestion();}));
+  $("#prevQuestion").disabled=currentIndex===0;
+  $("#nextQuestion").textContent=currentIndex===questions.length-1?"กลับไปตรวจคำตอบ":"ถัดไป →";
+}
+function finishExam(auto=false){
+  if(!examStarted)return;
+  if(!auto && answers.some(x=>x===null)){if(!confirm(`ยังตอบไม่ครบ ${answers.filter(x=>x===null).length} ข้อ ต้องการส่งคำตอบหรือไม่?`))return;}
+  clearInterval(timerInterval);examStarted=false;
+  const details=questions.map((q,i)=>({id:q.id,question:q.question,selected:answers[i],correct:q.answer,options:q.options,explanation:q.explanation,isCorrect:answers[i]===q.answer}));
+  const correct=details.filter(x=>x.isCorrect).length;
+  const attempt={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),date:new Date().toISOString(),title:"English Vocabulary Diagnostic Test",total:questions.length,correct,percent:Math.round(correct/questions.length*100),details};
+  dataService.saveAttempt(attempt);history=dataService.getHistory();
+  $("#examWorkspace").classList.add("hidden");$("#examResult").classList.remove("hidden");
+  $("#examResult").innerHTML=`<div class="panel result-score"><span class="eyebrow">TEST COMPLETED</span><div class="score-circle">${attempt.percent}%</div><h2>${correct} / ${questions.length} คะแนน</h2><p class="muted">${auto?"หมดเวลาทำข้อสอบแล้ว ระบบส่งคำตอบให้อัตโนมัติ":"บันทึกผลการสอบเรียบร้อยแล้ว"}</p><button class="btn primary" id="backDashboard">กลับหน้าภาพรวม</button><button class="btn secondary" id="retryExam">ทำข้อสอบอีกครั้ง</button></div><div class="panel"><h2>เฉลยและคำอธิบายรายข้อ</h2><div class="review-list">${details.map((d,i)=>`<div class="review-item ${d.isCorrect?"correct":"wrong"}"><strong>${i+1}. ${d.question}</strong><p>คำตอบของคุณ: ${d.selected===null?"ไม่ได้ตอบ":`${"ABCD"[d.selected]}. ${d.options[d.selected]}`}<br>เฉลย: ${"ABCD"[d.correct]}. ${d.options[d.correct]}</p><p>${d.explanation}</p></div>`).join("")}</div></div>`;
+  $("#backDashboard").addEventListener("click",()=>navigate("dashboard"));
+  $("#retryExam").addEventListener("click",startExam);
+  renderAll();
+}
+$("#startExam").addEventListener("click",startExam);
+$("#prevQuestion").addEventListener("click",()=>{if(currentIndex>0){currentIndex--;renderQuestion();}});
+$("#nextQuestion").addEventListener("click",()=>{if(currentIndex<questions.length-1){currentIndex++;renderQuestion();}else{currentIndex=0;renderQuestion();}});
+$("#submitExam").addEventListener("click",()=>finishExam(false));
+
+// A1 vocabulary practice: bilingual prompt direction, four randomized answers + E = ไม่รู้.
+const vocabCounts = getVocabularyCounts();
+const levelAvailability = getLevelAvailability();
+$("#vocabBankCount").textContent = vocabCounts.all.toLocaleString("th-TH");
+$("#vocabHeaderCount").textContent = vocabCounts.all.toLocaleString("th-TH");
+["A1","A2","B1","B2"].forEach(level=>$("#count"+level).textContent=vocabCounts[level].toLocaleString("th-TH"));
+$("#countAll").textContent=vocabCounts.all.toLocaleString("th-TH");
+if(levelAvailability.C1 || levelAvailability.C2) $(".level-all b").textContent="A1–C2";
+["C1","C2"].forEach(level=>{
+  const pending = $(`.level-pending[data-level='${level}']`);
+  if(!levelAvailability[level]) return;
+  const input = pending.querySelector("input");
+  input.disabled = false;
+  pending.classList.remove("level-pending");
+  pending.querySelector("small").innerHTML = `Available · <i>${vocabCounts[level].toLocaleString("th-TH")}</i> คำ`;
+});
+function resetVocabSetup(){
+  clearTimeout(vocabFlashTimer);
+  vocabFlashTimer=null;
+  vocabActive=false;
+  vocabQuestions=[];
+  vocabAnswers=[];
+  vocabRevealed=[];
+  vocabIndex=0;
+  $("#vocabWorkspace").classList.add("hidden");
+  $("#vocabResult").classList.add("hidden");
+  $("#vocabIntro").classList.remove("hidden");
+}
+function startVocabPractice(retryIds = []){
+  const isRetry = retryIds.length > 0;
+  const count = $("input[name='vocabQuestionCount']:checked").value;
+  const level = isRetry ? vocabRoundLevel : $("input[name='vocabLevel']:checked").value;
+  const available = level === "all" ? vocabCounts.all : vocabCounts[level];
+  const words = selectVocabulary({count: isRetry ? retryIds.length : count, level, retryIds});
+  if(!words.length){alert("ไม่พบคำศัพท์สำหรับรอบฝึกนี้");return;}
+  if(!isRetry && count !== "all" && Number(count)>available) alert(`ระดับ ${level} มี ${available} คำ ระบบจะเริ่มฝึกเท่าที่มี`);
+  vocabRoundLevel = level;
+  vocabQuestions = createVocabQuestions(words);
+  vocabAnswers = Array(vocabQuestions.length).fill(null);
+  vocabRevealed = Array(vocabQuestions.length).fill(false);
+  vocabIndex = 0;
+  vocabActive = true;
+  $("#vocabIntro").classList.add("hidden");
+  $("#vocabResult").classList.add("hidden");
+  $("#vocabWorkspace").classList.remove("hidden");
+  $("#vocabQuestionTag").textContent = isRetry ? `REVENGE ROUND · ${level}` : `${level} VOCABULARY`;
+  $("#vocabFinish").textContent = isRetry ? "จบรอบแก้มือและดูคะแนน" : "ส่งคำตอบและดูคะแนน";
+  $("#instantRevealToggle").checked = vocabInstantReveal;
+  $("#flashModeToggle").checked = vocabFlashMode;
+  renderVocabQuestion();
+  $("#vocabWorkspace").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function vocabAnswerLabel(question, selection){
+  if(selection === null || selection === undefined) return "ยังไม่ได้เลือก";
+  if(selection === 4) return "E. ไม่รู้";
+  return `${"ABCD"[selection]}. ${question.options[selection]}`;
+}
+function vocabCorrectMapping(question){
+  const partOfSpeech = question.word.pos ? ` · ${question.word.pos}${question.word.posThai ? ` (${question.word.posThai})` : ""}` : "";
+  return `${question.word.word} = ${question.word.meaningTh}${partOfSpeech}`;
+}
+function renderVocabFeedback(question, selected){
+  const feedback = $("#vocabFeedback");
+  if(!vocabRevealed[vocabIndex]){
+    feedback.className = "vocab-feedback hidden";
+    feedback.innerHTML = "";
+    return;
+  }
+  const isCorrect = selected !== null && selected !== 4 && selected === question.answerIndex;
+  const isUnknown = selected === null || selected === 4;
+  feedback.className = `vocab-feedback ${isCorrect?"is-correct":isUnknown?"":"is-wrong"}`;
+  const heading = isCorrect ? "ถูกต้อง! +1 คะแนน" : isUnknown ? "ข้อนี้นับเป็นไม่รู้ · 0 คะแนน" : "ยังไม่ถูก · −0.5 คะแนน";
+  const note = isCorrect ? "เยี่ยมมาก รักษาความแม่นยำไว้!" : isUnknown ? "จดจำคำนี้ไว้ แล้วกลับมาเอาคืนในรอบแก้มือ" : "ไม่เป็นไร อ่านคำแปลให้แม่น แล้วกลับมาแก้มือได้";
+  feedback.innerHTML = `<strong>${heading}</strong><span>${note}</span><br><b>เฉลย: ${vocabCorrectMapping(question)}</b>`;
+}
+function renderVocabQuestion(){
+  if(!vocabQuestions.length) return;
+  const q = vocabQuestions[vocabIndex];
+  const selected = vocabAnswers[vocabIndex];
+  const revealed = vocabRevealed[vocabIndex];
+  $("#vocabQuestionCounter").textContent = `ข้อ ${vocabIndex+1} จาก ${vocabQuestions.length}`;
+  $("#vocabAnsweredCounter").textContent = `เลือกแล้ว ${vocabAnswers.filter(x=>x!==null).length}/${vocabQuestions.length}`;
+  $("#vocabQuestionNumber").textContent = `QUESTION ${String(vocabIndex+1).padStart(2,"0")}`;
+  $("#vocabPromptLabel").textContent = q.promptLabel;
+  $("#vocabQuestionText").textContent = q.prompt;
+  $("#vocabProgress").style.width = `${((vocabIndex+1)/vocabQuestions.length)*100}%`;
+  const optionMarkup = q.options.map((option,index)=>{
+    const isSelected = selected === index;
+    const isCorrectOption = revealed && index === q.answerIndex;
+    const isWrongOption = revealed && isSelected && index !== q.answerIndex;
+    const classes = ["option",isSelected?"selected":"",isCorrectOption?"correct-option":"",isWrongOption?"wrong-option":"",revealed?"disabled":""].filter(Boolean).join(" ");
+    return `<label class="${classes}"><input type="radio" name="vocabAnswer" value="${index}" ${isSelected?"checked":""} ${revealed?"disabled":""}><span class="option-key">${"ABCD"[index]}.</span><span>${option}</span></label>`;
+  }).join("");
+  const unknownMarkup = `<label class="option ${selected===4?"selected":""} ${revealed?"disabled":""}"><input type="radio" name="vocabAnswer" value="4" ${selected===4?"checked":""} ${revealed?"disabled":""}><span class="option-key">E.</span><span>ไม่รู้</span></label>`;
+  $("#vocabOptions").innerHTML = optionMarkup + unknownMarkup;
+  if(!revealed){
+    $$("#vocabOptions input").forEach(input=>input.addEventListener("change",e=>{
+      if(vocabRevealed[vocabIndex]) return;
+      vocabAnswers[vocabIndex] = Number(e.target.value);
+      if(vocabInstantReveal || vocabFlashMode) vocabRevealed[vocabIndex] = true;
+      renderVocabQuestion();
+      if(vocabFlashMode) scheduleFlashAdvance(vocabIndex);
+    }));
+  }
+  renderVocabFeedback(q,selected);
+  $("#vocabPrev").disabled = vocabIndex===0;
+  $("#vocabNext").textContent = revealed ? (vocabIndex===vocabQuestions.length-1 ? "ดูผลคะแนน →" : "ข้อถัดไป →") : "เฉลยคำตอบ →";
+}
+function scheduleFlashAdvance(questionIndex){
+  clearTimeout(vocabFlashTimer);
+  vocabFlashTimer=setTimeout(()=>{
+    if(vocabActive && vocabFlashMode && vocabIndex===questionIndex && vocabRevealed[questionIndex]) advanceVocabQuestion();
+  },2000);
+}
+function advanceVocabQuestion(){
+  clearTimeout(vocabFlashTimer);
+  vocabFlashTimer=null;
+  if(!vocabActive) return;
+  if(!vocabRevealed[vocabIndex]){
+    if(vocabAnswers[vocabIndex]===null) vocabAnswers[vocabIndex]=4;
+    vocabRevealed[vocabIndex]=true;
+    renderVocabQuestion();
+    return;
+  }
+  if(vocabIndex < vocabQuestions.length-1){
+    vocabIndex += 1;
+    renderVocabQuestion();
+  }else finishVocabPractice(false);
+}
+function finishVocabPractice(force){
+  if(!vocabActive) return;
+  clearTimeout(vocabFlashTimer);
+  vocabFlashTimer=null;
+  const unanswered = vocabAnswers.filter(x=>x===null).length;
+  if(!force && unanswered>0 && !confirm(`ยังไม่ได้เลือก ${unanswered} ข้อ จะนับเป็น “ไม่รู้” และส่งผลเลยหรือไม่?`)) return;
+  const result = scoreVocabAnswers(vocabQuestions,vocabAnswers);
+  const attempt = {
+    id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+    date: new Date().toISOString(),
+    title: `${vocabRoundLevel === "all" ? "A1–B2" : vocabRoundLevel} Vocabulary · คลังคำศัพท์`,
+    category: "CEFR Vocabulary",
+    cefrLevel: vocabRoundLevel,
+    total: vocabQuestions.length,
+    correct: result.correct,
+    wrong: result.wrong,
+    unknown: result.unknown,
+    score: result.score,
+    percent: Number(result.percent.toFixed(1)),
+    details: result.details
+  };
+  dataService.saveAttempt(attempt);
+  history = dataService.getHistory();
+  vocabActive = false;
+  $("#vocabWorkspace").classList.add("hidden");
+  $("#vocabResult").classList.remove("hidden");
+  renderVocabResult(attempt);
+  renderAll();
+  $("#vocabResult").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderVocabResult(attempt){
+  const retryIds = getRetryIds(attempt.details);
+  const scoreText = Number(attempt.score).toFixed(1);
+  const review = attempt.details.map((item,index)=>{
+    const statusText = item.status === "correct" ? "ถูกต้อง" : item.status === "wrong" ? "ตอบผิด" : "ไม่รู้";
+    const selectedText = vocabAnswerLabel({options:item.options},item.selected);
+    const correctText = item.direction === "en-th" ? item.word.meaningTh : item.word.word;
+    const partOfSpeech = item.word.pos ? ` · ${item.word.pos}${item.word.posThai ? ` / ${item.word.posThai}` : ""}` : "";
+    return `<article class="vocab-review-item ${item.status}"><strong>${index+1}. ${item.promptLabel} ${item.prompt}</strong><p>ผล: ${statusText} · คำตอบของคุณ: ${selectedText}</p><p>เฉลย: ${correctText} <span>(${item.word.word} = ${item.word.meaningTh}${partOfSpeech})</span></p></article>`;
+  }).join("");
+  $("#vocabResult").innerHTML = `
+    <section class="vocab-result-score"><span class="eyebrow">PRACTICE COMPLETED · ${attempt.cefrLevel === "all" ? "A1–B2" : attempt.cefrLevel}</span><div class="score-number">${scoreText} / ${attempt.total}</div><h2>คะแนนสุทธิ</h2><p>คิดจากตอบถูก +1 · ตอบผิด −0.5 · ไม่รู้ 0</p>
+      <div class="vocab-result-summary">
+        <div class="vocab-result-stat correct"><span>ตอบถูก</span><strong>${attempt.correct}</strong></div>
+        <div class="vocab-result-stat wrong"><span>ตอบผิด</span><strong>${attempt.wrong}</strong></div>
+        <div class="vocab-result-stat unknown"><span>ไม่รู้</span><strong>${attempt.unknown}</strong></div>
+        <div class="vocab-result-stat"><span>คะแนนคิดเป็น</span><strong>${Number(attempt.percent).toFixed(1)}%</strong></div>
+      </div>
+      <div class="vocab-result-actions">
+        ${retryIds.length?`<button class="btn vengeance" id="vocabRevenge">กูแค้น ไอ้เหี้ยกูแค้น 🔥 (${retryIds.length} คำ)</button>`:`<span class="score-pill">ยอดเยี่ยม! ไม่มีคำที่ต้องแก้มือ</span>`}
+        <button class="btn primary" id="vocabNewRound">สุ่มชุดใหม่</button>
+        <button class="btn secondary" id="vocabHome">กลับหน้าหลัก</button>
+      </div>
+    </section>
+    <section class="panel vocab-review-panel"><h2>สรุปคำตอบและเฉลยรายข้อ</h2>${review}</section>`;
+  const revenge = $("#vocabRevenge");
+  if(revenge) revenge.addEventListener("click",()=>startVocabPractice(retryIds));
+  $("#vocabNewRound").addEventListener("click",()=>{
+    resetVocabSetup();
+    $("#vocabIntro").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  $("#vocabHome").addEventListener("click",()=>navigate("dashboard"));
+}
+$("#startVocabPractice").addEventListener("click",()=>startVocabPractice());
+$("#vocabPrev").addEventListener("click",()=>{clearTimeout(vocabFlashTimer);vocabFlashTimer=null;if(vocabIndex>0){vocabIndex-=1;renderVocabQuestion();}});
+$("#vocabNext").addEventListener("click",advanceVocabQuestion);
+$("#vocabFinish").addEventListener("click",()=>finishVocabPractice(false));
+$("#instantRevealToggle").addEventListener("change",e=>{
+  vocabInstantReveal = e.target.checked;
+  if(vocabInstantReveal && vocabAnswers[vocabIndex]!==null) vocabRevealed[vocabIndex]=true;
+  renderVocabQuestion();
+});
+$("#flashModeToggle").addEventListener("change",e=>{
+  vocabFlashMode=e.target.checked;
+  clearTimeout(vocabFlashTimer);
+  vocabFlashTimer=null;
+  if(vocabFlashMode && vocabAnswers[vocabIndex]!==null){vocabRevealed[vocabIndex]=true;renderVocabQuestion();scheduleFlashAdvance(vocabIndex);}
+});
+
+$("#profileForm").addEventListener("submit",e=>{e.preventDefault();profile={name:$("#profileName").value.trim()||"ผู้เข้าสอบ",goal:$("#profileGoal").value.trim()};dataService.saveProfile(profile);setProfileUI();alert("บันทึกโปรไฟล์แล้ว");});
+function downloadJSON(data,name){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+$("#exportHistory").addEventListener("click",()=>downloadJSON({history:dataService.getHistory()},"teacher-exam-history.json"));
+$("#exportAll").addEventListener("click",()=>downloadJSON(dataService.exportAll(),"teacher-exam-backup.json"));
+$("#importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data.profile&&!Array.isArray(data.history))throw new Error("รูปแบบไฟล์ไม่ถูกต้อง");if(!confirm("การนำเข้าจะเขียนทับข้อมูลโปรไฟล์และประวัติเดิม ต้องการดำเนินการหรือไม่?"))return;dataService.importAll(data);profile=dataService.getProfile();setProfileUI();renderAll();alert("นำเข้าข้อมูลสำเร็จ");}catch(err){alert("ไม่สามารถนำเข้าไฟล์ได้: "+err.message);}e.target.value="";});
+
+setProfileUI();renderAll();

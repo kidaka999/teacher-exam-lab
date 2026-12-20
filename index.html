@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf3ff">
+  <meta name="description" content="Teacher Exam Lab พื้นที่ฝึกสอบและติดตามพัฒนาการสำหรับการเตรียมสอบครูผู้ช่วย">
+  <title>Teacher Exam Lab — สนามฝึกสอบครูผู้ช่วย</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#dashboard" aria-label="Teacher Exam Lab หน้าหลัก" data-page-link="dashboard">
+        <span class="brand-mark"><span>TE</span><i>✦</i></span>
+        <span class="brand-copy"><strong>Teacher Exam Lab</strong><small>สนามฝึกสอบครูผู้ช่วย</small></span>
+      </a>
+
+      <button class="mobile-menu" id="mobileMenu" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+
+      <nav class="nav" id="mainNav" aria-label="เมนูหลัก">
+        <button class="nav-link active" data-page="dashboard">หน้าหลัก</button>
+        <button class="nav-link" data-page="exam">คลังข้อสอบ</button>
+        <button class="nav-link" data-page="history">ประวัติ</button>
+        <button class="nav-link" data-page="analytics">สถิติ</button>
+      </nav>
+
+      <div class="top-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="เปิดโหมดมืด" aria-pressed="false"><span aria-hidden="true">☾</span><span class="theme-toggle-text">โหมดมืด</span></button>
+        <button class="profile-shortcut" data-page="profile" aria-label="โปรไฟล์">
+          <span class="avatar" id="avatarSmall">ผ</span>
+          <span id="topUserName">ผู้เข้าสอบ</span>
+        </button>
+        <button class="btn top-cta" data-go="exam">เริ่มฝึก <span>↗</span></button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="page active" id="page-dashboard">
+        <div class="hero-wrap">
+          <button class="hero-arrow hero-prev" id="heroPrev" aria-label="สไลด์ก่อนหน้า">‹</button>
+          <div class="hero-banner" id="heroBanner">
+            <article class="hero-slide active" data-slide="0">
+              <div class="hero-copy">
+                <span class="eyebrow light"><span class="eyebrow-dot"></span> YOUR LEARNING SPACE</span>
+                <h1>เตรียมพร้อม<br><em>สู่เส้นทางครูผู้ช่วย</em></h1>
+
+                <button class="hero-link" data-go="exam">เริ่มต้นฝึกทำข้อสอบ <span>→</span></button>
+              </div>
+              <div class="hero-art art-book" aria-hidden="true">
+                <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+                <div class="spark spark-a">✦</div><div class="spark spark-b">✧</div><div class="spark spark-c">✦</div>
+                <div class="book-stack"><div class="book book-back"></div><div class="book book-mid"></div><div class="book book-front"><span>TE</span><small>LEARNING<br>JOURNAL</small></div></div>
+                <div class="pencil-shape"><span></span></div>
+                <div class="art-label">LEARN · PRACTICE · GROW</div>
+              </div>
+            </article>
+            <article class="hero-slide" data-slide="1">
+              <div class="hero-copy">
+                <span class="eyebrow light"><span class="eyebrow-dot"></span> SMALL STEPS, BIG PROGRESS</span>
+                <h1>ฝึกวันละนิด<br><em>พัฒนาได้ทุกวัน</em></h1>
+                <p>เริ่มจากชุดฝึกสั้น ๆ แล้วค่อยเพิ่มระดับ<br class="desktop-break"> พร้อมเก็บผลการฝึกไว้ดูความก้าวหน้า</p>
+                <button class="hero-link" data-go="analytics">ดูพัฒนาการของฉัน <span>→</span></button>
+              </div>
+              <div class="hero-art art-chart" aria-hidden="true">
+                <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+                <div class="spark spark-a">✦</div><div class="spark spark-b">✧</div>
+                <div class="chart-card"><div class="chart-card-head"><i></i><i></i><i></i></div><div class="chart-bars"><b style="height:32%"></b><b style="height:52%"></b><b style="height:45%"></b><b style="height:76%"></b><b style="height:91%"></b></div><div class="chart-line"></div></div>
+                <div class="mini-medal">✦<small>PROGRESS</small></div>
+                <div class="art-label">YOUR NEXT LEVEL STARTS HERE</div>
+              </div>
+            </article>
+            <article class="hero-slide" data-slide="2">
+              <div class="hero-copy">
+                <span class="eyebrow light"><span class="eyebrow-dot"></span> BUILD YOUR CONFIDENCE</span>
+                <h1>รู้จุดแข็ง<br><em>เติมเต็มจุดที่ต้องพัฒนา</em></h1>
+                <p>ทบทวนข้อที่ผิด ดูคะแนนย้อนหลัง<br class="desktop-break"> และวางแผนฝึกให้ตรงกับเป้าหมาย</p>
+                <button class="hero-link" data-go="history">ดูประวัติการฝึก <span>→</span></button>
+              </div>
+              <div class="hero-art art-target" aria-hidden="true">
+                <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+                <div class="spark spark-a">✦</div><div class="spark spark-b">✧</div>
+                <div class="target-rings"><span></span><span></span><span></span><b>✓</b></div>
+                <div class="floating-note">KEEP<br>GOING!</div>
+                <div class="art-label">EVERY PRACTICE COUNTS</div>
+              </div>
+            </article>
+            <div class="hero-dots" aria-label="เลือกสไลด์">
+              <button class="hero-dot active" data-slide-to="0" aria-label="สไลด์ 1"></button>
+              <button class="hero-dot" data-slide-to="1" aria-label="สไลด์ 2"></button>
+              <button class="hero-dot" data-slide-to="2" aria-label="สไลด์ 3"></button>
+            </div>
+          </div>
+          <button class="hero-arrow hero-next" id="heroNext" aria-label="สไลด์ถัดไป">›</button>
+        </div>
+
+        <div class="section-intro dashboard-intro">
+          <div><span class="eyebrow">YOUR OVERVIEW</span><h2>ภาพรวมการฝึกสอบ</h2></div>
+          <span class="today-chip"><i></i> พื้นที่ฝึกส่วนตัว</span>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card stat-blue"><span class="stat-icon">✎</span><div><span class="stat-label">ทำแบบทดสอบแล้ว</span><strong id="statAttempts">0</strong><small>ครั้ง</small></div></article>
+          <article class="stat-card stat-violet"><span class="stat-icon">◈</span><div><span class="stat-label">คะแนนเฉลี่ย</span><strong id="statAverage">—</strong><small>เปอร์เซ็นต์</small></div></article>
+          <article class="stat-card stat-sky"><span class="stat-icon">✦</span><div><span class="stat-label">คะแนนสูงสุด</span><strong id="statBest">—</strong><small>เปอร์เซ็นต์</small></div></article>
+          <article class="stat-card stat-ice"><span class="stat-icon">✓</span><div><span class="stat-label">ข้อที่ตอบถูก</span><strong id="statCorrect">0</strong><small>ข้อสะสม</small></div></article>
+        </div>
+
+        <div class="dashboard-columns">
+          <section class="dashboard-block categories-block">
+            <div class="block-heading"><div><span class="eyebrow">PRACTICE CATEGORIES</span><h2>หมวดฝึกสอบ <span class="heading-arrow">›</span></h2></div></div>
+            <div class="category-grid">
+              <button class="category-card category-active" data-go="exam">
+                <span class="category-art cat-english">Aa</span><strong>ภาษาอังกฤษ</strong><small>Vocabulary · 10 ข้อ</small><span class="category-go">ฝึกเลย ↗</span>
+              </button>
+              <button class="category-card category-active category-a1" data-go="vocab">
+                <span class="category-art cat-a1">A1</span><strong>โคตรพ่อโคตรแม่คำศัพท์</strong><small>A1-B2 Vocabulary · 1000+ คำ</small><span class="category-go">เปิดคลังคำศัพท์ ↗</span><span class="new-chip">NEW</span>
+              </button>
+              <div class="category-card category-muted"><span class="category-art cat-logic">∑</span><strong>ความสามารถทั่วไป</strong><small>กำลังจัดเตรียม</small><span class="coming-soon">เร็ว ๆ นี้</span></div>
+              <div class="category-card category-muted"><span class="category-art cat-law">§</span><strong>กฎหมายการศึกษา</strong><small>กำลังจัดเตรียม</small><span class="coming-soon">เร็ว ๆ นี้</span></div>
+              <div class="category-card category-muted"><span class="category-art cat-teacher">✧</span><strong>วิชาชีพครู</strong><small>กำลังจัดเตรียม</small><span class="coming-soon">เร็ว ๆ นี้</span></div>
+            </div>
+            <button class="view-more" data-go="exam">ดูแบบทดสอบที่มีอยู่ <span>→</span></button>
+          </section>
+
+          <section class="dashboard-block search-block">
+            <div class="block-heading"><div><span class="eyebrow">FIND YOUR PRACTICE</span><h2>ค้นหาแบบฝึก</h2></div><span class="heading-search">⌕</span></div>
+            <label class="search-field"><span>⌕</span><input id="practiceSearch" type="search" placeholder="ค้นหาหมวดหรือหัวข้อ..." autocomplete="off"><button id="clearSearch" type="button" aria-label="ล้างคำค้น">×</button></label>
+            <div class="search-suggestions" id="searchSuggestions">
+              <button data-search="Vocabulary">Vocabulary <span>↗</span></button>
+              <button data-search="คำศัพท์ภาษาอังกฤษ">คำศัพท์ภาษาอังกฤษ <span>↗</span></button>
+              <button data-search="A1 Vocabulary">A1 Vocabulary <span>↗</span></button>
+              <button data-search="แบบทดสอบ 10 ข้อ">แบบทดสอบ 10 ข้อ <span>↗</span></button>
+              <button class="suggestion-dark" data-search="ครูผู้ช่วย ภาค ก">ครูผู้ช่วย ภาค ก <span>↗</span></button>
+            </div>
+            <div class="search-result-note" id="searchResultNote" aria-live="polite">เลือกหัวข้อเพื่อเริ่มฝึกภาษาอังกฤษ</div>
+            <div class="recent-activity"><div class="recent-heading"><strong>การสอบล่าสุด</strong><span>RECENT</span></div><div id="recentActivity" class="empty-state compact">ยังไม่มีประวัติการสอบ<br>เริ่มทำแบบทดสอบเพื่อบันทึกผล</div></div>
+          </section>
+
+        </div>
+
+        <section class="panel progress-panel">
+          <div class="panel-heading"><div><span class="eyebrow">YOUR PROGRESS</span><h2>พัฒนาการคะแนน</h2></div><span class="muted small">คะแนน 5 ครั้งล่าสุด</span></div>
+          <div id="dashboardChart" class="chart-area"><div class="empty-state">ทำแบบทดสอบอย่างน้อย 1 ครั้งเพื่อดูกราฟ</div></div>
+        </section>
+        <p class="notice"><span>ⓘ</span> หมายเหตุ: เวอร์ชันทดลองนี้เก็บข้อมูลในเบราว์เซอร์และอุปกรณ์ที่ใช้อยู่เท่านั้น ยังไม่มีบัญชีสมาชิกหรือการซิงก์ข้ามอุปกรณ์</p>
+      </section>
+
+      <section class="page" id="page-exam">
+        <div class="section-title"><div><span class="eyebrow">PRACTICE TEST</span><h1>แบบทดสอบคำศัพท์ภาษาอังกฤษ</h1><p class="muted">Vocabulary · ระดับพื้นฐานถึงปานกลาง</p></div><div class="timer-box"><small>เวลาคงเหลือ</small><strong id="timer">15:00</strong></div></div>
+        <div id="examIntro" class="panel exam-intro">
+          <span class="eyebrow">ENGLISH VOCABULARY</span><h2>English Vocabulary Diagnostic Test</h2>
+          <p class="muted">ทดสอบความเข้าใจคำศัพท์จากบริบทประโยค จำนวน 10 ข้อ คะแนนเต็ม 10 คะแนน</p>
+          <ul class="clean-list"><li>เลือกคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว</li><li>สามารถย้อนกลับไปเปลี่ยนคำตอบได้ก่อนส่ง</li><li>ระบบจะบันทึกผลเมื่อกดส่งคำตอบ</li><li>ผลสอบจะถูกเก็บไว้ในเบราว์เซอร์นี้</li></ul>
+          <button class="btn primary" id="startExam">เริ่มทำข้อสอบ <span>→</span></button>
+        </div>
+        <div id="examWorkspace" class="hidden">
+          <div class="exam-progress-row"><span id="questionCounter">ข้อ 1 จาก 10</span><span id="answeredCounter">ตอบแล้ว 0/10</span></div>
+          <div class="progress-track"><div id="examProgress" class="progress-fill"></div></div>
+          <article class="panel question-panel"><div class="question-top"><span class="tag">VOCABULARY</span><span id="questionNumber" class="muted small">QUESTION 01</span></div><h2 id="questionText"></h2><div id="answerOptions" class="options"></div><div class="question-controls"><button class="btn secondary" id="prevQuestion">← ก่อนหน้า</button><button class="btn primary" id="nextQuestion">ถัดไป →</button></div></article>
+          <div class="submit-row"><span class="muted small">ตรวจสอบคำตอบให้ครบก่อนส่งข้อสอบ</span><button class="btn danger" id="submitExam">ส่งคำตอบและตรวจคะแนน</button></div>
+        </div>
+        <div id="examResult" class="hidden"></div>
+      </section>
+
+      <section class="page" id="page-vocab">
+        <div class="section-title"><div><span class="eyebrow">CEFR VOCABULARY LAB</span><h1>โคตรพ่อโคตรแม่คำศัพท์</h1><p class="muted"></p></div><span class="today-chip"><i></i> คลัง <span id="vocabHeaderCount">1,025</span> คำ</span></div>
+
+        <div id="vocabIntro" class="panel vocab-intro">
+          <div class="vocab-intro-head"><div><span class="eyebrow">BUILD YOUR WORD POWER</span><h2>รู้ศัพท์ให้แน่น ไม่เดาสุ่มไปวัน ๆ</h2><p class="muted"></p></div><div class="vocab-big-count"><strong id="vocabBankCount">1,025</strong><span>คำในคลัง</span></div></div>
+          <div class="vocab-rules-grid">
+            <div><span class="rule-mark rule-correct">+1</span><strong>ตอบถูก</strong><small>บวก 1 คะแนน</small></div>
+            <div><span class="rule-mark rule-wrong">−0.5</span><strong>ตอบผิด</strong><small>หักครึ่งคะแนน</small></div>
+            <div><span class="rule-mark rule-unknown">0</span><strong>ไม่รู้</strong><small>ไม่บวกไม่หัก</small></div>
+          </div>
+          <fieldset class="cefr-level-control"><legend>เลือกระดับที่ต้องการฝึก</legend><div class="cefr-level-options" role="radiogroup" aria-label="ระดับ CEFR"><label><input type="radio" name="vocabLevel" value="A1" checked><span><b>A1</b><small>Beginner · <i id="countA1">—</i> คำ</small></span></label><label><input type="radio" name="vocabLevel" value="A2"><span><b>A2</b><small>Elementary · <i id="countA2">—</i> คำ</small></span></label><label><input type="radio" name="vocabLevel" value="B1"><span><b>B1</b><small>Intermediate · <i id="countB1">—</i> คำ</small></span></label><label><input type="radio" name="vocabLevel" value="B2"><span><b>B2</b><small>Upper Intermediate · <i id="countB2">—</i> คำ</small></span></label><label class="level-pending" data-level="C1"><input type="radio" name="vocabLevel" value="C1" disabled><span><b>C1</b><small>Coming soon · ยังไม่มีข้อมูล</small></span></label><label class="level-pending" data-level="C2"><input type="radio" name="vocabLevel" value="C2" disabled><span><b>C2</b><small>Coming soon · ยังไม่มีข้อมูล</small></span></label><label class="level-all"><input type="radio" name="vocabLevel" value="all"><span><b>A1–B2</b><small>ทุกระดับ · <i id="countAll">—</i> คำ</small></span></label></div></fieldset>
+          <div class="vocab-start-row">
+            <fieldset class="question-count-control">
+              <legend>เลือกจำนวนข้อที่ต้องการฝึก</legend>
+              <div class="question-count-options" role="radiogroup" aria-label="จำนวนข้อที่ต้องการฝึก">
+                <label><input type="radio" name="vocabQuestionCount" value="10"><span>10 <small>ข้อ</small></span></label>
+                <label><input type="radio" name="vocabQuestionCount" value="20" checked><span>20 <small>ข้อ</small></span></label>
+                <label><input type="radio" name="vocabQuestionCount" value="50"><span>50 <small>ข้อ</small></span></label>
+                <label><input type="radio" name="vocabQuestionCount" value="100"><span>100 <small>ข้อ</small></span></label>
+                <label class="count-all"><input type="radio" name="vocabQuestionCount" value="all"><span>ทั้งหมด <small></small></span></label>
+              </div>
+            </fieldset>
+            <button class="btn primary" id="startVocabPractice">เริ่มตะลุยคำศัพท์ <span>→</span></button>
+          </div>
+
+        </div>
+
+        <div id="vocabWorkspace" class="hidden">
+          <div class="vocab-workspace-top"><div><div class="exam-progress-row"><span id="vocabQuestionCounter">ข้อ 1 จาก 20</span><span id="vocabAnsweredCounter">เลือกแล้ว 0/20</span></div><div class="progress-track"><div id="vocabProgress" class="progress-fill"></div></div></div>
+            <div class="vocab-mode-toggles"><label class="instant-toggle" for="instantRevealToggle"><input type="checkbox" id="instantRevealToggle"><span class="toggle-ui"></span><span><strong>เฉลยเลย</strong><small>ปิดไว้เพื่อเลือกแก้ก่อนกดถัดไป</small></span></label><label class="instant-toggle flash-toggle" for="flashModeToggle"><input type="checkbox" id="flashModeToggle"><span class="toggle-ui"></span><span><strong>The Flash ⚡</strong><small>เฉลยแล้วไปข้อต่อไปใน 2 วิ</small></span></label></div>
+          </div>
+          <article class="panel question-panel vocab-question-panel">
+            <div class="question-top"><span class="tag" id="vocabQuestionTag">A1 VOCABULARY</span><span id="vocabQuestionNumber" class="muted small">QUESTION 01</span></div>
+            <p id="vocabPromptLabel" class="vocab-prompt-label">คำศัพท์ภาษาอังกฤษนี้หมายถึงอะไร?</p>
+            <h2 id="vocabQuestionText" class="vocab-question-text"></h2>
+            <div id="vocabOptions" class="options vocab-options"></div>
+            <div id="vocabFeedback" class="vocab-feedback hidden" aria-live="polite"></div>
+            <div class="question-controls"><button class="btn secondary" id="vocabPrev">← ก่อนหน้า</button><button class="btn primary" id="vocabNext">เฉลย →</button></div>
+          </article>
+          <div class="submit-row"><span class="muted small">ข้อที่ยังไม่เลือกจะนับเป็น “ไม่รู้” เมื่อส่งผล</span><button class="btn danger" id="vocabFinish">ส่งคำตอบและดูคะแนน</button></div>
+        </div>
+        <div id="vocabResult" class="hidden"></div>
+      </section>
+
+      <section class="page" id="page-history">
+        <div class="section-title"><div><span class="eyebrow">EXAM RECORDS</span><h1>ประวัติการสอบ</h1><p class="muted">รายการผลการทำแบบทดสอบที่บันทึกไว้ในอุปกรณ์นี้</p></div><button class="btn secondary" id="exportHistory">ส่งออกข้อมูล JSON ↓</button></div>
+        <div class="panel table-panel"><div id="historyTable"></div></div>
+      </section>
+
+      <section class="page" id="page-analytics">
+        <div class="section-title"><div><span class="eyebrow">PERFORMANCE</span><h1>วิเคราะห์ผลการฝึกสอบ</h1><p class="muted">ดูแนวโน้มคะแนนและหัวข้อที่ควรพัฒนา</p></div></div>
+        <div class="stats-grid two"><article class="stat-card"><span class="stat-label">คะแนนเฉลี่ยสะสม</span><strong id="analyticsAverage">—</strong></article><article class="stat-card"><span class="stat-label">จำนวนครั้งที่สอบ</span><strong id="analyticsAttempts">0</strong></article></div>
+        <div class="content-grid"><article class="panel"><div class="panel-heading"><h2>แนวโน้มคะแนน</h2></div><div id="analyticsChart" class="chart-area"><div class="empty-state">ยังไม่มีข้อมูล</div></div></article><article class="panel"><div class="panel-heading"><h2>จุดเด่นและจุดที่ควรพัฒนา</h2></div><div id="strengthWeakness" class="empty-state">ทำแบบทดสอบเพื่อดูการวิเคราะห์</div></article></div><article class="panel"><div class="panel-heading"><h2>ความก้าวหน้าแยกตามระดับ CEFR</h2></div><div id="cefrAnalytics" class="cefr-analytics"></div></article>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="section-title"><div><span class="eyebrow">PERSONAL SPACE</span><h1>โปรไฟล์ผู้เข้าสอบ</h1><p class="muted">ข้อมูลนี้จัดเก็บไว้ในเบราว์เซอร์เครื่องนี้</p></div></div>
+        <div class="panel profile-panel"><div class="profile-avatar" id="profileAvatar">ผ</div><form id="profileForm" class="profile-form"><label>ชื่อที่ใช้แสดงผล<input id="profileName" maxlength="40" placeholder="ระบุชื่อ"></label><label>เป้าหมายการสอบ<input id="profileGoal" maxlength="100" placeholder="เช่น เตรียมสอบครูผู้ช่วย ภาค ก"></label><button class="btn primary" type="submit">บันทึกโปรไฟล์</button></form></div>
+        <div class="panel backup-panel"><h2>สำรองและกู้คืนข้อมูล</h2><p class="muted">ส่งออกประวัติสอบและโปรไฟล์เป็นไฟล์ JSON เพื่อเก็บสำรอง หรือใช้ไฟล์สำรองเพื่อนำข้อมูลกลับมา</p><div class="button-row"><button class="btn secondary" id="exportAll">ส่งออกข้อมูลทั้งหมด</button><label class="btn secondary file-button">นำเข้าไฟล์สำรอง<input type="file" id="importFile" accept=".json,application/json" hidden></label></div></div>
+      </section>
+
+      <footer class="footer"><span class="footer-brand">TE ✦ Teacher Exam Lab</span><span>Prototype v0.3 · Private practice space</span></footer>
+    </main>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
