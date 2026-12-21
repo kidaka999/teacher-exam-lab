@@ -1,4 +1,5 @@
 import { cefrLevelAvailability, cefrVocabulary } from "./cefrVocabulary.js";
+import { selectAdaptiveItems } from "./adaptiveEngine.js";
 
 export function shuffle(list, random = Math.random) {
   const copy = [...list];
@@ -38,13 +39,33 @@ export function getLevelAvailability() {
   return { ...cefrLevelAvailability };
 }
 
-export function selectVocabulary({ count = 20, level = "all", retryIds = [], bank = cefrVocabulary } = {}) {
+export function selectVocabulary({
+  count = 20,
+  level = "all",
+  retryIds = [],
+  bank = cefrVocabulary,
+  adaptiveRecords = null,
+  recentIds = [],
+  now = Date.now(),
+  random = Math.random
+} = {}) {
   if (retryIds.length) {
     const retrySet = new Set(retryIds);
-    return shuffle(bank.filter((item) => retrySet.has(item.id)));
+    return shuffle(bank.filter((item) => retrySet.has(item.id)), random);
   }
   const scopedBank = level === "all" ? bank : bank.filter((item) => item.cefrLevel === level);
-  const shuffled = shuffle(scopedBank);
+  if (adaptiveRecords && typeof adaptiveRecords === "object") {
+    return selectAdaptiveItems({
+      items: scopedBank,
+      itemType: "vocabulary",
+      count,
+      recordsMap: adaptiveRecords,
+      recentIds,
+      now,
+      random
+    });
+  }
+  const shuffled = shuffle(scopedBank, random);
   return count === "all" ? shuffled : shuffled.slice(0, Math.min(Number(count) || 20, scopedBank.length));
 }
 

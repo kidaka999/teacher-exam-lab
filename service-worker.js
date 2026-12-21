@@ -1,7 +1,7 @@
 const appScope = new URL(self.registration.scope);
 const scopeKey = appScope.pathname.replace(/[^a-z0-9_-]/gi, "_");
 const cachePrefix = `teacher-exam-lab-${scopeKey}-`;
-const cacheVersion = "v5";
+const cacheVersion = "v6";
 const cacheName = `${cachePrefix}${cacheVersion}`;
 const shellPaths = [
   "index.html",
@@ -14,6 +14,7 @@ const shellPaths = [
   "js/pwa.js",
   "js/storage.js",
   "js/vocabEngine.js",
+  "js/adaptiveEngine.js",
   "js/cefrVocabulary.js",
   "icons/icon-192.png",
   "icons/icon-512.png",

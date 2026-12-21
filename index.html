@@ -151,6 +151,14 @@
           <div class="panel-heading"><div><span class="eyebrow">YOUR PROGRESS</span><h2>พัฒนาการคะแนน</h2></div><span class="muted small">คะแนน 5 ครั้งล่าสุด</span></div>
           <div id="dashboardChart" class="chart-area"><div class="empty-state">ทำแบบทดสอบอย่างน้อย 1 ครั้งเพื่อดูกราฟ</div></div>
         </section>
+
+        <section class="panel memory-overview-panel" aria-labelledby="dashMemoryHeading">
+          <div class="panel-heading">
+            <div><span class="eyebrow">ADAPTIVE MEMORY</span><h2 id="dashMemoryHeading">ความก้าวหน้าการจำ</h2></div>
+            <button class="btn secondary memory-jump-btn" type="button" data-page="analytics">ดูรายละเอียดทั้งหมด →</button>
+          </div>
+          <div id="dashboardMemorySummary" class="memory-compact-summary"></div>
+        </section>
         <p class="notice"><span>ⓘ</span> หมายเหตุ: เวอร์ชันทดลองนี้เก็บข้อมูลในเบราว์เซอร์และอุปกรณ์ที่ใช้อยู่เท่านั้น ยังไม่มีบัญชีสมาชิกหรือการซิงก์ข้ามอุปกรณ์</p>
       </section>
 
@@ -165,7 +173,7 @@
         <div id="examWorkspace" class="hidden">
           <div class="exam-progress-row"><span id="questionCounter">ข้อ 1 จาก 10</span><span id="answeredCounter">ตอบแล้ว 0/10</span></div>
           <div class="progress-track"><div id="examProgress" class="progress-fill"></div></div>
-          <article class="panel question-panel"><div class="question-top"><span class="tag">VOCABULARY</span><span id="questionNumber" class="muted small">QUESTION 01</span></div><h2 id="questionText"></h2><div id="answerOptions" class="options"></div><div class="question-controls"><button class="btn secondary" id="prevQuestion">← ก่อนหน้า</button><button class="btn primary" id="nextQuestion">ถัดไป →</button></div></article>
+          <article class="panel question-panel"><div class="question-top"><div class="question-tags"><span class="tag">VOCABULARY</span><span id="examMemoryBadge" class="memory-badge memory-level-0">Level 0 · ยังไม่เคยประเมิน</span></div><span id="questionNumber" class="muted small">QUESTION 01</span></div><h2 id="questionText"></h2><div id="answerOptions" class="options"></div><div class="question-controls"><button class="btn secondary" id="prevQuestion">← ก่อนหน้า</button><button class="btn primary" id="nextQuestion">ถัดไป →</button></div></article>
           <div class="submit-row"><span class="muted small">ตรวจสอบคำตอบให้ครบก่อนส่งข้อสอบ</span><button class="btn danger" id="submitExam">ส่งคำตอบและตรวจคะแนน</button></div>
         </div>
         <div id="examResult" class="hidden"></div>
@@ -203,7 +211,7 @@
             <div class="vocab-mode-toggles"><label class="instant-toggle" for="instantRevealToggle"><input type="checkbox" id="instantRevealToggle"><span class="toggle-ui"></span><span><strong>เฉลยเลย</strong><small>ปิดไว้เพื่อเลือกแก้ก่อนกดถัดไป</small></span></label><label class="instant-toggle flash-toggle" for="flashModeToggle"><input type="checkbox" id="flashModeToggle"><span class="toggle-ui"></span><span><strong>The Flash ⚡</strong><small>เฉลยแล้วไปข้อต่อไปใน 2 วิ</small></span></label></div>
           </div>
           <article class="panel question-panel vocab-question-panel">
-            <div class="question-top"><span class="tag" id="vocabQuestionTag">A1 VOCABULARY</span><span id="vocabQuestionNumber" class="muted small">QUESTION 01</span></div>
+            <div class="question-top"><div class="question-tags"><span class="tag" id="vocabQuestionTag">A1 VOCABULARY</span><span id="vocabMemoryBadge" class="memory-badge memory-level-0">Level 0 · ยังไม่เคยประเมิน</span></div><span id="vocabQuestionNumber" class="muted small">QUESTION 01</span></div>
             <p id="vocabPromptLabel" class="vocab-prompt-label">คำศัพท์ภาษาอังกฤษนี้หมายถึงอะไร?</p>
             <h2 id="vocabQuestionText" class="vocab-question-text"></h2>
             <div id="vocabOptions" class="options vocab-options"></div>
@@ -221,8 +229,54 @@
       </section>
 
       <section class="page" id="page-analytics">
-        <div class="section-title"><div><span class="eyebrow">PERFORMANCE</span><h1>วิเคราะห์ผลการฝึกสอบ</h1><p class="muted">ดูแนวโน้มคะแนนและหัวข้อที่ควรพัฒนา</p></div></div>
+        <div class="section-title"><div><span class="eyebrow">PERFORMANCE</span><h1>วิเคราะห์ผลการฝึกสอบ</h1><p class="muted">ดูแนวโน้มคะแนน ความจำตามระดับ และหัวข้อที่ควรพัฒนา</p></div></div>
         <div class="stats-grid two"><article class="stat-card"><span class="stat-label">คะแนนเฉลี่ยสะสม</span><strong id="analyticsAverage">—</strong></article><article class="stat-card"><span class="stat-label">จำนวนครั้งที่สอบ</span><strong id="analyticsAttempts">0</strong></article></div>
+
+        <article class="panel memory-dashboard-panel" id="memoryDashboard" aria-labelledby="memoryDashboardTitle">
+          <div class="memory-dashboard-head">
+            <div>
+              <span class="eyebrow">ADAPTIVE LEARNING &amp; MEMORY PROGRESS</span>
+              <h2 id="memoryDashboardTitle">ระดับความสามารถในการจดจำ</h2>
+              <p class="muted small">ข้อมูลจริงจากคลังคำศัพท์และคลังข้อสอบ แยกสถานะ “ยังไม่เคยประเมิน” ออกจาก “จำไม่ได้”</p>
+            </div>
+            <div class="memory-filter-tabs" role="tablist" aria-label="ตัวกรองคลังข้อมูลความจำ">
+              <button class="memory-filter-btn active" type="button" role="tab" aria-selected="true" data-memory-filter="all">ภาพรวมทั้งหมด</button>
+              <button class="memory-filter-btn" type="button" role="tab" aria-selected="false" data-memory-filter="vocabulary">คลังคำศัพท์</button>
+              <button class="memory-filter-btn" type="button" role="tab" aria-selected="false" data-memory-filter="question">คลังข้อสอบ</button>
+            </div>
+          </div>
+
+          <div id="memoryKeyMetrics" class="memory-key-metrics"></div>
+
+          <div class="memory-bar-block">
+            <div class="memory-bar-caption">
+              <strong id="memoryTotalCaption">ทั้งหมด 0 รายการ</strong>
+              <span id="memoryBreakdownCaption" class="muted small"></span>
+            </div>
+            <div id="memoryStackedBar" class="memory-stacked-bar" role="img" aria-label="สัดส่วนระดับความจำ 5 ระดับ"></div>
+          </div>
+
+          <div id="memoryLevelGrid" class="memory-level-grid" role="list" aria-label="สถิติความจำ 5 ระดับ"></div>
+
+          <div id="memoryDetailPanel" class="memory-detail-panel hidden" aria-live="polite">
+            <div class="memory-detail-head">
+              <div>
+                <h3 id="memoryDetailTitle">รายละเอียดระดับความจำ</h3>
+                <p id="memoryDetailSubtitle" class="muted small"></p>
+              </div>
+              <div class="memory-detail-controls">
+                <input id="memoryDetailSearch" class="memory-detail-search" type="search" placeholder="ค้นหาในระดับนี้..." autocomplete="off">
+                <button id="memoryDetailClose" class="btn secondary memory-detail-close" type="button">ปิดรายละเอียด</button>
+              </div>
+            </div>
+            <div id="memoryDetailList" class="memory-detail-list"></div>
+            <div class="memory-detail-footer">
+              <span id="memoryDetailCount" class="muted small"></span>
+              <button id="memoryDetailMore" class="btn secondary hidden" type="button">แสดงเพิ่มเติม</button>
+            </div>
+          </div>
+        </article>
+
         <div class="content-grid"><article class="panel"><div class="panel-heading"><h2>แนวโน้มคะแนน</h2></div><div id="analyticsChart" class="chart-area"><div class="empty-state">ยังไม่มีข้อมูล</div></div></article><article class="panel"><div class="panel-heading"><h2>จุดเด่นและจุดที่ควรพัฒนา</h2></div><div id="strengthWeakness" class="empty-state">ทำแบบทดสอบเพื่อดูการวิเคราะห์</div></article></div><article class="panel"><div class="panel-heading"><h2>ความก้าวหน้าแยกตามระดับ CEFR</h2></div><div id="cefrAnalytics" class="cefr-analytics"></div></article>
       </section>
 

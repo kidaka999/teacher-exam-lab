@@ -1,6 +1,15 @@
 import { questions } from "./questions.js";
+import { cefrVocabulary } from "./cefrVocabulary.js";
 import { dataService } from "./dataService.js";
 import { createVocabQuestions, getRetryIds, scoreVocabAnswers, selectVocabulary, getLevelAvailability, getVocabularyCounts } from "./vocabEngine.js";
+import {
+  MEMORY_LEVEL_META,
+  combineMemorySummaries,
+  computeMemorySummary,
+  getRecordForItem,
+  recordAnswer,
+  selectAdaptiveItems
+} from "./adaptiveEngine.js";
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -21,7 +30,249 @@ themeToggle.addEventListener("click",()=>{const theme=document.body.classList.co
 let profile = dataService.getProfile();
 let history = dataService.getHistory();
 let currentIndex = 0, answers = [], timerInterval = null, secondsLeft = 900, examStarted = false;
+let examQuestions = [...questions], examRecordedIds = new Set();
 let vocabQuestions = [], vocabAnswers = [], vocabRevealed = [], vocabIndex = 0, vocabActive = false, vocabInstantReveal = false, vocabFlashMode = false, vocabFlashTimer = null, vocabRoundLevel = "A1";
+let vocabRecordedIds = new Set();
+let memoryFilter = "all", selectedMemoryLevel = null, memoryDetailQuery = "", memoryDetailLimit = 30;
+let lastMemorySummary = null;
+
+function escapeHtml(value){
+  return String(value ?? "")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#39;");
+}
+
+function formatThaiDate(iso){
+  if(!iso) return "ยังไม่เคยทบทวน";
+  const date = new Date(iso);
+  if(Number.isNaN(date.getTime())) return "ยังไม่เคยทบทวน";
+  return date.toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"});
+}
+
+function formatPercent(value){
+  const num = Number(value) || 0;
+  if(num === 0) return "0%";
+  if(num < 0.1) return "<0.1%";
+  return Number.isInteger(num) ? `${num}%` : `${num.toFixed(1)}%`;
+}
+
+function memoryBadgeText(level){
+  const meta = MEMORY_LEVEL_META[level] || MEMORY_LEVEL_META[0];
+  return `Level ${meta.level} · ${meta.labelTh}`;
+}
+
+function updateMemoryBadge(el, itemType, itemId){
+  if(!el) return;
+  const recordsMap = dataService.getAdaptiveRecords(itemType);
+  const record = getRecordForItem(recordsMap, itemId, itemType, dataService.getActiveProfileId());
+  const level = record.totalAttempts === 0 ? 0 : Math.min(4, Math.max(1, record.memoryLevel || 1));
+  el.className = `memory-badge memory-level-${level}`;
+  el.textContent = memoryBadgeText(level);
+  el.title = `ถูก ${record.correctCount} · ผิด ${record.wrongCount} · ต่อเนื่อง ${record.correctStreak}`;
+}
+
+function recordAdaptiveOutcome(itemType, itemId, outcome, guardSet){
+  if(!itemId || !["correct","wrong","unknown"].includes(outcome)) return null;
+  if(guardSet && guardSet.has(itemId)) return null;
+  const profileId = dataService.getActiveProfileId();
+  const recordsMap = dataService.getAdaptiveRecords(itemType, profileId);
+  const existing = recordsMap[itemId] || null;
+  const updated = recordAnswer(existing, {
+    userId: profileId,
+    itemId,
+    itemType,
+    outcome,
+    now: Date.now()
+  });
+  dataService.saveAdaptiveRecord(updated, profileId);
+  if(guardSet) guardSet.add(itemId);
+  return updated;
+}
+
+function getMemorySummaryForScope(scope = memoryFilter){
+  const profileId = dataService.getActiveProfileId();
+  const allRecords = dataService.getAllAdaptiveRecords(profileId);
+  const vocabSummary = computeMemorySummary(cefrVocabulary, allRecords.vocabulary, "vocabulary");
+  const questionSummary = computeMemorySummary(questions, allRecords.question, "question");
+  if(scope === "vocabulary") return vocabSummary;
+  if(scope === "question") return questionSummary;
+  return combineMemorySummaries(vocabSummary, questionSummary);
+}
+
+function renderStackedBarHtml(summary){
+  if(!summary || summary.total === 0) return "";
+  return MEMORY_LEVEL_META.map(meta=>{
+    const count = summary.counts[meta.level] || 0;
+    const pct = summary.levelPercents[meta.level] || 0;
+    if(count <= 0) return "";
+    const widthPct = Math.max(pct, 0.8);
+    return `<span class="memory-bar-seg memory-level-${meta.level}" style="width:${widthPct}%" title="Level ${meta.level} ${meta.labelTh}: ${count.toLocaleString("th-TH")} รายการ (${formatPercent(pct)})"></span>`;
+  }).join("");
+}
+
+function renderDashboardMemorySummary(){
+  const container = $("#dashboardMemorySummary");
+  if(!container) return;
+  const summary = getMemorySummaryForScope("all");
+  const legendHtml = MEMORY_LEVEL_META.map(meta=>{
+    const count = summary.counts[meta.level] || 0;
+    return `<span class="memory-legend-item"><i class="memory-dot memory-level-${meta.level}"></i><span>${meta.labelTh}</span><strong>${count.toLocaleString("th-TH")}</strong></span>`;
+  }).join("");
+  container.innerHTML = `
+    <div class="memory-compact-stats">
+      <div class="memory-compact-stat"><span>ประเมินแล้ว</span><strong>${summary.assessed.toLocaleString("th-TH")} <small>/ ${summary.total.toLocaleString("th-TH")}</small></strong></div>
+      <div class="memory-compact-stat"><span>จำได้ &amp; จำได้แม่น</span><strong>${formatPercent(summary.knownPercent)}</strong></div>
+      <div class="memory-compact-stat"><span>ต้องฝึกเพิ่มเติม (Level 1)</span><strong>${summary.needsPractice.toLocaleString("th-TH")} <small>รายการ</small></strong></div>
+    </div>
+    <div class="memory-stacked-bar compact" role="img" aria-label="สรุปสัดส่วนระดับความจำ">${renderStackedBarHtml(summary)}</div>
+    <div class="memory-compact-legend">${legendHtml}</div>`;
+}
+
+function renderMemoryDetailPanel(summary = lastMemorySummary){
+  const panel = $("#memoryDetailPanel");
+  if(!panel) return;
+  if(selectedMemoryLevel === null || !summary){
+    panel.classList.add("hidden");
+    return;
+  }
+  const meta = MEMORY_LEVEL_META[selectedMemoryLevel];
+  const entries = summary.itemsByLevel[selectedMemoryLevel] || [];
+  const query = memoryDetailQuery.trim().toLocaleLowerCase("th-TH");
+  const filtered = query
+    ? entries.filter(({item, itemType})=>{
+        if(itemType === "vocabulary"){
+          return `${item.word || ""} ${item.meaningTh || ""} ${item.cefrLevel || ""} ${item.pos || ""}`.toLocaleLowerCase("th-TH").includes(query);
+        }
+        return `${item.question || ""} ${item.topic || ""} ${item.id || ""}`.toLocaleLowerCase("th-TH").includes(query);
+      })
+    : entries;
+
+  panel.classList.remove("hidden");
+  panel.className = `memory-detail-panel memory-detail-level-${meta.level}`;
+  $("#memoryDetailTitle").innerHTML = `<span class="memory-badge memory-level-${meta.level}">Level ${meta.level}</span> ${escapeHtml(meta.labelTh)} (${escapeHtml(meta.labelEn)})`;
+  $("#memoryDetailSubtitle").textContent = `${meta.description} · พบ ${filtered.length.toLocaleString("th-TH")} รายการ`;
+
+  const listEl = $("#memoryDetailList");
+  const visible = filtered.slice(0, memoryDetailLimit);
+  if(!visible.length){
+    listEl.innerHTML = `<div class="empty-state compact">${query ? "ไม่พบรายการที่ตรงกับคำค้นหา" : "ยังไม่มีรายการในระดับความจำนี้"}</div>`;
+  } else {
+    listEl.innerHTML = visible.map(({item, itemType, record})=>{
+      if(itemType === "vocabulary"){
+        const posText = item.pos ? `<span>${escapeHtml(item.pos)}${item.posThai ? ` (${escapeHtml(item.posThai)})` : ""}</span>` : "";
+        const cefrTag = item.cefrLevel ? `<span class="memory-item-chip">${escapeHtml(item.cefrLevel)}</span>` : "";
+        return `<article class="memory-detail-item">
+          <div class="memory-item-main">
+            <div class="memory-item-title"><strong>${escapeHtml(item.word)}</strong>${cefrTag}<span class="memory-item-type">Vocabulary</span></div>
+            <p class="memory-item-sub">${escapeHtml(item.meaningTh)}${posText ? ` · ${posText}` : ""}</p>
+          </div>
+          <dl class="memory-item-metrics">
+            <div><dt>ถูก</dt><dd>${record.correctCount}</dd></div>
+            <div><dt>ผิด</dt><dd>${record.wrongCount}</dd></div>
+            <div><dt>ต่อเนื่อง</dt><dd>${record.correctStreak}</dd></div>
+            <div class="memory-item-date"><dt>ทบทวนล่าสุด</dt><dd>${escapeHtml(formatThaiDate(record.lastAnsweredAt))}</dd></div>
+          </dl>
+        </article>`;
+      }
+      const topicTag = item.topic ? `<span class="memory-item-chip">${escapeHtml(item.topic)}</span>` : "";
+      return `<article class="memory-detail-item">
+        <div class="memory-item-main">
+          <div class="memory-item-title"><strong>${escapeHtml(item.question)}</strong>${topicTag}<span class="memory-item-type">Question Bank</span></div>
+          <p class="memory-item-sub">รหัสข้อสอบ: ${escapeHtml(item.id)}</p>
+        </div>
+        <dl class="memory-item-metrics">
+          <div><dt>ถูก</dt><dd>${record.correctCount}</dd></div>
+          <div><dt>ผิด</dt><dd>${record.wrongCount}</dd></div>
+          <div><dt>ต่อเนื่อง</dt><dd>${record.correctStreak}</dd></div>
+          <div class="memory-item-date"><dt>ทบทวนล่าสุด</dt><dd>${escapeHtml(formatThaiDate(record.lastAnsweredAt))}</dd></div>
+        </dl>
+      </article>`;
+    }).join("");
+  }
+
+  $("#memoryDetailCount").textContent = `แสดง ${visible.length.toLocaleString("th-TH")} จาก ${filtered.length.toLocaleString("th-TH")} รายการ`;
+  const moreBtn = $("#memoryDetailMore");
+  if(filtered.length > memoryDetailLimit){
+    moreBtn.classList.remove("hidden");
+    moreBtn.textContent = `แสดงเพิ่มเติม (+${Math.min(30, filtered.length - memoryDetailLimit)})`;
+  } else {
+    moreBtn.classList.add("hidden");
+  }
+}
+
+function renderMemoryDashboard(){
+  const root = $("#memoryDashboard");
+  if(!root) return;
+  const summary = getMemorySummaryForScope(memoryFilter);
+  lastMemorySummary = summary;
+
+  $$(".memory-filter-btn").forEach(btn=>{
+    const isActive = btn.dataset.memoryFilter === memoryFilter;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-selected", String(isActive));
+  });
+
+  $("#memoryKeyMetrics").innerHTML = `
+    <div class="memory-metric-card">
+      <span class="memory-metric-label">สัดส่วนที่เคยประเมินแล้ว</span>
+      <strong>${formatPercent(summary.assessedPercent)}</strong>
+      <small>${summary.assessed.toLocaleString("th-TH")} / ${summary.total.toLocaleString("th-TH")} รายการ (ยังไม่เคยประเมิน ${summary.unassessed.toLocaleString("th-TH")})</small>
+    </div>
+    <div class="memory-metric-card">
+      <span class="memory-metric-label">จำได้ &amp; จำได้แม่น (Level 3–4)</span>
+      <strong>${formatPercent(summary.knownPercent)}</strong>
+      <small>${summary.knownTotal.toLocaleString("th-TH")} / ${summary.total.toLocaleString("th-TH")} รายการ</small>
+    </div>
+    <div class="memory-metric-card">
+      <span class="memory-metric-label">ยังต้องฝึกเพิ่มเติม (Level 1)</span>
+      <strong>${formatPercent(summary.needsPracticePercent)}</strong>
+      <small>${summary.needsPractice.toLocaleString("th-TH")} รายการ (ไม่รวม Level 0)</small>
+    </div>`;
+
+  const scopeLabel = memoryFilter === "vocabulary" ? "คลังคำศัพท์" : memoryFilter === "question" ? "คลังข้อสอบ" : "ทั้งหมด (คำศัพท์ + ข้อสอบ)";
+  $("#memoryTotalCaption").textContent = `${scopeLabel} · รวม ${summary.total.toLocaleString("th-TH")} รายการ`;
+  $("#memoryBreakdownCaption").textContent = `ประเมินแล้ว ${summary.assessed.toLocaleString("th-TH")} · ยังไม่เคยประเมิน ${summary.unassessed.toLocaleString("th-TH")} · กำลังเรียนรู้ ${summary.learning.toLocaleString("th-TH")} · จำได้ ${summary.remembered.toLocaleString("th-TH")} · จำได้แม่น ${summary.mastered.toLocaleString("th-TH")}`;
+  $("#memoryStackedBar").innerHTML = renderStackedBarHtml(summary);
+
+  $("#memoryLevelGrid").innerHTML = MEMORY_LEVEL_META.map(meta=>{
+    const count = summary.counts[meta.level] || 0;
+    const pct = summary.levelPercents[meta.level] || 0;
+    const isSelected = selectedMemoryLevel === meta.level;
+    return `<button type="button" role="listitem" class="memory-level-card memory-level-${meta.level} ${isSelected?"is-active":""}" data-memory-level="${meta.level}" aria-expanded="${String(isSelected)}">
+      <span class="memory-card-top">
+        <span class="memory-card-code">Level ${meta.level}</span>
+        <span class="memory-card-pct">${formatPercent(pct)}</span>
+      </span>
+      <strong class="memory-card-count">${count.toLocaleString("th-TH")}</strong>
+      <span class="memory-card-title">${escapeHtml(meta.labelTh)}</span>
+      <small class="memory-card-en">${escapeHtml(meta.labelEn)}</small>
+    </button>`;
+  }).join("");
+
+  $$("#memoryLevelGrid .memory-level-card").forEach(card=>{
+    card.addEventListener("click",()=>{
+      const level = Number(card.dataset.memoryLevel);
+      if(selectedMemoryLevel === level){
+        selectedMemoryLevel = null;
+      } else {
+        selectedMemoryLevel = level;
+        memoryDetailLimit = 30;
+        memoryDetailQuery = "";
+        const searchInput = $("#memoryDetailSearch");
+        if(searchInput) searchInput.value = "";
+      }
+      renderMemoryDashboard();
+      if(selectedMemoryLevel !== null){
+        $("#memoryDetailPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
+      }
+    });
+  });
+
+  renderMemoryDetailPanel(summary);
+}
 
 const pageIds = new Set($$(".page").map(page => page.id.slice(5)));
 let currentPage = "dashboard";
@@ -126,6 +377,7 @@ function renderDashboard(){
     const recentSummary = x.score!==undefined ? `คะแนนสุทธิ ${Number(x.score).toFixed(1)}/${x.total} · ถูก ${x.correct} · ผิด ${x.wrong} · ไม่รู้ ${x.unknown}` : `${x.correct}/${x.total} ข้อ`;
     $("#recentActivity").innerHTML=`<div class="analysis-line"><span>${new Date(x.date).toLocaleString("th-TH")}</span><strong>${Number(x.percent).toFixed(x.score!==undefined?1:0)}%</strong></div><p class="muted small">${recentSummary} · ${x.title}</p>`;
   }else $("#recentActivity").innerHTML="ยังไม่มีประวัติการสอบ<br>เริ่มทำแบบทดสอบเพื่อบันทึกผล";
+  renderDashboardMemorySummary();
 }
 function renderHistory(){
   if(!history.length){$("#historyTable").innerHTML='<div class="empty-state">ยังไม่มีประวัติการสอบ</div>';return;}
@@ -137,6 +389,7 @@ function renderAnalytics(){
   $("#analyticsChart").innerHTML=chartHTML(history);
   const levels=["A1","A2","B1","B2"];
   $("#cefrAnalytics").innerHTML=levels.map(level=>{const records=history.filter(item=>item.cefrLevel===level);const levelAvg=records.length?`${(records.reduce((sum,item)=>sum+item.percent,0)/records.length).toFixed(1)}%`:"—";return `<div class="cefr-analytics-item"><strong>${level}</strong><span>${records.length} ครั้ง</span><b>${levelAvg}</b></div>`}).join("");
+  renderMemoryDashboard();
   if(!history.length){$("#strengthWeakness").textContent="ทำแบบทดสอบเพื่อดูการวิเคราะห์";return;}
   const avg=average();
   $("#strengthWeakness").innerHTML=`<div class="analysis-line"><span>ภาพรวม</span><strong>${avg.toFixed(1)}%</strong></div><p class="muted small">${avg>=80?"ผลการฝึกอยู่ในระดับดีมาก รักษาความสม่ำเสมอและลองทำข้อสอบที่ยากขึ้น":avg>=60?"มีพื้นฐานที่ดี ควรทบทวนข้อที่ผิดและเพิ่มความหลากหลายของโจทย์":"ควรทบทวนคำศัพท์และทำแบบฝึกหัดเพิ่มเติมก่อนเพิ่มระดับความยาก"}</p><div class="analysis-line"><span>คะแนนสูงสุด</span><strong>${Math.max(...history.map(x=>x.percent))}%</strong></div><div class="analysis-line"><span>คะแนนต่ำสุด</span><strong>${Math.min(...history.map(x=>x.percent))}%</strong></div><p class="muted small">หมายเหตุ: ชุดตัวอย่างนี้วัดเฉพาะ Vocabulary จึงยังไม่สามารถเปรียบเทียบจุดแข็งระหว่างหมวดวิชาได้</p>`;
@@ -148,39 +401,58 @@ function startTimer(){
 }
 function updateTimer(){const m=String(Math.floor(secondsLeft/60)).padStart(2,"0"),s=String(secondsLeft%60).padStart(2,"0");$("#timer").textContent=`${m}:${s}`;}
 function startExam(){
-  currentIndex=0;answers=Array(questions.length).fill(null);examStarted=true;
+  const profileId = dataService.getActiveProfileId();
+  const recordsMap = dataService.getAdaptiveRecords("question", profileId);
+  const recentIds = dataService.getRecentSelection("question", profileId);
+  examQuestions = selectAdaptiveItems({
+    items: questions,
+    itemType: "question",
+    count: questions.length,
+    recordsMap,
+    recentIds
+  });
+  dataService.saveRecentSelection("question", examQuestions.map(q=>q.id), profileId);
+  examRecordedIds = new Set();
+  currentIndex=0;answers=Array(examQuestions.length).fill(null);examStarted=true;
   $("#examIntro").classList.add("hidden");$("#examResult").classList.add("hidden");$("#examWorkspace").classList.remove("hidden");
   startTimer();renderQuestion();
 }
 function renderQuestion(){
-  const q=questions[currentIndex];
-  $("#questionCounter").textContent=`ข้อ ${currentIndex+1} จาก ${questions.length}`;
+  const q=examQuestions[currentIndex];
+  $("#questionCounter").textContent=`ข้อ ${currentIndex+1} จาก ${examQuestions.length}`;
   $("#questionNumber").textContent=`QUESTION ${String(currentIndex+1).padStart(2,"0")}`;
   $("#questionText").textContent=q.question;
-  $("#answeredCounter").textContent=`ตอบแล้ว ${answers.filter(x=>x!==null).length}/${questions.length}`;
-  $("#examProgress").style.width=`${((currentIndex+1)/questions.length)*100}%`;
+  $("#answeredCounter").textContent=`ตอบแล้ว ${answers.filter(x=>x!==null).length}/${examQuestions.length}`;
+  $("#examProgress").style.width=`${((currentIndex+1)/examQuestions.length)*100}%`;
+  updateMemoryBadge($("#examMemoryBadge"), "question", q.id);
   $("#answerOptions").innerHTML=q.options.map((o,i)=>`<label class="option ${answers[currentIndex]===i?"selected":""}"><input type="radio" name="answer" value="${i}" ${answers[currentIndex]===i?"checked":""}><span class="option-key">${"ABCD"[i]}.</span><span>${o}</span></label>`).join("");
   $$("#answerOptions input").forEach(input=>input.addEventListener("change",e=>{answers[currentIndex]=Number(e.target.value);renderQuestion();}));
   $("#prevQuestion").disabled=currentIndex===0;
-  $("#nextQuestion").textContent=currentIndex===questions.length-1?"กลับไปตรวจคำตอบ":"ถัดไป →";
+  $("#nextQuestion").textContent=currentIndex===examQuestions.length-1?"กลับไปตรวจคำตอบ":"ถัดไป →";
 }
 function finishExam(auto=false){
   if(!examStarted)return;
   if(!auto && answers.some(x=>x===null)){if(!confirm(`ยังตอบไม่ครบ ${answers.filter(x=>x===null).length} ข้อ ต้องการส่งคำตอบหรือไม่?`))return;}
   clearInterval(timerInterval);examStarted=false;
-  const details=questions.map((q,i)=>({id:q.id,question:q.question,selected:answers[i],correct:q.answer,options:q.options,explanation:q.explanation,isCorrect:answers[i]===q.answer}));
+  const details=examQuestions.map((q,i)=>({id:q.id,question:q.question,selected:answers[i],correct:q.answer,options:q.options,explanation:q.explanation,isCorrect:answers[i]===q.answer}));
+  // Record each answered question once into Adaptive Learning (leave unanswered as Level 0 / unassessed).
+  for(const item of details){
+    if(item.selected !== null){
+      recordAdaptiveOutcome("question", item.id, item.isCorrect ? "correct" : "wrong", examRecordedIds);
+    }
+  }
   const correct=details.filter(x=>x.isCorrect).length;
-  const attempt={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),date:new Date().toISOString(),title:"English Vocabulary Diagnostic Test",total:questions.length,correct,percent:Math.round(correct/questions.length*100),details};
+  const attempt={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),date:new Date().toISOString(),title:"English Vocabulary Diagnostic Test",total:examQuestions.length,correct,percent:Math.round(correct/examQuestions.length*100),details};
   dataService.saveAttempt(attempt);history=dataService.getHistory();
   $("#examWorkspace").classList.add("hidden");$("#examResult").classList.remove("hidden");
-  $("#examResult").innerHTML=`<div class="panel result-score"><span class="eyebrow">TEST COMPLETED</span><div class="score-circle">${attempt.percent}%</div><h2>${correct} / ${questions.length} คะแนน</h2><p class="muted">${auto?"หมดเวลาทำข้อสอบแล้ว ระบบส่งคำตอบให้อัตโนมัติ":"บันทึกผลการสอบเรียบร้อยแล้ว"}</p><button class="btn primary" id="backDashboard">กลับหน้าภาพรวม</button><button class="btn secondary" id="retryExam">ทำข้อสอบอีกครั้ง</button></div><div class="panel"><h2>เฉลยและคำอธิบายรายข้อ</h2><div class="review-list">${details.map((d,i)=>`<div class="review-item ${d.isCorrect?"correct":"wrong"}"><strong>${i+1}. ${d.question}</strong><p>คำตอบของคุณ: ${d.selected===null?"ไม่ได้ตอบ":`${"ABCD"[d.selected]}. ${d.options[d.selected]}`}<br>เฉลย: ${"ABCD"[d.correct]}. ${d.options[d.correct]}</p><p>${d.explanation}</p></div>`).join("")}</div></div>`;
+  $("#examResult").innerHTML=`<div class="panel result-score"><span class="eyebrow">TEST COMPLETED</span><div class="score-circle">${attempt.percent}%</div><h2>${correct} / ${examQuestions.length} คะแนน</h2><p class="muted">${auto?"หมดเวลาทำข้อสอบแล้ว ระบบส่งคำตอบให้อัตโนมัติ":"บันทึกผลการสอบเรียบร้อยแล้ว"}</p><button class="btn primary" id="backDashboard">กลับหน้าภาพรวม</button><button class="btn secondary" id="retryExam">ทำข้อสอบอีกครั้ง</button></div><div class="panel"><h2>เฉลยและคำอธิบายรายข้อ</h2><div class="review-list">${details.map((d,i)=>`<div class="review-item ${d.isCorrect?"correct":"wrong"}"><strong>${i+1}. ${d.question}</strong><p>คำตอบของคุณ: ${d.selected===null?"ไม่ได้ตอบ":`${"ABCD"[d.selected]}. ${d.options[d.selected]}`}<br>เฉลย: ${"ABCD"[d.correct]}. ${d.options[d.correct]}</p><p>${d.explanation}</p></div>`).join("")}</div></div>`;
   $("#backDashboard").addEventListener("click",()=>navigate("dashboard"));
   $("#retryExam").addEventListener("click",startExam);
   renderAll();
 }
 $("#startExam").addEventListener("click",startExam);
 $("#prevQuestion").addEventListener("click",()=>{if(currentIndex>0){currentIndex--;renderQuestion();}});
-$("#nextQuestion").addEventListener("click",()=>{if(currentIndex<questions.length-1){currentIndex++;renderQuestion();}else{currentIndex=0;renderQuestion();}});
+$("#nextQuestion").addEventListener("click",()=>{if(currentIndex<examQuestions.length-1){currentIndex++;renderQuestion();}else{currentIndex=0;renderQuestion();}});
 $("#submitExam").addEventListener("click",()=>finishExam(false));
 
 // A1 vocabulary practice: bilingual prompt direction, four randomized answers + E = ไม่รู้.
@@ -216,13 +488,26 @@ function startVocabPractice(retryIds = []){
   const count = $("input[name='vocabQuestionCount']:checked").value;
   const level = isRetry ? vocabRoundLevel : $("input[name='vocabLevel']:checked").value;
   const available = level === "all" ? vocabCounts.all : vocabCounts[level];
-  const words = selectVocabulary({count: isRetry ? retryIds.length : count, level, retryIds});
+  const profileId = dataService.getActiveProfileId();
+  const adaptiveRecords = dataService.getAdaptiveRecords("vocabulary", profileId);
+  const recentIds = dataService.getRecentSelection("vocabulary", profileId);
+  const words = selectVocabulary({
+    count: isRetry ? retryIds.length : count,
+    level,
+    retryIds,
+    adaptiveRecords,
+    recentIds
+  });
   if(!words.length){alert("ไม่พบคำศัพท์สำหรับรอบฝึกนี้");return;}
   if(!isRetry && count !== "all" && Number(count)>available) alert(`ระดับ ${level} มี ${available} คำ ระบบจะเริ่มฝึกเท่าที่มี`);
+  if(!isRetry){
+    dataService.saveRecentSelection("vocabulary", words.map(w=>w.id), profileId);
+  }
   vocabRoundLevel = level;
   vocabQuestions = createVocabQuestions(words);
   vocabAnswers = Array(vocabQuestions.length).fill(null);
   vocabRevealed = Array(vocabQuestions.length).fill(false);
+  vocabRecordedIds = new Set();
   vocabIndex = 0;
   vocabActive = true;
   $("#vocabIntro").classList.add("hidden");
@@ -269,6 +554,7 @@ function renderVocabQuestion(){
   $("#vocabPromptLabel").textContent = q.promptLabel;
   $("#vocabQuestionText").textContent = q.prompt;
   $("#vocabProgress").style.width = `${((vocabIndex+1)/vocabQuestions.length)*100}%`;
+  updateMemoryBadge($("#vocabMemoryBadge"), "vocabulary", q.id);
   const optionMarkup = q.options.map((option,index)=>{
     const isSelected = selected === index;
     const isCorrectOption = revealed && index === q.answerIndex;
@@ -282,7 +568,10 @@ function renderVocabQuestion(){
     $$("#vocabOptions input").forEach(input=>input.addEventListener("change",e=>{
       if(vocabRevealed[vocabIndex]) return;
       vocabAnswers[vocabIndex] = Number(e.target.value);
-      if(vocabInstantReveal || vocabFlashMode) vocabRevealed[vocabIndex] = true;
+      if(vocabInstantReveal || vocabFlashMode){
+        vocabRevealed[vocabIndex] = true;
+        recordVocabAnswerOnce(q, vocabAnswers[vocabIndex]);
+      }
       renderVocabQuestion();
       if(vocabFlashMode) scheduleFlashAdvance(vocabIndex);
     }));
@@ -290,6 +579,11 @@ function renderVocabQuestion(){
   renderVocabFeedback(q,selected);
   $("#vocabPrev").disabled = vocabIndex===0;
   $("#vocabNext").textContent = revealed ? (vocabIndex===vocabQuestions.length-1 ? "ดูผลคะแนน →" : "ข้อถัดไป →") : "เฉลยคำตอบ →";
+}
+function recordVocabAnswerOnce(question, selected){
+  if(!question || selected === null || selected === undefined) return;
+  const outcome = selected === 4 ? "unknown" : selected === question.answerIndex ? "correct" : "wrong";
+  recordAdaptiveOutcome("vocabulary", question.id, outcome, vocabRecordedIds);
 }
 function scheduleFlashAdvance(questionIndex){
   clearTimeout(vocabFlashTimer);
@@ -304,6 +598,7 @@ function advanceVocabQuestion(){
   if(!vocabRevealed[vocabIndex]){
     if(vocabAnswers[vocabIndex]===null) vocabAnswers[vocabIndex]=4;
     vocabRevealed[vocabIndex]=true;
+    recordVocabAnswerOnce(vocabQuestions[vocabIndex], vocabAnswers[vocabIndex]);
     renderVocabQuestion();
     return;
   }
@@ -318,6 +613,13 @@ function finishVocabPractice(force){
   vocabFlashTimer=null;
   const unanswered = vocabAnswers.filter(x=>x===null).length;
   if(!force && unanswered>0 && !confirm(`ยังไม่ได้เลือก ${unanswered} ข้อ จะนับเป็น “ไม่รู้” และส่งผลเลยหรือไม่?`)) return;
+  // Record any explicitly answered (not yet revealed) items once; leave untouched null items unassessed.
+  vocabQuestions.forEach((question, index)=>{
+    const selected = vocabAnswers[index];
+    if(selected !== null && selected !== undefined){
+      recordVocabAnswerOnce(question, selected);
+    }
+  });
   const result = scoreVocabAnswers(vocabQuestions,vocabAnswers);
   const attempt = {
     id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
@@ -381,15 +683,56 @@ $("#vocabNext").addEventListener("click",advanceVocabQuestion);
 $("#vocabFinish").addEventListener("click",()=>finishVocabPractice(false));
 $("#instantRevealToggle").addEventListener("change",e=>{
   vocabInstantReveal = e.target.checked;
-  if(vocabInstantReveal && vocabAnswers[vocabIndex]!==null) vocabRevealed[vocabIndex]=true;
+  if(vocabInstantReveal && vocabAnswers[vocabIndex]!==null){
+    vocabRevealed[vocabIndex]=true;
+    recordVocabAnswerOnce(vocabQuestions[vocabIndex], vocabAnswers[vocabIndex]);
+  }
   renderVocabQuestion();
 });
 $("#flashModeToggle").addEventListener("change",e=>{
   vocabFlashMode=e.target.checked;
   clearTimeout(vocabFlashTimer);
   vocabFlashTimer=null;
-  if(vocabFlashMode && vocabAnswers[vocabIndex]!==null){vocabRevealed[vocabIndex]=true;renderVocabQuestion();scheduleFlashAdvance(vocabIndex);}
+  if(vocabFlashMode && vocabAnswers[vocabIndex]!==null){
+    vocabRevealed[vocabIndex]=true;
+    recordVocabAnswerOnce(vocabQuestions[vocabIndex], vocabAnswers[vocabIndex]);
+    renderVocabQuestion();
+    scheduleFlashAdvance(vocabIndex);
+  }
 });
+
+$$(".memory-filter-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    memoryFilter = btn.dataset.memoryFilter;
+    memoryDetailLimit = 30;
+    memoryDetailQuery = "";
+    const searchInput = $("#memoryDetailSearch");
+    if(searchInput) searchInput.value = "";
+    renderMemoryDashboard();
+  });
+});
+const memoryDetailSearch = $("#memoryDetailSearch");
+if(memoryDetailSearch){
+  memoryDetailSearch.addEventListener("input",()=>{
+    memoryDetailQuery = memoryDetailSearch.value;
+    memoryDetailLimit = 30;
+    renderMemoryDetailPanel(lastMemorySummary);
+  });
+}
+const memoryDetailClose = $("#memoryDetailClose");
+if(memoryDetailClose){
+  memoryDetailClose.addEventListener("click",()=>{
+    selectedMemoryLevel = null;
+    renderMemoryDashboard();
+  });
+}
+const memoryDetailMore = $("#memoryDetailMore");
+if(memoryDetailMore){
+  memoryDetailMore.addEventListener("click",()=>{
+    memoryDetailLimit += 30;
+    renderMemoryDetailPanel(lastMemorySummary);
+  });
+}
 
 $("#profileForm").addEventListener("submit",e=>{e.preventDefault();profile={name:$("#profileName").value.trim()||"ผู้เข้าสอบ",goal:$("#profileGoal").value.trim()};dataService.saveProfile(profile);setProfileUI();alert("บันทึกโปรไฟล์แล้ว");});
 function downloadJSON(data,name){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}

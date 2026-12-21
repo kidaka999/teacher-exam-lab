@@ -270,3 +270,156 @@ body.dark-theme{--ink:#eef3ff;--ink-soft:#cad6ec;--muted:#aebcd4;--line:#303b55;
  .dark-theme .nav{background:#1b2333;border-color:#303b55}
 }
 @media(max-width:760px){.theme-toggle{padding:8px}.theme-toggle-text{display:none}}
+
+/* Adaptive Learning & Memory Progress Dashboard (Pastel palette) */
+:root{
+  --mem-0:#E2E5EB;--mem-0-soft:#f3f5f8;--mem-0-ink:#3f495a;--mem-0-border:#cdd2dc;
+  --mem-1:#F5C6CB;--mem-1-soft:#fdf1f2;--mem-1-ink:#7d333c;--mem-1-border:#eab0b7;
+  --mem-2:#FFE0B2;--mem-2-soft:#fff6ea;--mem-2-ink:#7a4b12;--mem-2-border:#f2cb91;
+  --mem-3:#C9DDF8;--mem-3-soft:#f0f6ff;--mem-3-ink:#2c5282;--mem-3-border:#aac9f2;
+  --mem-4:#C8E6D5;--mem-4-soft:#effaf3;--mem-4-ink:#255c42;--mem-4-border:#a4d6bb;
+}
+.question-tags{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.memory-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font:700 10px system-ui,'Leelawadee UI',Tahoma,sans-serif;letter-spacing:.2px;border:1px solid transparent;white-space:nowrap}
+.memory-badge.memory-level-0{background:var(--mem-0);color:var(--mem-0-ink);border-color:var(--mem-0-border)}
+.memory-badge.memory-level-1{background:var(--mem-1);color:var(--mem-1-ink);border-color:var(--mem-1-border)}
+.memory-badge.memory-level-2{background:var(--mem-2);color:var(--mem-2-ink);border-color:var(--mem-2-border)}
+.memory-badge.memory-level-3{background:var(--mem-3);color:var(--mem-3-ink);border-color:var(--mem-3-border)}
+.memory-badge.memory-level-4{background:var(--mem-4);color:var(--mem-4-ink);border-color:var(--mem-4-border)}
+
+.memory-overview-panel{margin-top:18px}
+.memory-jump-btn{font-size:12px;padding:9px 15px}
+.memory-compact-summary{display:grid;gap:14px}
+.memory-compact-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.memory-compact-stat{padding:12px 14px;border-radius:14px;background:#f7f9fe;border:1px solid #e9eef7}
+.memory-compact-stat span{display:block;font-size:11px;color:#6f7e98}
+.memory-compact-stat strong{display:block;font:700 20px system-ui,'Leelawadee UI',Tahoma,sans-serif;color:#394a68;margin-top:4px}
+.memory-compact-stat small{font-size:11px;font-weight:500;color:#7f8ea8}
+.memory-compact-legend{display:flex;flex-wrap:wrap;gap:10px 18px}
+.memory-legend-item{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#5f6f8a}
+.memory-legend-item strong{color:#394a68;font-weight:700}
+.memory-dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none;border:1px solid rgba(39,52,75,.12)}
+.memory-dot.memory-level-0,.memory-bar-seg.memory-level-0{background:var(--mem-0)}
+.memory-dot.memory-level-1,.memory-bar-seg.memory-level-1{background:var(--mem-1)}
+.memory-dot.memory-level-2,.memory-bar-seg.memory-level-2{background:var(--mem-2)}
+.memory-dot.memory-level-3,.memory-bar-seg.memory-level-3{background:var(--mem-3)}
+.memory-dot.memory-level-4,.memory-bar-seg.memory-level-4{background:var(--mem-4)}
+
+.memory-dashboard-panel{margin:18px 0}
+.memory-dashboard-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.memory-dashboard-head h2{margin:4px 0 4px;font-size:19px}
+.memory-dashboard-head p{margin:0;font-size:12px}
+.memory-filter-tabs{display:inline-flex;flex-wrap:wrap;gap:6px;padding:4px;border-radius:999px;background:#f0f4fc;border:1px solid #e2e9f6}
+.memory-filter-btn{border:0;background:transparent;color:#5b6d8a;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:600;transition:background .18s,color .18s,box-shadow .18s}
+.memory-filter-btn:hover{color:#324462}
+.memory-filter-btn.active{background:#fff;color:#2f4468;box-shadow:0 3px 10px rgba(65,89,132,.12)}
+
+.memory-key-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.memory-metric-card{padding:14px 16px;border-radius:16px;background:#f8faff;border:1px solid #e8eef7}
+.memory-metric-label{display:block;font-size:11px;color:#62738f}
+.memory-metric-card strong{display:block;font:800 24px system-ui,'Leelawadee UI',Tahoma,sans-serif;color:#354766;margin:5px 0 3px}
+.memory-metric-card small{display:block;font-size:10.5px;color:#7888a3;line-height:1.5}
+
+.memory-bar-block{margin-bottom:16px}
+.memory-bar-caption{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:8px;font-size:12px;color:#415270}
+.memory-stacked-bar{display:flex;width:100%;height:14px;border-radius:999px;overflow:hidden;background:#eef1f6;border:1px solid #e2e7f0}
+.memory-stacked-bar.compact{height:10px}
+.memory-bar-seg{display:block;height:100%;transition:width .25s ease}
+
+.memory-level-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}
+.memory-level-card{text-align:left;border:1px solid var(--mem-0-border);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.memory-level-card:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(65,89,132,.12)}
+.memory-level-card.is-active{box-shadow:0 0 0 3px rgba(120,152,203,.38),0 10px 22px rgba(65,89,132,.14)}
+.memory-level-card.memory-level-0{background:var(--mem-0-soft);border-color:var(--mem-0-border);color:var(--mem-0-ink)}
+.memory-level-card.memory-level-1{background:var(--mem-1-soft);border-color:var(--mem-1-border);color:var(--mem-1-ink)}
+.memory-level-card.memory-level-2{background:var(--mem-2-soft);border-color:var(--mem-2-border);color:var(--mem-2-ink)}
+.memory-level-card.memory-level-3{background:var(--mem-3-soft);border-color:var(--mem-3-border);color:var(--mem-3-ink)}
+.memory-level-card.memory-level-4{background:var(--mem-4-soft);border-color:var(--mem-4-border);color:var(--mem-4-ink)}
+.memory-card-top{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}
+.memory-card-code{font:700 10px system-ui,sans-serif;padding:3px 7px;border-radius:999px;background:rgba(255,255,255,.78)}
+.memory-card-pct{font:700 11px system-ui,sans-serif;opacity:.9}
+.memory-card-count{font:800 26px system-ui,'Leelawadee UI',Tahoma,sans-serif;letter-spacing:-.5px;margin-top:6px}
+.memory-card-title{font-size:12px;font-weight:700}
+.memory-card-en{font-size:10px;opacity:.82}
+
+.memory-detail-panel{margin-top:18px;padding:18px;border-radius:18px;background:#f8faff;border:1px solid #e4ebf6}
+.memory-detail-panel.memory-detail-level-0{border-color:var(--mem-0-border)}
+.memory-detail-panel.memory-detail-level-1{border-color:var(--mem-1-border)}
+.memory-detail-panel.memory-detail-level-2{border-color:var(--mem-2-border)}
+.memory-detail-panel.memory-detail-level-3{border-color:var(--mem-3-border)}
+.memory-detail-panel.memory-detail-level-4{border-color:var(--mem-4-border)}
+.memory-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.memory-detail-head h3{margin:0 0 4px;font-size:16px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:#2e3f5c}
+.memory-detail-head p{margin:0}
+.memory-detail-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.memory-detail-search{border:1px solid #dce4f2;border-radius:999px;padding:8px 14px;font-size:12px;background:#fff;color:#344765;min-width:190px}
+.memory-detail-close{padding:8px 14px;font-size:12px}
+.memory-detail-list{display:grid;gap:9px;max-height:460px;overflow-y:auto;padding-right:2px}
+.memory-detail-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border-radius:13px;background:#fff;border:1px solid #e7edf6}
+.memory-item-main{min-width:0;flex:1}
+.memory-item-title{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.memory-item-title strong{font-size:13px;color:#2f4160;overflow-wrap:anywhere}
+.memory-item-chip{font:700 10px system-ui,sans-serif;padding:2px 7px;border-radius:999px;background:#eef3fc;color:#5470a2}
+.memory-item-type{font-size:10px;color:#8290a8}
+.memory-item-sub{margin:4px 0 0;font-size:12px;color:#62738e;overflow-wrap:anywhere}
+.memory-item-metrics{display:flex;align-items:center;gap:14px;margin:0;flex-shrink:0}
+.memory-item-metrics>div{text-align:center;min-width:38px}
+.memory-item-metrics dt{font-size:9.5px;color:#8090aa;margin:0}
+.memory-item-metrics dd{font:700 12px system-ui,'Leelawadee UI',Tahoma,sans-serif;color:#3a4d6d;margin:2px 0 0}
+.memory-item-metrics .memory-item-date{min-width:108px;text-align:right}
+.memory-item-metrics .memory-item-date dd{font-weight:500;font-size:10.5px;color:#61718b}
+.memory-detail-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+@media(max-width:1080px){
+  .memory-level-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .memory-compact-stats,.memory-key-metrics{grid-template-columns:1fr}
+  .memory-level-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .memory-detail-item{flex-direction:column;align-items:flex-start}
+  .memory-item-metrics{width:100%;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .memory-item-metrics .memory-item-date{text-align:left;min-width:0}
+  .memory-detail-search{min-width:0;width:100%}
+  .memory-detail-controls{width:100%}
+}
+
+/* Dark theme pastel tokens preserve each memory level's hue with accessible contrast. */
+body.dark-theme{
+  --mem-0:#5a6477;--mem-0-soft:#252d3c;--mem-0-ink:#dce3f0;--mem-0-border:#536078;
+  --mem-1:#9f5f69;--mem-1-soft:#3c252b;--mem-1-ink:#fbd5da;--mem-1-border:#8f5560;
+  --mem-2:#a97a42;--mem-2-soft:#3b2f21;--mem-2-ink:#ffe5bc;--mem-2-border:#966d3c;
+  --mem-3:#5a7eb0;--mem-3-soft:#213147;--mem-3-ink:#d4e6ff;--mem-3-border:#5173a3;
+  --mem-4:#4f8a6e;--mem-4-soft:#1f382e;--mem-4-ink:#d0f0df;--mem-4-border:#467d63;
+}
+.dark-theme .memory-badge.memory-level-0{background:#2d3545;color:#e0e7f3;border-color:#647189}
+.dark-theme .memory-badge.memory-level-1{background:#472930;color:#fdd9de;border-color:#a3626d}
+.dark-theme .memory-badge.memory-level-2{background:#453523;color:#ffe6c0;border-color:#a67b44}
+.dark-theme .memory-badge.memory-level-3{background:#243852;color:#d6e8ff;border-color:#5d82b8}
+.dark-theme .memory-badge.memory-level-4{background:#223e33;color:#d2f3e1;border-color:#518d71}
+.dark-theme .memory-dot.memory-level-0,.dark-theme .memory-bar-seg.memory-level-0{background:#9aa5b8}
+.dark-theme .memory-dot.memory-level-1,.dark-theme .memory-bar-seg.memory-level-1{background:#e39aa3}
+.dark-theme .memory-dot.memory-level-2,.dark-theme .memory-bar-seg.memory-level-2{background:#ecc185}
+.dark-theme .memory-dot.memory-level-3,.dark-theme .memory-bar-seg.memory-level-3{background:#98bef0}
+.dark-theme .memory-dot.memory-level-4,.dark-theme .memory-bar-seg.memory-level-4{background:#92d1b2}
+.dark-theme .memory-compact-stat,.dark-theme .memory-metric-card{background:#202a3d;border-color:#34415b}
+.dark-theme .memory-compact-stat span,.dark-theme .memory-metric-label,.dark-theme .memory-legend-item{color:#b7c5de}
+.dark-theme .memory-compact-stat strong,.dark-theme .memory-metric-card strong,.dark-theme .memory-legend-item strong,.dark-theme .memory-bar-caption{color:#edf2ff}
+.dark-theme .memory-compact-stat small,.dark-theme .memory-metric-card small{color:#a8b7d1}
+.dark-theme .memory-filter-tabs{background:#182030;border-color:#33415c}
+.dark-theme .memory-filter-btn{color:#b8c7e0}
+.dark-theme .memory-filter-btn:hover{color:#f0f4ff}
+.dark-theme .memory-filter-btn.active{background:#2a3854;color:#f4f7ff;box-shadow:none}
+.dark-theme .memory-stacked-bar{background:#161d2b;border-color:#33415c}
+.dark-theme .memory-card-code{background:rgba(12,18,30,.52);color:inherit}
+.dark-theme .memory-detail-panel{background:#182030}
+.dark-theme .memory-detail-head h3{color:#eef3ff}
+.dark-theme .memory-detail-search{background:#202b40;border-color:#394865;color:#eef3ff}
+.dark-theme .memory-detail-search::placeholder{color:#95a7c6}
+.dark-theme .memory-detail-item{background:#202a3d;border-color:#34415b}
+.dark-theme .memory-item-title strong{color:#f0f4ff}
+.dark-theme .memory-item-chip{background:#2b3a57;color:#c9dcfa}
+.dark-theme .memory-item-type{color:#a3b2cc}
+.dark-theme .memory-item-sub{color:#c0cde3}
+.dark-theme .memory-item-metrics dt{color:#a1b1cc}
+.dark-theme .memory-item-metrics dd{color:#eef3ff}
+.dark-theme .memory-item-metrics .memory-item-date dd{color:#bccae2}
