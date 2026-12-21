@@ -33,11 +33,6 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-vis
 @media(max-width:390px){.brand-copy strong{font-size:10px}.brand-copy small{font-size:8px}.top-cta{font-size:10px;padding:8px 10px}.hero-copy h1{font-size:30px}.hero-copy p{font-size:11px}.stat-card{gap:7px;padding:10px}.stat-icon{width:31px;height:31px}.stat-card strong{font-size:20px}.today-chip{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-/* Dark mode keeps the blue-lavender identity while reducing glare. */
-body.dark-theme{--ink:#e6ecfa;--ink-soft:#bdc9e0;--muted:#9fabbe;--line:#303b55;--white:#1b2333;--surface:#1b2333df;--shadow:0 14px 36px #060a143d;--shadow-soft:0 7px 22px #060a1433;background:linear-gradient(135deg,#121825,#182033 52%,#1d1d31 100%)}
-.dark-theme .ambient-one{background:radial-gradient(circle,#3c477230 0%,#3c477200 70%)}.dark-theme .ambient-two{background:radial-gradient(circle,#384c7130 0%,#384c7100 70%)}
-.dark-theme .panel,.dark-theme .dashboard-block,.dark-theme .stat-card,.dark-theme .vocab-rules-grid>div,.dark-theme .vocab-result-stat,.dark-theme .question-count-options span,.dark-theme .cefr-level-options span{background:#1b2333;border-color:#303b55}.dark-theme .category-card,.dark-theme .review-item,.dark-theme .vocab-review-item,.dark-theme .vocab-source-note,.dark-theme .cefr-analytics-item{background:#202a3d;border-color:#303b55}.dark-theme .option{color:#c7d2e7;border-color:#34415b;background:#1d2637}.dark-theme .option:hover,.dark-theme .option.selected{background:#283550;border-color:#728cc0}.dark-theme .profile-form input,.dark-theme .search-field{background:#202b40;border-color:#35435d;color:#e4ebf8}.dark-theme .profile-shortcut:hover,.dark-theme .theme-toggle{background:#222d42;border-color:#3a4863;color:#c5d1e7}.dark-theme .theme-toggle{box-shadow:none}.dark-theme .today-chip,.dark-theme .timer-box{background:#202a3c;border-color:#35415a}.dark-theme th{background:#202a3c}.dark-theme td,.dark-theme th{border-color:#303b55}.dark-theme .btn.secondary{background:#28344b;color:#cbd7ec;border-color:#3a4964}.dark-theme .btn.danger{background:#402a36;color:#f1b9c3;border-color:#643f4c}.dark-theme .score-pill,.dark-theme .tag{background:#273551;color:#b7cae9}.dark-theme .progress-track{background:#2a354b}.dark-theme .vocab-feedback{background:#202a3c;border-color:#34415b;color:#bcc9dd}.dark-theme .vocab-feedback.is-correct{background:#203b38;border-color:#31594f;color:#a9d9c8}.dark-theme .vocab-feedback.is-wrong{background:#402d35;border-color:#66414b;color:#f2bbc4}.dark-theme .mobile-menu{background:#222d42;color:#c5d1e7}.dark-theme .profile-avatar{background:linear-gradient(145deg,#303e5b,#383653)}.dark-theme .question-count-options input:checked + span,.dark-theme .cefr-level-options input:checked + span{background:linear-gradient(135deg,#708ec5,#817eb1)}
-
 /* A1 vocabulary practice */
 .cat-a1{background:linear-gradient(145deg,#eeeaff,#c6c7ed);color:#7775a9;font-size:15px!important;letter-spacing:-.5px}
 .category-a1{border-color:#e7e5fa;background:linear-gradient(155deg,#fff,#fbfaff)}
@@ -127,7 +122,151 @@ body.dark-theme{--ink:#e6ecfa;--ink-soft:#bdc9e0;--muted:#9fabbe;--line:#303b55;
  .vocab-intro{padding:18px}.vocab-intro-head{align-items:flex-start}.vocab-intro-head h2{font-size:18px}.vocab-big-count{width:78px;height:78px;border-radius:21px}.vocab-big-count strong{font-size:24px}.vocab-rules-grid{gap:7px;margin:17px 0}.vocab-rules-grid>div{padding:9px 7px;gap:6px;flex-direction:column;align-items:flex-start}.vocab-rules-grid strong{font-size:10px}.vocab-rules-grid small{font-size:8px}.rule-mark{width:32px;height:32px}.cefr-level-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.cefr-level-options .level-all{grid-column:span 2}.vocab-start-row{align-items:stretch;flex-direction:column}.question-count-control{min-width:0}.question-count-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.question-count-options span,.question-count-options .count-all span{min-width:0;padding:10px 6px;font-size:13px}.question-count-options .count-all{grid-column:span 2}.vocab-start-row .btn{width:100%}.vocab-source-note{padding:12px}.vocab-workspace-top{grid-template-columns:1fr;gap:8px}.vocab-mode-toggles{align-items:stretch;flex-direction:column}.instant-toggle{justify-self:start}.vocab-question-panel{padding:17px}.vocab-question-text{font-size:25px!important}.vocab-options{grid-template-columns:1fr}.vocab-result-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vocab-result-stat{padding:12px}.vocab-result-stat strong{font-size:21px}.vocab-result-score{padding:21px 15px}.vocab-result-score .score-number{font-size:34px}.cefr-analytics{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-/* Keep late A1-specific surfaces dark as well. */
-.dark-theme .vocab-result-score{background:linear-gradient(135deg,#202b42,#28233f);border-color:#34415b}.dark-theme .vocab-result-score p,.dark-theme .vocab-result-stat span,.dark-theme .vocab-review-item p{color:#aebbd0}.dark-theme .vocab-result-score .score-number,.dark-theme .vocab-result-stat strong,.dark-theme .vocab-review-item strong{color:#b9c9e8}.dark-theme .btn.vengeance{background:linear-gradient(135deg,#513847,#443753);border-color:#684b61;color:#f0bfd0}.dark-theme .vocab-big-count{background:linear-gradient(145deg,#283855,#332f50);color:#becff0}.dark-theme .vocab-source-note strong{color:#bcccec}.dark-theme .vocab-source-note p{color:#aab7cb}
-.dark-theme .instant-toggle{background:#202a3c;border-color:#35415a}.dark-theme .instant-toggle strong{color:#c3d0e8}.dark-theme .instant-toggle small{color:#a6b4ca}
+/* Dark mode keeps the blue-lavender identity while reducing glare.
+   Placed after all light-theme rules so cascade order never overrides dark colors. */
+body.dark-theme{--ink:#eef3ff;--ink-soft:#cad6ec;--muted:#aebcd4;--line:#303b55;--white:#1b2333;--surface:#1b2333df;--shadow:0 14px 36px #060a143d;--shadow-soft:0 7px 22px #060a1433;background:linear-gradient(135deg,#121825,#182033 52%,#1d1d31 100%)}
+.dark-theme .ambient-one{background:radial-gradient(circle,#3c477230 0%,#3c477200 70%)}
+.dark-theme .ambient-two{background:radial-gradient(circle,#384c7130 0%,#384c7100 70%)}
+
+/* Header & navigation */
+.dark-theme .brand-copy strong{color:#eef3ff}
+.dark-theme .brand-copy small{color:#a7b5ce}
+.dark-theme .nav-link{color:#aebcd4}
+.dark-theme .nav-link:hover,.dark-theme .nav-link.active{color:#f2f6ff}
+.dark-theme .nav-link.active:after{background:#8da6e3}
+.dark-theme .profile-shortcut{color:#cad6ec}
+.dark-theme .profile-shortcut:hover,.dark-theme .theme-toggle{background:#222d42;border-color:#3a4863;color:#dbe5f8}
+.dark-theme .theme-toggle{box-shadow:none}
+.dark-theme .avatar{background:#2d3d5c;color:#dce7fc}
+.dark-theme .mobile-menu{background:#222d42;color:#dbe5f8}
+.dark-theme .eyebrow{color:#a6b7d6}
+.dark-theme .eyebrow.light{color:#e4edff}
+.dark-theme .today-chip,.dark-theme .timer-box{background:#202a3c;border-color:#35415a;color:#c3d0e8}
+.dark-theme .timer-box small{color:#a5b4ce}
+.dark-theme .timer-box strong{color:#d0e0fb}
+
+/* Surfaces & cards */
+.dark-theme .panel,.dark-theme .dashboard-block,.dark-theme .stat-card,.dark-theme .vocab-rules-grid>div,.dark-theme .vocab-result-stat{background:#1b2333;border-color:#303b55}
+.dark-theme .category-card,.dark-theme .review-item,.dark-theme .vocab-review-item,.dark-theme .vocab-source-note,.dark-theme .cefr-analytics-item{background:#202a3d;border-color:#303b55}
+.dark-theme .stat-label{color:#a8b7d1}
+.dark-theme .stat-card strong{color:#eef3ff}
+.dark-theme .stat-card small{color:#9fadc7}
+.dark-theme .stat-blue .stat-icon{background:#233350;color:#9ab9ee}
+.dark-theme .stat-violet .stat-icon{background:#2d2948;color:#b7b2ec}
+.dark-theme .stat-sky .stat-icon{background:#1e3547;color:#8ec9eb}
+.dark-theme .stat-ice .stat-icon{background:#1d3834;color:#86ccb8}
+.dark-theme .category-card strong{color:#edf2ff}
+.dark-theme .category-card small{color:#a7b5ce}
+.dark-theme .category-go{color:#9db9ee}
+.dark-theme .category-muted{background:#1a2232;border-style:dashed;color:#9aa8c2}
+.dark-theme .coming-soon{background:#28334a;color:#aebbd2}
+.dark-theme .new-chip{background:#332e54;color:#cfcaff}
+.dark-theme .cat-a1{background:linear-gradient(145deg,#35325c,#4b477e);color:#efedff}
+.dark-theme .cat-logic{background:#2d2948;color:#bdb8ef}
+.dark-theme .cat-law{background:#20363e;color:#96c7d4}
+.dark-theme .cat-teacher{background:#3e3523;color:#e2c58a}
+.dark-theme .view-more{background:#202a3d;border-color:#35435d;color:#dce5f5;box-shadow:none}
+.dark-theme .view-more span{color:#9bb8ed}
+.dark-theme .insight-ice{background:#1e2a40}
+.dark-theme .insight-lilac{background:#26223e}
+.dark-theme .insight-mint{background:#1c312e}
+.dark-theme .insight-symbol{background:#2a3752;color:#9fb9ec}
+.dark-theme .insight-card p{color:#a9b7cf}
+
+/* Search, charts, notices & tables */
+.dark-theme .profile-form input,.dark-theme .search-field{background:#202b40;border-color:#35435d;color:#edf2ff}
+.dark-theme .search-field input{color:#edf2ff}
+.dark-theme .search-field input::placeholder,.dark-theme .profile-form input::placeholder{color:#95a7c6}
+.dark-theme .search-result-note{color:#a7b6cf}
+.dark-theme .search-suggestions button{background:#4a669a;color:#fff;box-shadow:none}
+.dark-theme .search-suggestions button:nth-child(2){background:#415d8f}
+.dark-theme .search-suggestions button:nth-child(3){background:#52518a}
+.dark-theme .search-suggestions button.suggestion-dark{background:#35435c}
+.dark-theme .recent-activity,.dark-theme .bar-chart,.dark-theme td,.dark-theme th,.dark-theme .vocab-start-row{border-color:#303b55}
+.dark-theme .recent-heading span{color:#9aa9c4}
+.dark-theme .empty-state{color:#a3b2cc}
+.dark-theme .analysis-line{color:#c7d3e8}
+.dark-theme .analysis-line strong{color:#a9c4f5}
+.dark-theme .bar-value{color:#bdd0f2}
+.dark-theme .bar-label{color:#a3b2cc}
+.dark-theme .notice{color:#a3b2cc}
+.dark-theme .footer{color:#9aa9c4}
+.dark-theme .footer-brand{color:#b7c8e6}
+.dark-theme th{background:#202a3c;color:#b6c5de}
+.dark-theme .score-pill,.dark-theme .tag{background:#283857;color:#cfe0fc}
+
+/* Buttons & toggles */
+.dark-theme .btn.primary,.dark-theme .top-cta{background:linear-gradient(135deg,#5676b2,#6b68a6);color:#fff;box-shadow:0 7px 18px #060a1455}
+.dark-theme .btn.secondary{background:#28344b;color:#e2eaf8;border-color:#3e4f6e}
+.dark-theme .btn.danger{background:#4a2632;color:#ffd0d9;border-color:#7c4052}
+.dark-theme .btn.vengeance{background:linear-gradient(135deg,#563448,#49365c);border-color:#78516f;color:#ffd2e2}
+.dark-theme .instant-toggle{background:#202a3c;border-color:#35415a;box-shadow:none}
+.dark-theme .instant-toggle strong{color:#e6eefc}
+.dark-theme .instant-toggle small{color:#b4c2d9}
+.dark-theme .toggle-ui{background:#3b4a68}
+.dark-theme .toggle-ui:after{background:#eef3ff;box-shadow:0 1px 4px #060a1480}
+.dark-theme .instant-toggle input:checked+.toggle-ui{background:#6b88c9}
+.dark-theme .flash-toggle input:checked+.toggle-ui{background:#d39a57}
+
+/* Exam & vocabulary workspace */
+.dark-theme .clean-list{color:#c0cde3}
+.dark-theme .exam-progress-row{color:#c4d0e6}
+.dark-theme .progress-track{background:#2a354b}
+.dark-theme .progress-fill{background:linear-gradient(90deg,#7fa1e0,#9d96d6)}
+.dark-theme .vocab-prompt-label{color:#b7c5de}
+.dark-theme .vocab-question-text{color:#f0f4ff}
+.dark-theme .option{color:#dce5f5;border-color:#34415b;background:#1d2637}
+.dark-theme .option-key{color:#d0def7}
+.dark-theme .vocab-options .option-key{background:#2c3852;color:#d6e2f8;line-height:1}
+.dark-theme .option:hover,.dark-theme .vocab-options .option:hover{background:#253149;border-color:#6079ad;color:#f1f5ff}
+.dark-theme .option.selected,.dark-theme .vocab-options .option.selected{background:#2b3c5d;border-color:#7c9ae0;color:#f1f5ff}
+.dark-theme .vocab-options .option.selected .option-key{background:#4e6ca8;color:#fff}
+.dark-theme .vocab-options .option.correct-option{background:#1d3c35;border-color:#4f9e86;color:#d4f7e9}
+.dark-theme .vocab-options .option.correct-option .option-key{background:#2e6656;color:#eafff6}
+.dark-theme .vocab-options .option.wrong-option{background:#432732;border-color:#c27182;color:#ffd9e0}
+.dark-theme .vocab-options .option.wrong-option .option-key{background:#743b4b;color:#fff0f3}
+.dark-theme .vocab-options .option.disabled:not(.correct-option):not(.wrong-option):not(.selected){color:#9fb0cc}
+.dark-theme .vocab-options .option.disabled:hover:not(.correct-option):not(.wrong-option):not(.selected){background:#1d2637;border-color:#34415b;color:#9fb0cc}
+.dark-theme .vocab-feedback{background:#202a3d;border-color:#3a4966;color:#d5e0f4}
+.dark-theme .vocab-feedback.is-correct{background:#1d3c35;border-color:#417c69;color:#cbf5e5}
+.dark-theme .vocab-feedback.is-wrong{background:#432732;border-color:#824a59;color:#ffd4dd}
+
+/* Vocab setup, results & profile */
+.dark-theme .vocab-big-count{background:linear-gradient(145deg,#283855,#332f50);color:#d7e4fc}
+.dark-theme .vocab-big-count span{color:#b7c6e0}
+.dark-theme .vocab-rules-grid small{color:#a9b7cf}
+.dark-theme .rule-correct{background:#1d3c35;color:#8ee0c3}
+.dark-theme .rule-wrong{background:#432732;color:#f6b0be}
+.dark-theme .rule-unknown{background:#29344a;color:#c7d4ea}
+.dark-theme .cefr-level-control legend,.dark-theme .question-count-control legend{color:#b9c8e0}
+.dark-theme .cefr-level-options span,.dark-theme .question-count-options span{background:#202a3d;border-color:#364561;color:#e2eaf8;box-shadow:none}
+.dark-theme .cefr-level-options small,.dark-theme .question-count-options small{color:#a8b7d1}
+.dark-theme .cefr-level-options label:hover span,.dark-theme .question-count-options label:hover span{background:#293650;border-color:#6b88c5;color:#f2f6ff}
+.dark-theme .cefr-level-options input:checked + span,.dark-theme .question-count-options input:checked + span{background:linear-gradient(135deg,#5676b2,#6b68a6);border-color:#8ca6e3;color:#fff}
+.dark-theme .cefr-level-options input:checked + span small,.dark-theme .question-count-options input:checked + span small{color:#eef3ff}
+.dark-theme .cefr-level-options .level-pending span,.dark-theme .cefr-level-options .level-pending:hover span{background:#171f2e;border-color:#2f3a52;color:#8897b3}
+.dark-theme .cefr-level-options .level-pending small{color:#8190aa}
+.dark-theme .vocab-source-note strong{color:#c9d8f2}
+.dark-theme .vocab-source-note p{color:#aebbd2}
+.dark-theme .vocab-source-note a{color:#9dbbf0}
+.dark-theme .score-circle{background:#202a3d;border-color:#334361;color:#d0e0fb}
+.dark-theme .review-item p{color:#c0cde3}
+.dark-theme .vocab-result-score{background:linear-gradient(135deg,#202b42,#28233f);border-color:#34415b}
+.dark-theme .vocab-result-score p,.dark-theme .vocab-result-stat span{color:#b5c3da}
+.dark-theme .vocab-result-score .score-number{color:#d4e2fc}
+.dark-theme .vocab-result-stat strong{color:#c6d8f7}
+.dark-theme .vocab-result-stat.correct strong{color:#8ce0c2}
+.dark-theme .vocab-result-stat.wrong strong{color:#f6b0be}
+.dark-theme .vocab-result-stat.unknown strong{color:#c4d1e8}
+.dark-theme .vocab-review-item strong{color:#edf2ff}
+.dark-theme .vocab-review-item p{color:#bccae2}
+.dark-theme .cefr-analytics-item strong{color:#a7c2f2}
+.dark-theme .cefr-analytics-item span{color:#a8b7d1}
+.dark-theme .cefr-analytics-item b{color:#eef3ff}
+.dark-theme .profile-avatar{background:linear-gradient(145deg,#303e5b,#383653);color:#d5e2fa}
+.dark-theme .profile-form label{color:#c0cde3}
+
+@media(max-width:900px){
+ .dark-theme .nav{background:#1b2333;border-color:#303b55}
+}
 @media(max-width:760px){.theme-toggle{padding:8px}.theme-toggle-text{display:none}}
