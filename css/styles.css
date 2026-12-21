@@ -243,6 +243,35 @@ body.dark-theme{--ink:#eef3ff;--ink-soft:#cad6ec;--muted:#aebcd4;--line:#303b55;
 .dark-theme .cefr-level-options small,.dark-theme .question-count-options small{color:#a8b7d1}
 .dark-theme .cefr-level-options label:hover span,.dark-theme .question-count-options label:hover span{background:#293650;border-color:#6b88c5;color:#f2f6ff}
 .dark-theme .cefr-level-options input:checked + span,.dark-theme .question-count-options input:checked + span{background:linear-gradient(135deg,#5676b2,#6b68a6);border-color:#8ca6e3;color:#fff}
+
+.pwa-update-banner{display:flex;align-items:center;gap:13px;margin:0 0 15px;padding:13px 15px;border:1px solid #dfe6f2;border-radius:17px;background:linear-gradient(115deg,#eef3fb,#f2f0fb);color:#43536e;box-shadow:0 6px 18px rgba(73,91,125,.08)}
+.pwa-update-banner[hidden]{display:none}
+.pwa-update-icon{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:12px;background:#dfe8f7;color:#7187b2;font-size:23px}
+.pwa-update-copy{display:grid;gap:3px;flex:1;min-width:0}
+.pwa-update-copy strong{font-size:12px;color:#42516d}
+.pwa-update-copy span{font-size:11px;color:#74819a}
+.pwa-update-actions{display:flex;align-items:center;gap:8px;flex:none}
+.pwa-update-actions button{min-height:36px;padding:8px 14px;border:1px solid transparent;border-radius:999px;font-size:11px;font-weight:650;transition:background .18s,border-color .18s,transform .18s}
+.pwa-update-actions button:hover{transform:translateY(-1px)}
+.pwa-update-primary{background:#778db8;color:#fff}
+.pwa-update-primary:hover{background:#687fae}
+.pwa-update-later{background:#ffffffa8;border-color:#dfe6f2!important;color:#66758f}
+.pwa-update-later:hover{background:#fff}
+.dark-theme .pwa-update-banner{background:linear-gradient(115deg,#202b40,#28263e);border-color:#37445f;color:#e3eaf7;box-shadow:0 6px 18px #060a1433}
+.dark-theme .pwa-update-icon{background:#2c3b57;color:#a8bee8}
+.dark-theme .pwa-update-copy strong{color:#e5ecf9}
+.dark-theme .pwa-update-copy span{color:#aab8d0}
+.dark-theme .pwa-update-primary{background:#647eae;color:#fff}
+.dark-theme .pwa-update-primary:hover{background:#7590c2}
+.dark-theme .pwa-update-later{background:#29344a;border-color:#3b4b68!important;color:#d4def0}
+.dark-theme .pwa-update-later:hover{background:#33415c}
+@media(max-width:760px){
+  .pwa-update-banner{align-items:stretch;flex-wrap:wrap;gap:9px;padding:12px}
+  .pwa-update-icon{width:33px;height:33px}
+  .pwa-update-copy{flex-basis:calc(100% - 46px);align-self:center}
+  .pwa-update-actions{width:100%;padding-left:42px}
+  .pwa-update-actions button{flex:1}
+}
 .dark-theme .cefr-level-options input:checked + span small,.dark-theme .question-count-options input:checked + span small{color:#eef3ff}
 .dark-theme .cefr-level-options .level-pending span,.dark-theme .cefr-level-options .level-pending:hover span{background:#171f2e;border-color:#2f3a52;color:#8897b3}
 .dark-theme .cefr-level-options .level-pending small{color:#8190aa}

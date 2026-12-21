@@ -278,6 +278,11 @@ function renderMemoryDashboard(){
 const pageIds = new Set($$(".page").map(page => page.id.slice(5)));
 let currentPage = "dashboard";
 
+function reportExamActivity(){
+  const active = (currentPage === "exam" && examStarted) || (currentPage === "vocab" && vocabActive);
+  window.dispatchEvent(new CustomEvent("teacher-exam-activity-change", {detail:{active}}));
+}
+
 function setProfileUI(){
   const displayName = profile.name || "ผู้เข้าสอบ";
   const welcomeName = $("#welcomeName");
@@ -294,6 +299,7 @@ function navigate(page, fromHistory = false){
   currentPage = page;
   if(page === "vocab") resetVocabSetup();
   if(page !== "vocab"){clearTimeout(vocabFlashTimer);vocabFlashTimer=null;}
+  reportExamActivity();
   $$(".page").forEach(p=>p.classList.toggle("active",p.id===`page-${page}`));
   $$(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
   const nav = $("#mainNav");
@@ -488,7 +494,7 @@ function startExam(){
   examRecordedIds = new Set();
   currentIndex=0;answers=Array(examQuestions.length).fill(null);examStarted=true;
   $("#examIntro").classList.add("hidden");$("#examResult").classList.add("hidden");$("#examWorkspace").classList.remove("hidden");
-  startTimer();renderQuestion();
+  startTimer();renderQuestion();reportExamActivity();
 }
 function renderQuestion(){
   const q=examQuestions[currentIndex];
@@ -522,6 +528,7 @@ function finishExam(auto=false){
   $("#backDashboard").addEventListener("click",()=>navigate("dashboard"));
   $("#retryExam").addEventListener("click",startExam);
   renderAll();
+  reportExamActivity();
 }
 $("#startExam").addEventListener("click",startExam);
 $("#prevQuestion").addEventListener("click",()=>{if(currentIndex>0){currentIndex--;renderQuestion();}});
@@ -555,6 +562,7 @@ function resetVocabSetup(){
   $("#vocabWorkspace").classList.add("hidden");
   $("#vocabResult").classList.add("hidden");
   $("#vocabIntro").classList.remove("hidden");
+  reportExamActivity();
 }
 function startVocabPractice(retryIds = []){
   const isRetry = retryIds.length > 0;
@@ -592,6 +600,7 @@ function startVocabPractice(retryIds = []){
   $("#flashModeToggle").checked = vocabFlashMode;
   renderVocabQuestion();
   $("#vocabWorkspace").scrollIntoView({behavior:"smooth",block:"start"});
+  reportExamActivity();
 }
 function vocabAnswerLabel(question, selection){
   if(selection === null || selection === undefined) return "ยังไม่ได้เลือก";
@@ -716,6 +725,7 @@ function finishVocabPractice(force){
   renderVocabResult(attempt);
   renderAll();
   $("#vocabResult").scrollIntoView({behavior:"smooth",block:"start"});
+  reportExamActivity();
 }
 function renderVocabResult(attempt){
   const retryIds = getRetryIds(attempt.details);

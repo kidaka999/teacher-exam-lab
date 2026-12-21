@@ -1,7 +1,7 @@
 const appScope = new URL(self.registration.scope);
 const scopeKey = appScope.pathname.replace(/[^a-z0-9_-]/gi, "_");
 const cachePrefix = `teacher-exam-lab-${scopeKey}-`;
-const cacheVersion = "v7";
+const cacheVersion = "v8";
 const cacheName = `${cachePrefix}${cacheVersion}`;
 const shellPaths = [
   "index.html",
@@ -44,7 +44,14 @@ self.addEventListener("activate", event => {
     await Promise.all(cacheNames
       .filter(name => name.startsWith(cachePrefix) && name !== cacheName)
       .map(name => caches.delete(name)));
+    await self.clients.claim();
   })());
+});
+
+self.addEventListener("message", event => {
+  if (event.data && event.data.type === "ACTIVATE_UPDATE") {
+    event.waitUntil(self.skipWaiting());
+  }
 });
 
 self.addEventListener("fetch", event => {
