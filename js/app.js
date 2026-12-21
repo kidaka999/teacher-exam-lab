@@ -16,19 +16,61 @@ const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const themeToggle = $("#themeToggle");
 const themeColorMeta = $('meta[name="theme-color"]');
+const FONT_SCALES = {small:"0.9",medium:"1",large:"1.15",extraLarge:"1.3"};
+let profile = dataService.getProfile();
+let currentSettings = dataService.getSettings(profile.id);
+
+function syncThemeColor(){
+  const color = getComputedStyle(document.body).getPropertyValue("--theme-color").trim();
+  if(color) themeColorMeta.setAttribute("content",color);
+}
+
 function applyTheme(theme){
   const isDark = theme === "dark";
   document.body.classList.toggle("dark-theme", isDark);
-  themeColorMeta.setAttribute("content", isDark ? "#121825" : "#f8faff");
+  syncThemeColor();
   themeToggle.setAttribute("aria-pressed", String(isDark));
   themeToggle.setAttribute("aria-label", isDark ? "เปิดโหมดสว่าง" : "เปิดโหมดมืด");
   themeToggle.querySelector("span").textContent = isDark ? "☀" : "☾";
   themeToggle.querySelector(".theme-toggle-text").textContent = isDark ? "โหมดสว่าง" : "โหมดมืด";
 }
+
+function renderSettingsControls(){
+  $$('input[name="settingsFontSize"]').forEach(input=>{
+    input.checked = input.value === currentSettings.fontSize;
+  });
+  $$(".settings-theme-option").forEach(button=>{
+    button.setAttribute("aria-pressed",String(button.dataset.colorTheme === currentSettings.colorTheme));
+  });
+}
+
+function applyAppSettings(settings){
+  currentSettings = settings;
+  document.documentElement.style.setProperty("--font-scale",FONT_SCALES[settings.fontSize]);
+  document.body.dataset.colorTheme = settings.colorTheme;
+  renderSettingsControls();
+  syncThemeColor();
+}
+
+function persistAppSettings(settings){
+  const status = $("#settingsStatus");
+  try{
+    const savedSettings = dataService.saveSettings(profile.id,settings);
+    applyAppSettings(savedSettings);
+    status.textContent = "บันทึกการตั้งค่าแล้ว";
+    status.classList.remove("is-error");
+  }catch(error){
+    applyAppSettings(currentSettings);
+    status.textContent = `บันทึกการตั้งค่าไม่สำเร็จ: ${error.message}`;
+    status.classList.add("is-error");
+    console.error("Settings save failed:",error);
+  }
+}
+
 const savedTheme = localStorage.getItem("tel_theme_v1");
+applyAppSettings(currentSettings);
 applyTheme(savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
 themeToggle.addEventListener("click",()=>{const theme=document.body.classList.contains("dark-theme") ? "light" : "dark";localStorage.setItem("tel_theme_v1",theme);applyTheme(theme);});
-let profile = dataService.getProfile();
 let history = dataService.getHistory();
 let currentIndex = 0, answers = [], timerInterval = null, secondsLeft = 900, examStarted = false;
 let examQuestions = [...questions], examRecordedIds = new Set();
@@ -287,7 +329,7 @@ const pageIds = new Set($$(".page").map(page => page.id.slice(5)));
 let currentPage = "dashboard";
 
 function reportExamActivity(){
-  const active = (currentPage === "exam" && examStarted) || (currentPage === "vocab" && vocabActive);
+  const active = examStarted || vocabActive;
   window.dispatchEvent(new CustomEvent("teacher-exam-activity-change", {detail:{active}}));
 }
 
@@ -517,7 +559,7 @@ function navigate(page, fromHistory = false){
   if (!pageIds.has(page)) return;
   if (!fromHistory && page !== currentPage) window.history.pushState({page}, "", window.location.href);
   currentPage = page;
-  if(page === "vocab") resetVocabSetup();
+  if(page === "vocab" && !vocabActive) resetVocabSetup();
   if(page !== "vocab"){clearTimeout(vocabFlashTimer);vocabFlashTimer=null;}
   reportExamActivity();
   $$(".page").forEach(p=>p.classList.toggle("active",p.id===`page-${page}`));
@@ -542,6 +584,16 @@ $("#mobileMenu").addEventListener("click",()=>{
   const isOpen = nav.classList.toggle("open");
   $("#mobileMenu").setAttribute("aria-expanded", String(isOpen));
 });
+
+$$('input[name="settingsFontSize"]').forEach(input=>{
+  input.addEventListener("change",()=>{
+    if(input.checked) persistAppSettings({...currentSettings,fontSize:input.value});
+  });
+});
+$$(".settings-theme-option").forEach(button=>{
+  button.addEventListener("click",()=>persistAppSettings({...currentSettings,colorTheme:button.dataset.colorTheme}));
+});
+$("#resetSettings").addEventListener("click",()=>persistAppSettings({fontSize:"medium",colorTheme:"default"}));
 
 // Hero carousel controls
 let activeHeroSlide = 0;
@@ -1041,6 +1093,6 @@ $("#profileForm").addEventListener("submit",e=>{e.preventDefault();profile={name
 function downloadJSON(data,name){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
 $("#exportHistory").addEventListener("click",()=>downloadJSON({history:dataService.getHistory()},"teacher-exam-history.json"));
 $("#exportAll").addEventListener("click",()=>downloadJSON(dataService.exportAll(),"teacher-exam-backup.json"));
-$("#importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data.profile&&!Array.isArray(data.history))throw new Error("รูปแบบไฟล์ไม่ถูกต้อง");if(!confirm("การนำเข้าจะเขียนทับข้อมูลโปรไฟล์และประวัติเดิม ต้องการดำเนินการหรือไม่?"))return;dataService.importAll(data);profile=dataService.getProfile();setProfileUI();loadProfileImage();renderAll();alert("นำเข้าข้อมูลสำเร็จ");}catch(err){alert("ไม่สามารถนำเข้าไฟล์ได้: "+err.message);}e.target.value="";});
+$("#importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data.profile&&!Array.isArray(data.history))throw new Error("รูปแบบไฟล์ไม่ถูกต้อง");if(!confirm("การนำเข้าจะเขียนทับข้อมูลโปรไฟล์และประวัติเดิม ต้องการดำเนินการหรือไม่?"))return;dataService.importAll(data);profile=dataService.getProfile();currentSettings=dataService.getSettings(profile.id);applyAppSettings(currentSettings);setProfileUI();loadProfileImage();renderAll();alert("นำเข้าข้อมูลสำเร็จ");}catch(err){alert("ไม่สามารถนำเข้าไฟล์ได้: "+err.message);}e.target.value="";});
 
 setProfileUI();renderAll();loadProfileImage();

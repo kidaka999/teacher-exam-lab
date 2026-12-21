@@ -31,6 +31,7 @@
         <button class="nav-link" data-page="exam">คลังข้อสอบ</button>
         <button class="nav-link" data-page="history">ประวัติ</button>
         <button class="nav-link" data-page="analytics">สถิติ</button>
+        <button class="nav-link" data-page="settings">ตั้งค่า</button>
       </nav>
 
       <div class="top-actions">
@@ -340,6 +341,56 @@
           </div>
         </dialog>
         <div class="panel backup-panel"><h2>สำรองและกู้คืนข้อมูล</h2><p class="muted">ส่งออกประวัติสอบและโปรไฟล์เป็นไฟล์ JSON เพื่อเก็บสำรอง หรือใช้ไฟล์สำรองเพื่อนำข้อมูลกลับมา</p><div class="button-row"><button class="btn secondary" id="exportAll">ส่งออกข้อมูลทั้งหมด</button><label class="btn secondary file-button">นำเข้าไฟล์สำรอง<input type="file" id="importFile" accept=".json,application/json" hidden></label></div></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="section-title">
+          <div><span class="eyebrow">PERSONALIZE YOUR SPACE</span><h1>ตั้งค่า</h1><p class="muted">ปรับการแสดงผลสำหรับโปรไฟล์นี้</p></div>
+        </div>
+        <section class="panel settings-panel" aria-labelledby="settingsFontHeading">
+          <div class="panel-heading"><div><span class="eyebrow">READABILITY</span><h2 id="settingsFontHeading">ขนาดตัวอักษร</h2></div></div>
+          <fieldset class="settings-font-options">
+            <legend class="sr-only">เลือกระดับขนาดตัวอักษร</legend>
+            <label class="settings-font-option"><input type="radio" name="settingsFontSize" value="small"><span class="font-preview font-preview-small">กก</span><strong>เล็ก</strong><small>Small</small></label>
+            <label class="settings-font-option"><input type="radio" name="settingsFontSize" value="medium"><span class="font-preview font-preview-medium">กก</span><strong>ปกติ</strong><small>Medium</small></label>
+            <label class="settings-font-option"><input type="radio" name="settingsFontSize" value="large"><span class="font-preview font-preview-large">กก</span><strong>ใหญ่</strong><small>Large</small></label>
+            <label class="settings-font-option"><input type="radio" name="settingsFontSize" value="extraLarge"><span class="font-preview font-preview-extra-large">กก</span><strong>ใหญ่มาก</strong><small>Extra Large</small></label>
+          </fieldset>
+        </section>
+        <section class="panel settings-panel" aria-labelledby="settingsColorHeading">
+          <div class="panel-heading"><div><span class="eyebrow">COLOR PALETTE</span><h2 id="settingsColorHeading">ธีมสี</h2></div></div>
+          <div class="settings-theme-options" role="group" aria-labelledby="settingsColorHeading">
+            <button class="settings-theme-option" type="button" data-color-theme="default" aria-pressed="true">
+              <span class="settings-theme-swatch theme-swatch-default" aria-hidden="true"><i></i><i></i><i></i></span>
+              <strong>Default</strong><small>สีปัจจุบัน</small>
+            </button>
+            <button class="settings-theme-option" type="button" data-color-theme="lavender" aria-pressed="false">
+              <span class="settings-theme-swatch theme-swatch-lavender" aria-hidden="true"><i></i><i></i><i></i></span>
+              <strong>Lavender</strong><small>ลาเวนเดอร์พาสเทล</small>
+            </button>
+            <button class="settings-theme-option" type="button" data-color-theme="sage" aria-pressed="false">
+              <span class="settings-theme-swatch theme-swatch-sage" aria-hidden="true"><i></i><i></i><i></i></span>
+              <strong>Sage</strong><small>เขียวเสจพาสเทล</small>
+            </button>
+            <button class="settings-theme-option" type="button" data-color-theme="rose" aria-pressed="false">
+              <span class="settings-theme-swatch theme-swatch-rose" aria-hidden="true"><i></i><i></i><i></i></span>
+              <strong>Rose</strong><small>ชมพูกุหลาบหม่น</small>
+            </button>
+            <button class="settings-theme-option" type="button" data-color-theme="peach" aria-pressed="false">
+              <span class="settings-theme-swatch theme-swatch-peach" aria-hidden="true"><i></i><i></i><i></i></span>
+              <strong>Peach</strong><small>พีชพาสเทล</small>
+            </button>
+          </div>
+          <div class="settings-actions">
+            <button class="btn secondary" id="resetSettings" type="button">คืนค่าเริ่มต้น</button>
+            <p class="settings-status" id="settingsStatus" aria-live="polite"></p>
+          </div>
+        </section>
+        <section class="panel settings-update-panel" aria-labelledby="settingsUpdateHeading">
+          <div><span class="eyebrow">APPLICATION</span><h2 id="settingsUpdateHeading">อัปเดตแอป</h2><p class="muted">ตรวจสอบและติดตั้ง Teacher Exam Lab เวอร์ชันล่าสุด ขณะทำข้อสอบระบบจะรอจนกว่าจะส่งคำตอบ</p></div>
+          <button class="btn primary" id="settingsUpdateNow" type="button" disabled>อัปเดตเป็นเวอร์ชันล่าสุด</button>
+          <p class="settings-update-status" id="settingsUpdateStatus" aria-live="polite">กำลังเตรียมระบบตรวจสอบเวอร์ชัน…</p>
+        </section>
       </section>
 
       <footer class="footer"><span class="footer-brand">TE ✦ Teacher Exam Lab</span><span>Prototype v0.3 · Private practice space</span></footer>

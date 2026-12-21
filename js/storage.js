@@ -1,6 +1,9 @@
-const KEYS = {profile:"tel_profile_v1",history:"tel_history_v1",adaptive:"tel_adaptive_v1"};
+const KEYS = {profile:"tel_profile_v1",history:"tel_history_v1",adaptive:"tel_adaptive_v1",settings:"tel_settings_v1"};
 const DEFAULT_PROFILE_ID = "profile-default";
 const VALID_ITEM_TYPES = new Set(["vocabulary","question"]);
+const VALID_FONT_SIZES = new Set(["small","medium","large","extraLarge"]);
+const VALID_COLOR_THEMES = new Set(["default","lavender","sage","rose","peach"]);
+const DEFAULT_SETTINGS = Object.freeze({fontSize:"medium",colorTheme:"default"});
 
 const read = (key,fallback) => { try { const value=localStorage.getItem(key); return value ? JSON.parse(value) : fallback; } catch { return fallback; } };
 const write = (key,value) => { localStorage.setItem(key,JSON.stringify(value)); };
@@ -31,6 +34,20 @@ function safeItemType(itemType){
   return itemType;
 }
 
+function validateProfileId(profileId){
+  if(typeof profileId !== "string" || !profileId.trim()){
+    throw new Error("ต้องระบุ profileId เพื่อจัดการการตั้งค่า");
+  }
+}
+
+function normalizeSettings(settings){
+  const value = settings && typeof settings === "object" ? settings : {};
+  return {
+    fontSize: VALID_FONT_SIZES.has(value.fontSize) ? value.fontSize : DEFAULT_SETTINGS.fontSize,
+    colorTheme: VALID_COLOR_THEMES.has(value.colorTheme) ? value.colorTheme : DEFAULT_SETTINGS.colorTheme
+  };
+}
+
 export const storage = {
   getProfile(){
     const profile = read(KEYS.profile,{id:DEFAULT_PROFILE_ID,name:"ผู้เข้าสอบ",goal:"เตรียมสอบครูผู้ช่วย ภาค ก"});
@@ -40,6 +57,29 @@ export const storage = {
   saveProfile(profile){
     const current = this.getProfile();
     write(KEYS.profile,{...current,...profile,id:profile.id || current.id || DEFAULT_PROFILE_ID});
+  },
+  getSettings(profileId = this.getActiveProfileId()){
+    validateProfileId(profileId);
+    const stored = read(KEYS.settings,{});
+    const settingsByProfile = stored && typeof stored === "object" && !Array.isArray(stored) ? stored : {};
+    return normalizeSettings(Object.prototype.hasOwnProperty.call(settingsByProfile,profileId) ? settingsByProfile[profileId] : DEFAULT_SETTINGS);
+  },
+  saveSettings(profileId,settings){
+    validateProfileId(profileId);
+    if(!settings || typeof settings !== "object"){
+      throw new Error("การตั้งค่าที่บันทึกไม่ถูกต้อง");
+    }
+    if(!VALID_FONT_SIZES.has(settings.fontSize) || !VALID_COLOR_THEMES.has(settings.colorTheme)){
+      throw new Error("ค่าขนาดตัวอักษรหรือธีมสีไม่ถูกต้อง");
+    }
+    const stored = read(KEYS.settings,{});
+    const settingsByProfile = stored && typeof stored === "object" && !Array.isArray(stored)
+      ? Object.assign(Object.create(null),stored)
+      : Object.create(null);
+    const savedSettings = normalizeSettings(settings);
+    settingsByProfile[profileId] = savedSettings;
+    write(KEYS.settings,settingsByProfile);
+    return savedSettings;
   },
   getHistory(){ return read(KEYS.history,[]); },
   saveAttempt(attempt){ const history=this.getHistory(); history.unshift(attempt); write(KEYS.history,history); },
