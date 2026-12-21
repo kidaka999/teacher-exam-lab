@@ -681,3 +681,120 @@ body[data-color-theme="lavender"] .search-field,body[data-color-theme="sage"] .s
   .settings-update-panel .settings-update-status{grid-column:auto}
   .settings-update-panel .btn{justify-self:start}
 }
+
+/* Existing border-radius values remain the fallback where corner-shape is unsupported. */
+@supports (corner-shape: squircle){
+  :where(
+    .brand-mark,
+    .avatar,
+    .mobile-menu,
+    .nav,
+    .nav-link,
+    .hero-banner,
+    .book,
+    .art-chart .chart-card,
+    .chart-bars b,
+    .bar,
+    .floating-note,
+    .stat-card,
+    .stat-icon,
+    .dashboard-block,
+    .category-card,
+    .category-art,
+    .search-field,
+    .search-suggestions button,
+    .search-suggestions.quick-actions .quick-action,
+    .insight-card,
+    .insight-symbol,
+    .panel,
+    .timer-box,
+    .cefr-level-options span,
+    .question-count-options span,
+    .vocab-big-count,
+    .vocab-rules-grid > div,
+    .rule-mark,
+    .vocab-source-note,
+    .instant-toggle,
+    .option,
+    .option-key,
+    .vocab-feedback,
+    .vocab-result-stat,
+    .vocab-result-score,
+    .vocab-review-item,
+    .cefr-analytics-item,
+    .pwa-update-banner,
+    .pwa-update-icon,
+    .memory-compact-stat,
+    .memory-metric-card,
+    .memory-level-card,
+    .memory-detail-panel,
+    .memory-detail-item,
+    .profile-avatar,
+    .profile-form input,
+    .profile-image-dialog,
+    #profileImageCropCanvas,
+    .settings-font-option,
+    .font-preview,
+    .settings-theme-option,
+    .settings-theme-swatch,
+    .settings-theme-swatch i
+  ){
+    corner-shape:squircle;
+  }
+}
+
+/* Increase the squircle curve by about a quarter without changing box geometry. */
+.brand-mark{border-radius:19px}
+.avatar,.mobile-menu,.insight-symbol,.pwa-update-icon{border-radius:15px}
+.stat-icon,.category-art{border-radius:18px}
+.hero-banner{border-radius:40px}
+.book{border-radius:15px 21px 21px 15px}
+.art-chart .chart-card{border-radius:25px}
+.chart-bars b{border-radius:9px 9px 0 0}
+.bar{border-radius:11px 11px 3.75px 3.75px}
+.floating-note{border-radius:19px}
+.stat-card{border-radius:25px}
+.dashboard-block{border-radius:30px}
+.category-card{border-radius:21px}
+.search-field,.instant-toggle{border-radius:18px}
+.search-suggestions button{border-radius:15px}
+.search-suggestions.quick-actions .quick-action{border-radius:18px}
+.insight-card,.option,.memory-metric-card,.memory-level-card,.settings-font-option,.settings-theme-option{border-radius:20px}
+.panel,.vocab-result-score{border-radius:28px}
+.timer-box{border-radius:20px}
+.cefr-level-options span{border-radius:18px}
+.question-count-options span{border-radius:16px}
+.vocab-big-count{border-radius:35px}
+.vocab-rules-grid>div{border-radius:20px}
+.memory-detail-item{border-radius:16px}
+.cefr-analytics-item{border-radius:18px}
+.rule-mark{border-radius:16px}
+.option-key{border-radius:11px}
+.vocab-source-note,.vocab-feedback,.vocab-review-item,.review-item{border-radius:18px}
+.vocab-result-stat{border-radius:21px}
+.pwa-update-banner{border-radius:21px}
+.memory-compact-stat{border-radius:18px}
+.memory-detail-panel{border-radius:23px}
+.profile-avatar{border-radius:33px}
+.profile-avatar-column .profile-avatar{border-radius:35px}
+.profile-form input{border-radius:14px}
+.profile-image-dialog{border-radius:30px}
+#profileImageCropCanvas{border-radius:23px}
+.font-preview{border-radius:14px}
+.settings-theme-swatch{border-radius:13px}
+.settings-theme-swatch i{border-radius:7.5px}
+
+@media(max-width:900px){
+  .brand-mark{border-radius:16px}
+  .nav{border-radius:21px}
+  .nav-link{border-radius:13px}
+  .hero-banner{border-radius:30px}
+  .stat-card{border-radius:20px}
+  .stat-icon{border-radius:14px}
+  .dashboard-block{border-radius:25px}
+  .panel{border-radius:23px}
+}
+
+@media(max-width:760px){
+  .vocab-big-count{border-radius:26px}
+}
