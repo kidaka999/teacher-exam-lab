@@ -6,6 +6,7 @@ if ("serviceWorker" in navigator && window.isSecureContext) {
   const updateLaterButton = document.querySelector("#pwaUpdateLater");
   const dismissedKey = `tel_pwa_update_dismissed:${appBase.pathname}`;
   const defaultMessage = "อัปเดตเพื่อใช้งานเวอร์ชันล่าสุด";
+  const watchedWorkers = new WeakSet();
   let registration;
   let examInProgress = false;
   let updateRequested = false;
@@ -15,6 +16,7 @@ if ("serviceWorker" in navigator && window.isSecureContext) {
   function showUpdateBanner() {
     if (!banner || sessionStorage.getItem(dismissedKey) === "true") return;
     message.textContent = defaultMessage;
+    if (updateNowButton) updateNowButton.disabled = false;
     banner.hidden = false;
   }
 
@@ -22,6 +24,8 @@ if ("serviceWorker" in navigator && window.isSecureContext) {
     const waitingWorker = registration && registration.waiting;
     if (!waitingWorker || examInProgress || activationStarted) return;
     activationStarted = true;
+    message.textContent = "กำลังอัปเดตเวอร์ชันใหม่...";
+    if (updateNowButton) updateNowButton.disabled = true;
     waitingWorker.postMessage({type: "ACTIVATE_UPDATE"});
   }
 
@@ -37,6 +41,7 @@ if ("serviceWorker" in navigator && window.isSecureContext) {
   updateLaterButton?.addEventListener("click", () => {
     updateRequested = false;
     activationStarted = false;
+    if (updateNowButton) updateNowButton.disabled = false;
     sessionStorage.setItem(dismissedKey, "true");
     banner.hidden = true;
   });
@@ -56,12 +61,14 @@ if ("serviceWorker" in navigator && window.isSecureContext) {
   });
 
   navigator.serviceWorker.register(new URL("service-worker.js", appBase), {
-    scope: appBase.pathname
+    scope: appBase.pathname,
+    updateViaCache: "none"
   }).then(serviceWorkerRegistration => {
     registration = serviceWorkerRegistration;
 
     function watchInstallingWorker(installingWorker) {
-      if (!installingWorker) return;
+      if (!installingWorker || watchedWorkers.has(installingWorker)) return;
+      watchedWorkers.add(installingWorker);
       installingWorker.addEventListener("statechange", () => {
         if (installingWorker.state !== "installed" || !navigator.serviceWorker.controller) return;
         sessionStorage.removeItem(dismissedKey);
@@ -87,6 +94,7 @@ if ("serviceWorker" in navigator && window.isSecureContext) {
       }
     };
 
+    checkForUpdates();
     window.addEventListener("online", checkForUpdates);
     document.addEventListener("visibilitychange", checkForUpdates);
   }).catch(error => {
