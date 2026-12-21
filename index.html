@@ -36,7 +36,7 @@
       <div class="top-actions">
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="เปิดโหมดมืด" aria-pressed="false"><span aria-hidden="true">☾</span><span class="theme-toggle-text">โหมดมืด</span></button>
         <button class="profile-shortcut" data-page="profile" aria-label="โปรไฟล์">
-          <span class="avatar" id="avatarSmall">ผ</span>
+          <span class="avatar" id="avatarSmall" aria-hidden="true"><span id="avatarSmallInitial">ผ</span><img id="avatarSmallImage" alt="" hidden></span>
           <span id="topUserName">ผู้เข้าสอบ</span>
         </button>
         <button class="btn top-cta" data-go="exam">เริ่มฝึก <span>↗</span></button>
@@ -309,7 +309,36 @@
 
       <section class="page" id="page-profile">
         <div class="section-title"><div><span class="eyebrow">PERSONAL SPACE</span><h1>โปรไฟล์ผู้เข้าสอบ</h1><p class="muted">ข้อมูลนี้จัดเก็บไว้ในเบราว์เซอร์เครื่องนี้</p></div></div>
-        <div class="panel profile-panel"><div class="profile-avatar" id="profileAvatar">ผ</div><form id="profileForm" class="profile-form"><label>ชื่อที่ใช้แสดงผล<input id="profileName" maxlength="40" placeholder="ระบุชื่อ"></label><label>เป้าหมายการสอบ<input id="profileGoal" maxlength="100" placeholder="เช่น เตรียมสอบครูผู้ช่วย ภาค ก"></label><button class="btn primary" type="submit">บันทึกโปรไฟล์</button></form></div>
+        <div class="panel profile-panel">
+          <div class="profile-avatar-column">
+            <div class="profile-avatar" id="profileAvatar"><span id="profileAvatarInitial" aria-hidden="true">ผ</span><img id="profileAvatarImage" alt="รูปโปรไฟล์" hidden></div>
+            <div class="profile-image-actions">
+              <label class="btn secondary profile-image-select" for="profileImageInput">เลือกรูป / เปลี่ยนรูป</label>
+              <input id="profileImageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+              <button class="btn danger profile-image-remove" id="removeProfileImage" type="button" disabled>ลบรูป</button>
+            </div>
+            <p class="profile-image-help">JPEG, PNG หรือ WebP · ไม่เกิน 10 MB</p>
+            <p class="profile-image-status" id="profileImageStatus" aria-live="polite"></p>
+          </div>
+          <form id="profileForm" class="profile-form">
+            <label>ชื่อที่ใช้แสดงผล<input id="profileName" maxlength="40" placeholder="ระบุชื่อ"></label>
+            <label>เป้าหมายการสอบ<input id="profileGoal" maxlength="100" placeholder="เช่น เตรียมสอบครูผู้ช่วย ภาค ก"></label>
+            <button class="btn primary" type="submit">บันทึกโปรไฟล์</button>
+          </form>
+        </div>
+        <dialog class="profile-image-dialog" id="profileImageCropDialog" aria-labelledby="profileImageCropTitle">
+          <div class="profile-image-dialog-content">
+            <h2 id="profileImageCropTitle">ครอบตัดรูปโปรไฟล์</h2>
+            <p class="muted small">ลากรูปเพื่อจัดตำแหน่ง แล้วปรับซูมตามต้องการ</p>
+            <canvas id="profileImageCropCanvas" width="512" height="512" tabindex="0" aria-label="ตัวอย่างรูปโปรไฟล์ ใช้เมาส์ลากหรือปุ่มลูกศรเพื่อจัดตำแหน่ง"></canvas>
+            <label class="profile-image-zoom">ซูมรูป<input id="profileImageCropZoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+            <p class="profile-image-status" id="profileImageCropStatus" aria-live="polite"></p>
+            <div class="profile-image-dialog-actions">
+              <button class="btn secondary" id="cancelProfileImageCrop" type="button">ยกเลิก</button>
+              <button class="btn primary" id="saveProfileImageCrop" type="button">บันทึกรูป</button>
+            </div>
+          </div>
+        </dialog>
         <div class="panel backup-panel"><h2>สำรองและกู้คืนข้อมูล</h2><p class="muted">ส่งออกประวัติสอบและโปรไฟล์เป็นไฟล์ JSON เพื่อเก็บสำรอง หรือใช้ไฟล์สำรองเพื่อนำข้อมูลกลับมา</p><div class="button-row"><button class="btn secondary" id="exportAll">ส่งออกข้อมูลทั้งหมด</button><label class="btn secondary file-button">นำเข้าไฟล์สำรอง<input type="file" id="importFile" accept=".json,application/json" hidden></label></div></div>
       </section>
 

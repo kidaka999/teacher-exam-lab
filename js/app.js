@@ -34,6 +34,14 @@ let currentIndex = 0, answers = [], timerInterval = null, secondsLeft = 900, exa
 let examQuestions = [...questions], examRecordedIds = new Set();
 let vocabQuestions = [], vocabAnswers = [], vocabRevealed = [], vocabIndex = 0, vocabActive = false, vocabInstantReveal = false, vocabFlashMode = false, vocabFlashTimer = null, vocabRoundLevel = "A1";
 let vocabRecordedIds = new Set();
+const PROFILE_IMAGE_TYPES = new Set(["image/jpeg","image/png","image/webp"]);
+const MAX_PROFILE_IMAGE_BYTES = 10 * 1024 * 1024;
+const MAX_PROFILE_IMAGE_PIXELS = 40000000;
+const profileImageCropCanvas = $("#profileImageCropCanvas");
+const profileImageCropContext = profileImageCropCanvas.getContext("2d");
+let profileImageObjectUrl = null;
+let profileCropSource = null, profileCropBaseScale = 1, profileCropZoom = 1;
+let profileCropOffsetX = 0, profileCropOffsetY = 0, profileCropDragPoint = null;
 let memoryFilter = "all", selectedMemoryLevel = null, memoryDetailQuery = "", memoryDetailLimit = 30;
 let lastMemorySummary = null;
 
@@ -288,11 +296,223 @@ function setProfileUI(){
   const welcomeName = $("#welcomeName");
   if (welcomeName) welcomeName.textContent = displayName;
   $("#topUserName").textContent = displayName;
-  $("#avatarSmall").textContent = displayName.trim().charAt(0) || "ผ";
-  $("#profileAvatar").textContent = displayName.trim().charAt(0) || "ผ";
+  const initial = displayName.trim().charAt(0) || "ผ";
+  $("#avatarSmallInitial").textContent = initial;
+  $("#profileAvatarInitial").textContent = initial;
   $("#profileName").value = profile.name || "";
   $("#profileGoal").value = profile.goal || "";
 }
+
+function setProfileImageStatus(message,isError=false,target="#profileImageStatus"){
+  const status = $(target);
+  status.textContent = message;
+  status.classList.toggle("is-error",isError);
+}
+
+function renderProfileImage(blob){
+  const previousUrl = profileImageObjectUrl;
+  profileImageObjectUrl = blob ? URL.createObjectURL(blob) : null;
+  const imageElements = [$("#avatarSmallImage"),$("#profileAvatarImage")];
+  const initialElements = [$("#avatarSmallInitial"),$("#profileAvatarInitial")];
+  imageElements.forEach((image,index)=>{
+    if(profileImageObjectUrl){
+      image.src = profileImageObjectUrl;
+      image.hidden = false;
+      initialElements[index].hidden = true;
+    }else{
+      image.removeAttribute("src");
+      image.hidden = true;
+      initialElements[index].hidden = false;
+    }
+  });
+  if(previousUrl) URL.revokeObjectURL(previousUrl);
+  $("#removeProfileImage").disabled = !blob;
+}
+
+async function loadProfileImage(){
+  const profileId = dataService.getActiveProfileId();
+  renderProfileImage(null);
+  setProfileImageStatus("");
+  try{
+    const record = await dataService.getProfileImage(profileId);
+    if(dataService.getActiveProfileId() !== profileId) return;
+    renderProfileImage(record ? record.blob : null);
+  }catch(error){
+    setProfileImageStatus("โหลดรูปโปรไฟล์ไม่สำเร็จ",true);
+    console.error("Profile image load failed:",error);
+  }
+}
+
+function drawProfileImageCrop(){
+  if(!profileCropSource || !profileImageCropContext) return false;
+  const canvas = profileImageCropCanvas;
+  const scale = profileCropBaseScale * profileCropZoom;
+  const drawWidth = profileCropSource.naturalWidth * scale;
+  const drawHeight = profileCropSource.naturalHeight * scale;
+  profileCropOffsetX = Math.min(0,Math.max(canvas.width - drawWidth,profileCropOffsetX));
+  profileCropOffsetY = Math.min(0,Math.max(canvas.height - drawHeight,profileCropOffsetY));
+  profileImageCropContext.clearRect(0,0,canvas.width,canvas.height);
+  profileImageCropContext.fillStyle = "#f4f6fb";
+  profileImageCropContext.fillRect(0,0,canvas.width,canvas.height);
+  profileImageCropContext.drawImage(profileCropSource,profileCropOffsetX,profileCropOffsetY,drawWidth,drawHeight);
+  return true;
+}
+
+function decodeProfileImage(file){
+  return new Promise((resolve,reject)=>{
+    const objectUrl = URL.createObjectURL(file);
+    const image = new Image();
+    image.onload = ()=>{
+      URL.revokeObjectURL(objectUrl);
+      resolve(image);
+    };
+    image.onerror = ()=>{
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error("เปิดไฟล์รูปนี้ไม่ได้ กรุณาเลือกรูปอื่น"));
+    };
+    image.src = objectUrl;
+  });
+}
+
+function createCroppedProfileImage(){
+  return new Promise((resolve,reject)=>{
+    profileImageCropCanvas.toBlob(blob=>{
+      if(blob) resolve(blob);
+      else reject(new Error("สร้างไฟล์รูปโปรไฟล์ไม่สำเร็จ"));
+    },"image/jpeg",0.88);
+  });
+}
+
+function prepareProfileImageCrop(image){
+  profileCropSource = image;
+  profileCropZoom = 1;
+  profileCropBaseScale = Math.max(
+    profileImageCropCanvas.width / image.naturalWidth,
+    profileImageCropCanvas.height / image.naturalHeight
+  );
+  const drawWidth = image.naturalWidth * profileCropBaseScale;
+  const drawHeight = image.naturalHeight * profileCropBaseScale;
+  profileCropOffsetX = (profileImageCropCanvas.width - drawWidth) / 2;
+  profileCropOffsetY = (profileImageCropCanvas.height - drawHeight) / 2;
+  $("#profileImageCropZoom").value = "1";
+  return drawProfileImageCrop();
+}
+
+profileImageCropCanvas.addEventListener("pointerdown",event=>{
+  if(!profileCropSource) return;
+  profileCropDragPoint = {x:event.clientX,y:event.clientY};
+  profileImageCropCanvas.setPointerCapture(event.pointerId);
+  profileImageCropCanvas.classList.add("is-dragging");
+});
+profileImageCropCanvas.addEventListener("pointermove",event=>{
+  if(!profileCropDragPoint) return;
+  const rect = profileImageCropCanvas.getBoundingClientRect();
+  profileCropOffsetX += (event.clientX - profileCropDragPoint.x) * profileImageCropCanvas.width / rect.width;
+  profileCropOffsetY += (event.clientY - profileCropDragPoint.y) * profileImageCropCanvas.height / rect.height;
+  profileCropDragPoint = {x:event.clientX,y:event.clientY};
+  drawProfileImageCrop();
+});
+function stopProfileImageCropDrag(){
+  profileCropDragPoint = null;
+  profileImageCropCanvas.classList.remove("is-dragging");
+}
+profileImageCropCanvas.addEventListener("pointerup",stopProfileImageCropDrag);
+profileImageCropCanvas.addEventListener("pointercancel",stopProfileImageCropDrag);
+profileImageCropCanvas.addEventListener("keydown",event=>{
+  const moves = {ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]};
+  const move = moves[event.key];
+  if(!move || !profileCropSource) return;
+  profileCropOffsetX += move[0];
+  profileCropOffsetY += move[1];
+  drawProfileImageCrop();
+  event.preventDefault();
+});
+$("#profileImageCropZoom").addEventListener("input",event=>{
+  if(!profileCropSource) return;
+  const previousScale = profileCropBaseScale * profileCropZoom;
+  const centerX = (profileImageCropCanvas.width / 2 - profileCropOffsetX) / previousScale;
+  const centerY = (profileImageCropCanvas.height / 2 - profileCropOffsetY) / previousScale;
+  profileCropZoom = Number(event.target.value);
+  const nextScale = profileCropBaseScale * profileCropZoom;
+  profileCropOffsetX = profileImageCropCanvas.width / 2 - centerX * nextScale;
+  profileCropOffsetY = profileImageCropCanvas.height / 2 - centerY * nextScale;
+  drawProfileImageCrop();
+});
+$("#profileImageInput").addEventListener("change",async event=>{
+  const input = event.currentTarget;
+  const file = input.files && input.files[0];
+  input.value = "";
+  if(!file) return;
+  const mimeType = file.type.toLowerCase();
+  if(!PROFILE_IMAGE_TYPES.has(mimeType)){
+    setProfileImageStatus("รองรับไฟล์ JPEG, PNG หรือ WebP เท่านั้น",true);
+    return;
+  }
+  if(file.size > MAX_PROFILE_IMAGE_BYTES){
+    setProfileImageStatus("รูปต้องมีขนาดไม่เกิน 10 MB",true);
+    return;
+  }
+  setProfileImageStatus("");
+  try{
+    const image = await decodeProfileImage(file);
+    if(image.naturalWidth * image.naturalHeight > MAX_PROFILE_IMAGE_PIXELS){
+      throw new Error("ความละเอียดรูปสูงเกินไป กรุณาเลือกรูปที่เล็กลง");
+    }
+    if(!profileImageCropContext || !prepareProfileImageCrop(image)){
+      throw new Error("ไม่สามารถแสดงตัวอย่างการครอบตัดได้");
+    }
+    $("#profileImageCropStatus").textContent = "";
+    $("#profileImageCropStatus").classList.remove("is-error");
+    $("#profileImageCropDialog").showModal();
+  }catch(error){
+    profileCropSource = null;
+    setProfileImageStatus(error.message,true);
+    console.error("Profile image preview failed:",error);
+  }
+});
+$("#profileImageCropDialog").addEventListener("close",()=>{
+  profileCropSource = null;
+  stopProfileImageCropDrag();
+  $("#profileImageCropStatus").textContent = "";
+  $("#profileImageCropStatus").classList.remove("is-error");
+});
+$("#cancelProfileImageCrop").addEventListener("click",()=>$("#profileImageCropDialog").close());
+$("#saveProfileImageCrop").addEventListener("click",async event=>{
+  const button = event.currentTarget;
+  if(!profileCropSource) return;
+  button.disabled = true;
+  setProfileImageStatus("");
+  $("#profileImageCropStatus").textContent = "กำลังบันทึกรูป...";
+  $("#profileImageCropStatus").classList.remove("is-error");
+  try{
+    const croppedImage = await createCroppedProfileImage();
+    await dataService.saveProfileImage(dataService.getActiveProfileId(),croppedImage);
+    renderProfileImage(croppedImage);
+    setProfileImageStatus("บันทึกรูปโปรไฟล์แล้ว");
+    $("#profileImageCropDialog").close();
+  }catch(error){
+    $("#profileImageCropStatus").textContent = `บันทึกรูปไม่สำเร็จ: ${error.message}`;
+    $("#profileImageCropStatus").classList.add("is-error");
+    console.error("Profile image save failed:",error);
+  }finally{
+    button.disabled = false;
+  }
+});
+$("#removeProfileImage").addEventListener("click",async event=>{
+  const button = event.currentTarget;
+  button.disabled = true;
+  setProfileImageStatus("");
+  try{
+    await dataService.deleteProfileImage(dataService.getActiveProfileId());
+    renderProfileImage(null);
+    setProfileImageStatus("ลบรูปแล้ว ใช้ Avatar เริ่มต้น");
+  }catch(error){
+    button.disabled = !profileImageObjectUrl;
+    setProfileImageStatus(`ลบรูปไม่สำเร็จ: ${error.message}`,true);
+    console.error("Profile image deletion failed:",error);
+  }
+});
+
 function navigate(page, fromHistory = false){
   if (!pageIds.has(page)) return;
   if (!fromHistory && page !== currentPage) window.history.pushState({page}, "", window.location.href);
@@ -821,6 +1041,6 @@ $("#profileForm").addEventListener("submit",e=>{e.preventDefault();profile={name
 function downloadJSON(data,name){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
 $("#exportHistory").addEventListener("click",()=>downloadJSON({history:dataService.getHistory()},"teacher-exam-history.json"));
 $("#exportAll").addEventListener("click",()=>downloadJSON(dataService.exportAll(),"teacher-exam-backup.json"));
-$("#importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data.profile&&!Array.isArray(data.history))throw new Error("รูปแบบไฟล์ไม่ถูกต้อง");if(!confirm("การนำเข้าจะเขียนทับข้อมูลโปรไฟล์และประวัติเดิม ต้องการดำเนินการหรือไม่?"))return;dataService.importAll(data);profile=dataService.getProfile();setProfileUI();renderAll();alert("นำเข้าข้อมูลสำเร็จ");}catch(err){alert("ไม่สามารถนำเข้าไฟล์ได้: "+err.message);}e.target.value="";});
+$("#importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data.profile&&!Array.isArray(data.history))throw new Error("รูปแบบไฟล์ไม่ถูกต้อง");if(!confirm("การนำเข้าจะเขียนทับข้อมูลโปรไฟล์และประวัติเดิม ต้องการดำเนินการหรือไม่?"))return;dataService.importAll(data);profile=dataService.getProfile();setProfileUI();loadProfileImage();renderAll();alert("นำเข้าข้อมูลสำเร็จ");}catch(err){alert("ไม่สามารถนำเข้าไฟล์ได้: "+err.message);}e.target.value="";});
 
-setProfileUI();renderAll();
+setProfileUI();renderAll();loadProfileImage();

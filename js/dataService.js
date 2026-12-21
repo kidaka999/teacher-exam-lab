@@ -1,10 +1,14 @@
 // Data access boundary: UI calls this service, not localStorage directly.
 // Later, this file can be replaced/adapted for a remote database provider (e.g., Supabase).
 import { storage } from "./storage.js";
+import { profileImageStore } from "./profileImageStore.js";
 export const dataService = {
   getProfile: () => storage.getProfile(),
   getActiveProfileId: () => storage.getActiveProfileId(),
   saveProfile: (profile) => storage.saveProfile(profile),
+  getProfileImage: (profileId) => profileImageStore.get(profileId),
+  saveProfileImage: (profileId, blob) => profileImageStore.save(profileId, blob),
+  deleteProfileImage: (profileId) => profileImageStore.delete(profileId),
   getHistory: () => storage.getHistory(),
   saveAttempt: (attempt) => storage.saveAttempt(attempt),
   getAdaptiveRecords: (itemType, profileId) => storage.getAdaptiveRecords(itemType, profileId),
