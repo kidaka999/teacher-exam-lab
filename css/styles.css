@@ -423,3 +423,25 @@ body.dark-theme{
 .dark-theme .memory-item-metrics dt{color:#a1b1cc}
 .dark-theme .memory-item-metrics dd{color:#eef3ff}
 .dark-theme .memory-item-metrics .memory-item-date dd{color:#bccae2}
+
+/* Colorful Quick Actions (Find Your Practice) — Pastel Muted vertical stack */
+.search-suggestions.quick-actions{display:grid;gap:9px;margin-top:13px}
+.search-suggestions.quick-actions .quick-action{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:1px solid rgba(39,52,75,.07);border-radius:14px;padding:12px 15px;font-size:12.5px;font-weight:600;text-align:left;box-shadow:0 4px 12px rgba(65,89,132,.08);transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+.search-suggestions.quick-actions .quick-action:hover{transform:translateY(-1px);filter:brightness(.98);box-shadow:0 7px 16px rgba(65,89,132,.13)}
+.search-suggestions.quick-actions .quick-action-label{min-width:0;overflow-wrap:anywhere}
+.search-suggestions.quick-actions .quick-action-meta{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;font-size:15px}
+.search-suggestions.quick-actions .quick-action-count{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.58);color:inherit;white-space:nowrap}
+.search-suggestions.quick-actions .quick-action-1{background:#C4C5EF;color:#2c3157}
+.search-suggestions.quick-actions .quick-action-2{background:#CBBBD8;color:#3a2c4a}
+.search-suggestions.quick-actions .quick-action-3{background:#E9C2D3;color:#4f293c}
+.search-suggestions.quick-actions .quick-action-4{background:#F5D0DC;color:#592938}
+.search-suggestions.quick-actions .quick-action-5{background:#FCE5DC;color:#5c382a}
+
+.dark-theme .search-suggestions.quick-actions .quick-action{border-color:rgba(255,255,255,.08);box-shadow:none}
+.dark-theme .search-suggestions.quick-actions .quick-action:hover{filter:brightness(1.08)}
+.dark-theme .search-suggestions.quick-actions .quick-action-count{background:rgba(12,18,30,.34);color:inherit}
+.dark-theme .search-suggestions.quick-actions .quick-action-1{background:#3a3b61;color:#e8e9ff}
+.dark-theme .search-suggestions.quick-actions .quick-action-2{background:#463854;color:#f1e8fa}
+.dark-theme .search-suggestions.quick-actions .quick-action-3{background:#593647;color:#fce4ee}
+.dark-theme .search-suggestions.quick-actions .quick-action-4{background:#5e3444;color:#ffe8f0}
+.dark-theme .search-suggestions.quick-actions .quick-action-5{background:#573c32;color:#ffede6}

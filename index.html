@@ -134,12 +134,27 @@
           <section class="dashboard-block search-block">
             <div class="block-heading"><div><span class="eyebrow">FIND YOUR PRACTICE</span><h2>ค้นหาแบบฝึก</h2></div><span class="heading-search">⌕</span></div>
             <label class="search-field"><span>⌕</span><input id="practiceSearch" type="search" placeholder="ค้นหาหมวดหรือหัวข้อ..." autocomplete="off"><button id="clearSearch" type="button" aria-label="ล้างคำค้น">×</button></label>
-            <div class="search-suggestions" id="searchSuggestions">
-              <button data-search="Vocabulary">Vocabulary <span>↗</span></button>
-              <button data-search="คำศัพท์ภาษาอังกฤษ">คำศัพท์ภาษาอังกฤษ <span>↗</span></button>
-              <button data-search="A1 Vocabulary">A1 Vocabulary <span>↗</span></button>
-              <button data-search="แบบทดสอบ 10 ข้อ">แบบทดสอบ 10 ข้อ <span>↗</span></button>
-              <button class="suggestion-dark" data-search="ครูผู้ช่วย ภาค ก">ครูผู้ช่วย ภาค ก <span>↗</span></button>
+            <div class="search-suggestions quick-actions" id="searchSuggestions">
+              <button type="button" class="quick-action quick-action-1" data-quick-action="vocab-bank">
+                <span class="quick-action-label">คลังคำศัพท์</span>
+                <span class="quick-action-meta"><span id="quickVocabCount" class="quick-action-count"></span><span aria-hidden="true">↗</span></span>
+              </button>
+              <button type="button" class="quick-action quick-action-2" data-quick-action="vocab-cefr">
+                <span class="quick-action-label">คำศัพท์ CEFR (A1–B2)</span>
+                <span class="quick-action-meta"><span id="quickCefrCount" class="quick-action-count"></span><span aria-hidden="true">↗</span></span>
+              </button>
+              <button type="button" class="quick-action quick-action-3" data-quick-action="vocab-review">
+                <span class="quick-action-label">คำศัพท์ที่ควรทบทวน</span>
+                <span class="quick-action-meta"><span id="quickReviewCount" class="quick-action-count"></span><span aria-hidden="true">↗</span></span>
+              </button>
+              <button type="button" class="quick-action quick-action-4" data-quick-action="vocab-wrong">
+                <span class="quick-action-label">คำศัพท์ที่มักตอบผิด</span>
+                <span class="quick-action-meta"><span id="quickWrongCount" class="quick-action-count"></span><span aria-hidden="true">↗</span></span>
+              </button>
+              <button type="button" class="quick-action quick-action-5" data-quick-action="exam-bank">
+                <span class="quick-action-label">คลังข้อสอบ</span>
+                <span class="quick-action-meta"><span id="quickExamCount" class="quick-action-count"></span><span aria-hidden="true">↗</span></span>
+              </button>
             </div>
             <div class="search-result-note" id="searchResultNote" aria-live="polite">เลือกหัวข้อเพื่อเริ่มฝึกภาษาอังกฤษ</div>
             <div class="recent-activity"><div class="recent-heading"><strong>การสอบล่าสุด</strong><span>RECENT</span></div><div id="recentActivity" class="empty-state compact">ยังไม่มีประวัติการสอบ<br>เริ่มทำแบบทดสอบเพื่อบันทึกผล</div></div>

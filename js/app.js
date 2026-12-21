@@ -7,6 +7,7 @@ import {
   combineMemorySummaries,
   computeMemorySummary,
   getRecordForItem,
+  isItemDueForReview,
   recordAnswer,
   selectAdaptiveItems
 } from "./adaptiveEngine.js";
@@ -348,11 +349,82 @@ practiceSearch.addEventListener("input",()=>{
   $("#practiceSearch").closest(".search-field").classList.toggle("has-value",Boolean(practiceSearch.value));
   runPracticeSearch(practiceSearch.value);
 });
-$$("[data-search]").forEach(button=>button.addEventListener("click",()=>{
-  practiceSearch.value = button.dataset.search;
-  $("#practiceSearch").closest(".search-field").classList.add("has-value");
-  runPracticeSearch(button.dataset.search);
-  if(runPracticeSearch(button.dataset.search)) navigate(button.dataset.search.toLocaleLowerCase("th-TH").includes("a1") || button.dataset.search.includes("คลังคำศัพท์") ? "vocab" : "exam");
+function getVocabReviewIds(){
+  const recordsMap = dataService.getAdaptiveRecords("vocabulary");
+  const now = Date.now();
+  return Object.values(recordsMap)
+    .filter((rec)=>rec && rec.itemId && isItemDueForReview(rec, now))
+    .sort((a,b)=>(a.memoryLevel - b.memoryLevel) || ((b.wrongCount || 0) - (a.wrongCount || 0)))
+    .map((rec)=>rec.itemId);
+}
+
+function getVocabFrequentWrongIds(){
+  const recordsMap = dataService.getAdaptiveRecords("vocabulary");
+  return Object.values(recordsMap)
+    .filter((rec)=>rec && rec.itemId && (rec.wrongCount || 0) > 0)
+    .sort((a,b)=>((b.wrongCount || 0) - (a.wrongCount || 0)) || (a.memoryLevel - b.memoryLevel))
+    .map((rec)=>rec.itemId);
+}
+
+function updateQuickActionCounts(){
+  const vocabTotalEl = $("#quickVocabCount");
+  const cefrTotalEl = $("#quickCefrCount");
+  const reviewCountEl = $("#quickReviewCount");
+  const wrongCountEl = $("#quickWrongCount");
+  const examCountEl = $("#quickExamCount");
+  if(vocabTotalEl) vocabTotalEl.textContent = `${cefrVocabulary.length.toLocaleString("th-TH")} คำ`;
+  if(cefrTotalEl) cefrTotalEl.textContent = `A1–B2`;
+  if(reviewCountEl){
+    const dueCount = getVocabReviewIds().length;
+    reviewCountEl.textContent = `${dueCount.toLocaleString("th-TH")} คำ`;
+  }
+  if(wrongCountEl){
+    const wrongCount = getVocabFrequentWrongIds().length;
+    wrongCountEl.textContent = `${wrongCount.toLocaleString("th-TH")} คำ`;
+  }
+  if(examCountEl) examCountEl.textContent = `${questions.length.toLocaleString("th-TH")} ข้อ`;
+}
+
+$$("[data-quick-action]").forEach(button=>button.addEventListener("click",()=>{
+  const action = button.dataset.quickAction;
+  if(action === "vocab-bank"){
+    searchResultNote.textContent = "เปิดคลังคำศัพท์ทั้งหมด";
+    navigate("vocab");
+    return;
+  }
+  if(action === "vocab-cefr"){
+    searchResultNote.textContent = "เลือกระดับ CEFR (A1–B2) ให้พร้อมเริ่มฝึกแล้ว";
+    navigate("vocab");
+    const allRadio = $("input[name='vocabLevel'][value='all']");
+    if(allRadio) allRadio.checked = true;
+    return;
+  }
+  if(action === "vocab-review"){
+    const dueIds = getVocabReviewIds();
+    if(!dueIds.length){
+      searchResultNote.textContent = "ยังไม่มีคำศัพท์ที่ถึงเวลาทบทวนในตอนนี้ — เริ่มฝึกคลังคำศัพท์ก่อนเพื่อให้ระบบบันทึกประวัติ";
+      return;
+    }
+    searchResultNote.textContent = `กำลังเปิดชุดทบทวน ${dueIds.length.toLocaleString("th-TH")} คำ`;
+    navigate("vocab");
+    startVocabPractice(dueIds);
+    return;
+  }
+  if(action === "vocab-wrong"){
+    const wrongIds = getVocabFrequentWrongIds();
+    if(!wrongIds.length){
+      searchResultNote.textContent = "ยังไม่มีคำศัพท์ที่ตอบผิดในประวัติ — ระบบจะแสดงรายการทันทีเมื่อเริ่มฝึกและมีข้อที่ตอบผิด";
+      return;
+    }
+    searchResultNote.textContent = `กำลังเปิดชุดฝึกคำที่เคยตอบผิด ${wrongIds.length.toLocaleString("th-TH")} คำ`;
+    navigate("vocab");
+    startVocabPractice(wrongIds);
+    return;
+  }
+  if(action === "exam-bank"){
+    searchResultNote.textContent = "เปิดคลังข้อสอบภาษาอังกฤษ";
+    navigate("exam");
+  }
 }));
 $("#clearSearch").addEventListener("click",()=>{
   practiceSearch.value = "";
@@ -378,6 +450,7 @@ function renderDashboard(){
     $("#recentActivity").innerHTML=`<div class="analysis-line"><span>${new Date(x.date).toLocaleString("th-TH")}</span><strong>${Number(x.percent).toFixed(x.score!==undefined?1:0)}%</strong></div><p class="muted small">${recentSummary} · ${x.title}</p>`;
   }else $("#recentActivity").innerHTML="ยังไม่มีประวัติการสอบ<br>เริ่มทำแบบทดสอบเพื่อบันทึกผล";
   renderDashboardMemorySummary();
+  updateQuickActionCounts();
 }
 function renderHistory(){
   if(!history.length){$("#historyTable").innerHTML='<div class="empty-state">ยังไม่มีประวัติการสอบ</div>';return;}
