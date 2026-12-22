@@ -19,7 +19,7 @@
   --theme-toggle-bg:#fff;--theme-toggle-border:#e7ebf4;--theme-toggle-ink:#657695;--theme-toggle-muted:#a0aabd;--theme-toggle-track:#dce2ed;--theme-toggle-active:#8a9bc7;--theme-toggle-focus:#8ca9e1;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
 body{margin:0;min-height:100vh;color:var(--ink);font-family:system-ui,'Leelawadee UI','Noto Sans Thai',Tahoma,sans-serif;font-size:calc(14px * var(--font-scale, 1));background:linear-gradient(135deg,#f8faff 0%,#f2f6ff 52%,#f6f4ff 100%);overflow-x:hidden}
 button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #8ca9e1;outline-offset:3px}
 .ambient{position:fixed;pointer-events:none;z-index:-1;border-radius:50%;filter:blur(2px);opacity:.55}.ambient-one{width:500px;height:500px;top:-240px;right:-110px;background:radial-gradient(circle,#e5eaff 0%,#e5eaff00 70%)}.ambient-two{width:520px;height:520px;bottom:-290px;left:-210px;background:radial-gradient(circle,#e4f2ff 0%,#e4f2ff00 70%)}
