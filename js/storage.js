@@ -2,7 +2,7 @@ const KEYS = {profile:"tel_profile_v1",history:"tel_history_v1",adaptive:"tel_ad
 const DEFAULT_PROFILE_ID = "profile-default";
 const VALID_ITEM_TYPES = new Set(["vocabulary","question"]);
 const VALID_FONT_SIZES = new Set(["small","medium","large","extraLarge"]);
-const VALID_COLOR_THEMES = new Set(["default","lavender","sage","rose","peach","cherry-burgundy"]);
+const VALID_COLOR_THEMES = new Set(["default","lavender","sage","rose","peach","cherry-burgundy","ocean-mist"]);
 const DEFAULT_SETTINGS = Object.freeze({fontSize:"medium",colorTheme:"default"});
 
 const read = (key,fallback) => { try { const value=localStorage.getItem(key); return value ? JSON.parse(value) : fallback; } catch { return fallback; } };
