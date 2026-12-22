@@ -1,14 +1,18 @@
 const appScope = new URL(self.registration.scope);
 const scopeKey = appScope.pathname.replace(/[^a-z0-9_-]/gi, "_");
 const cachePrefix = `teacher-exam-lab-${scopeKey}-`;
-const cacheVersion = "v17";
+const cacheVersion = "v19";
 const cacheName = `${cachePrefix}${cacheVersion}`;
 const shellPaths = [
   "index.html",
   "offline.html",
   "manifest.webmanifest",
   "css/styles.css",
+  "css/dock.css",
   "js/app.js",
+  "js/DockNavigation.js",
+  "js/icons.js",
+  "js/navigationConfig.js",
   "js/profileImageStore.js",
   "js/questions.js",
   "js/dataService.js",

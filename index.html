@@ -12,6 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dock.css">
 </head>
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -27,20 +28,16 @@
       <button class="mobile-menu" id="mobileMenu" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
 
       <nav class="nav" id="mainNav" aria-label="เมนูหลัก">
-        <button class="nav-link active" data-page="dashboard">หน้าหลัก</button>
-        <button class="nav-link" data-page="exam">คลังข้อสอบ</button>
-        <button class="nav-link" data-page="history">ประวัติ</button>
-        <button class="nav-link" data-page="analytics">สถิติ</button>
-        <button class="nav-link" data-page="settings">ตั้งค่า</button>
+        <button class="nav-link active" type="button" data-page="dashboard" data-nav-item="home"><span class="nav-label">หน้าหลัก</span></button>
+        <button class="nav-link" type="button" data-page="vocab" data-nav-item="learning"><span class="nav-label">เรียนรู้</span></button>
+        <button class="nav-link" type="button" data-page="analytics" data-nav-item="statistics"><span class="nav-label">สถิติ</span></button>
+        <button class="nav-link" type="button" data-page="settings" data-nav-item="settings"><span class="nav-label">ตั้งค่า</span></button>
+        <button class="nav-link" type="button" data-page="profile" data-nav-item="profile"><span class="nav-label">โปรไฟล์</span></button>
+        <button class="nav-link nav-practice-link" type="button" data-page="exam" data-nav-item="practice"><span class="nav-label">ฝึกฝน</span></button>
       </nav>
 
       <div class="top-actions">
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="เปิดโหมดมืด" aria-pressed="false"><span aria-hidden="true">☾</span><span class="theme-toggle-text">โหมดมืด</span></button>
-        <button class="profile-shortcut" data-page="profile" aria-label="โปรไฟล์">
-          <span class="avatar" id="avatarSmall" aria-hidden="true"><span id="avatarSmallInitial">ผ</span><img id="avatarSmallImage" alt="" hidden></span>
-          <span id="topUserName">ผู้เข้าสอบ</span>
-        </button>
-        <button class="btn top-cta" data-go="exam">เริ่มฝึก</button>
       </div>
     </header>
 
@@ -55,6 +52,11 @@
         <button class="pwa-update-later" id="pwaUpdateLater" type="button">ไว้ภายหลัง</button>
       </div>
     </aside>
+
+    <div id="adaptiveNavigationHost" class="adaptive-navigation-host" hidden>
+      <nav id="adaptiveDock" class="adaptive-dock" aria-label="เมนูหลัก"></nav>
+      <p id="dockCapacityWarning" class="dock-capacity-warning" role="status" aria-live="polite" hidden></p>
+    </div>
 
     <main class="main">
       <section class="page active" id="page-dashboard">
@@ -170,7 +172,7 @@
               </button>
             </div>
             <div class="search-result-note" id="searchResultNote" aria-live="polite">เลือกหัวข้อเพื่อเริ่มฝึกภาษาอังกฤษ</div>
-            <div class="recent-activity"><div class="recent-heading"><strong>การสอบล่าสุด</strong><span>RECENT</span></div><div id="recentActivity" class="empty-state compact">ยังไม่มีประวัติการสอบ<br>เริ่มทำแบบทดสอบเพื่อบันทึกผล</div></div>
+            <div class="recent-activity"><div class="recent-heading"><strong>การสอบล่าสุด</strong><button class="recent-history-link" type="button" data-page="history">ประวัติทั้งหมด ↗</button></div><div id="recentActivity" class="empty-state compact">ยังไม่มีประวัติการสอบ<br>เริ่มทำแบบทดสอบเพื่อบันทึกผล</div></div>
           </section>
 
         </div>
@@ -393,6 +395,50 @@
             <button class="btn secondary" id="resetSettings" type="button">คืนค่าเริ่มต้น</button>
             <p class="settings-status" id="settingsStatus" aria-live="polite"></p>
           </div>
+        </section>
+        <section class="panel settings-panel navigation-settings-panel" aria-labelledby="navigationSettingsHeading">
+          <div class="panel-heading"><div><span class="eyebrow">ADAPTIVE NAVIGATION</span><h2 id="navigationSettingsHeading">การนำทาง</h2></div></div>
+          <div class="navigation-settings-grid">
+            <fieldset class="navigation-control-group">
+              <legend>Navigation Style</legend>
+              <label><input type="radio" name="navigationStyle" value="vanilla"> Vanilla</label>
+              <label><input type="radio" name="navigationStyle" value="dock"> Floating Dock</label>
+            </fieldset>
+            <fieldset class="navigation-control-group">
+              <legend>Position</legend>
+              <label><input type="radio" name="navigationPosition" value="top"> Top</label>
+              <label><input type="radio" name="navigationPosition" value="bottom"> Bottom</label>
+            </fieldset>
+            <label class="navigation-select-control">Dock Capacity
+              <select id="navigationCapacity">
+                <option value="4">4 items</option>
+                <option value="5">5 items</option>
+                <option value="6">6 items</option>
+              </select>
+            </label>
+            <label class="navigation-toggle-control"><input type="checkbox" id="navigationAdaptiveLayout"> Adaptive Layout</label>
+          </div>
+          <fieldset class="navigation-control-group">
+            <legend>Navigation Items</legend>
+            <div id="navigationItemToggles" class="navigation-item-toggles"></div>
+          </fieldset>
+          <fieldset class="navigation-control-group">
+            <legend>Order (drag items or use move controls)</legend>
+            <ol id="navigationOrderList" class="navigation-order-list"></ol>
+          </fieldset>
+          <div class="dock-appearance-controls">
+            <label>Transparency <output id="navigationTransparencyValue" for="navigationTransparency"></output><input type="range" id="navigationTransparency" min="0" max="100" step="5"></label>
+            <label>Backdrop Blur <output id="navigationBlurValue" for="navigationBlur"></output><input type="range" id="navigationBlur" min="0" max="30" step="1"></label>
+            <label class="navigation-toggle-control"><input type="checkbox" id="navigationBorder"> Border</label>
+            <label>Shadow <output id="navigationShadowValue" for="navigationShadow"></output><input type="range" id="navigationShadow" min="0" max="100" step="5"></label>
+            <label>Corner Radius <output id="navigationRadiusValue" for="navigationRadius"></output><input type="range" id="navigationRadius" min="8" max="40" step="1"></label>
+            <label>Icon Size <output id="navigationIconSizeValue" for="navigationIconSize"></output><input type="range" id="navigationIconSize" min="16" max="32" step="1"></label>
+            <label class="navigation-toggle-control"><input type="checkbox" id="navigationLabels"> Show Labels</label>
+            <label class="navigation-toggle-control"><input type="checkbox" id="navigationAutoHide"> Auto Hide on Scroll</label>
+          </div>
+          <p id="navigationValidation" class="navigation-validation" role="status" aria-live="polite"></p>
+          <p id="navigationSettingsStatus" class="settings-status" aria-live="polite"></p>
+          <button class="btn secondary" id="resetNavigationSettings" type="button">Reset Navigation to Default</button>
         </section>
         <section class="panel settings-update-panel" aria-labelledby="settingsUpdateHeading">
           <div><span class="eyebrow">APPLICATION</span><h2 id="settingsUpdateHeading">อัปเดตแอป</h2><p class="muted">ตรวจสอบและติดตั้ง Teacher Exam Lab เวอร์ชันล่าสุด ขณะทำข้อสอบระบบจะรอจนกว่าจะส่งคำตอบ</p></div>

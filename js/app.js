@@ -1,6 +1,8 @@
 import { questions } from "./questions.js";
 import { cefrVocabulary } from "./cefrVocabulary.js";
 import { dataService } from "./dataService.js";
+import { DEFAULT_NAVIGATION_SETTINGS, NAVIGATION_ITEMS } from "./navigationConfig.js";
+import { bindDockNavigation, getDockItemIconMarkup, setDockActiveItem, setDockAvatar } from "./DockNavigation.js";
 import { createVocabQuestions, getRetryIds, scoreVocabAnswers, selectVocabulary, getLevelAvailability, getVocabularyCounts } from "./vocabEngine.js";
 import {
   MEMORY_LEVEL_META,
@@ -19,6 +21,7 @@ const themeColorMeta = $('meta[name="theme-color"]');
 const FONT_SCALES = {small:"0.9",medium:"1",large:"1.15",extraLarge:"1.3"};
 let profile = dataService.getProfile();
 let currentSettings = dataService.getSettings(profile.id);
+let navigationSettings = dataService.getNavigationSettings();
 
 function syncThemeColor(){
   const color = getComputedStyle(document.body).getPropertyValue("--theme-color").trim();
@@ -327,9 +330,288 @@ function renderMemoryDashboard(){
 
 const pageIds = new Set($$(".page").map(page => page.id.slice(5)));
 let currentPage = "dashboard";
+let draggedNavigationItem = null;
+let pointerNavigationItem = null;
+let lastNavigationScrollY = window.scrollY;
+
+function navigationItem(id){
+  return NAVIGATION_ITEMS.find(item=>item.id===id);
+}
+
+function enabledNavigationItems(){
+  return navigationSettings.order.filter(id=>navigationSettings.enabled[id]);
+}
+
+function renderNavigationSettingsControls(){
+  $$('input[name="navigationStyle"]').forEach(input=>{input.checked=input.value===navigationSettings.style;});
+  $$('input[name="navigationPosition"]').forEach(input=>{input.checked=input.value===navigationSettings.position;});
+  $("#navigationCapacity").value=String(navigationSettings.capacity);
+  $("#navigationAdaptiveLayout").checked=navigationSettings.adaptiveLayout;
+  $("#navigationBorder").checked=navigationSettings.border;
+  $("#navigationLabels").checked=navigationSettings.labels;
+  $("#navigationAutoHide").checked=navigationSettings.autoHide;
+
+  const toggleContainer=$("#navigationItemToggles");
+  if(!toggleContainer.children.length){
+    toggleContainer.innerHTML=NAVIGATION_ITEMS.map(item=>`
+      <label class="navigation-item-toggle">
+        <input type="checkbox" data-navigation-toggle="${item.id}" ${item.required?"disabled":""}>
+        <span>${item.label}${item.required?" · required":""}</span>
+      </label>
+    `).join("");
+  }
+  toggleContainer.querySelectorAll("[data-navigation-toggle]").forEach(input=>{
+    input.checked=navigationSettings.enabled[input.dataset.navigationToggle];
+  });
+
+  const orderList=$("#navigationOrderList");
+  const renderedOrder=[...orderList.children].map(item=>item.dataset.navigationItem);
+  if(JSON.stringify(renderedOrder)!==JSON.stringify(navigationSettings.order)){
+    orderList.innerHTML=navigationSettings.order.map((id,index)=>{
+      const item=navigationItem(id);
+      return `<li data-navigation-item="${id}" draggable="true">
+        <button class="navigation-order-handle" type="button" aria-label="Drag to reorder ${item.label}">⠿</button>
+        <span class="navigation-order-label">${item.label}${item.required?" · required":""}</span>
+        <span class="navigation-order-buttons">
+          <button type="button" data-navigation-order="up" aria-label="Move ${item.label} up" ${index===0?"disabled":""}>↑</button>
+          <button type="button" data-navigation-order="down" aria-label="Move ${item.label} down" ${index===navigationSettings.order.length-1?"disabled":""}>↓</button>
+        </span>
+      </li>`;
+    }).join("");
+  }
+
+  const rangeControls=[
+    ["navigationTransparency","navigationTransparencyValue",navigationSettings.transparency,"%"],
+    ["navigationBlur","navigationBlurValue",navigationSettings.blur," px"],
+    ["navigationShadow","navigationShadowValue",navigationSettings.shadow,"%"],
+    ["navigationRadius","navigationRadiusValue",navigationSettings.cornerRadius," px"],
+    ["navigationIconSize","navigationIconSizeValue",navigationSettings.iconSize," px"]
+  ];
+  for(const [inputId,outputId,value,suffix] of rangeControls){
+    $(`#${inputId}`).value=String(value);
+    $(`#${outputId}`).value=`${value}${suffix}`;
+  }
+}
+
+function navigationOverflowIds(){
+  const enabled=enabledNavigationItems();
+  if(navigationSettings.style!=="dock" || enabled.length<=navigationSettings.capacity) return [];
+  const required=NAVIGATION_ITEMS.filter(item=>item.required).map(item=>item.id);
+  const optional=enabled.filter(id=>!required.includes(id));
+  const included=new Set([...required,...optional.slice(0,Math.max(0,navigationSettings.capacity-required.length))]);
+  return enabled.filter(id=>!included.has(id));
+}
+
+function updateNavigationWarnings(renderedCount){
+  const validation=$("#navigationValidation");
+  const dockWarning=$("#dockCapacityWarning");
+  const messages=[];
+  const overflow=navigationOverflowIds();
+  if(overflow.length){
+    const omitted=overflow.map(id=>navigationItem(id).label).join(", ");
+    messages.push(`Dock capacity is ${navigationSettings.capacity}, but ${enabledNavigationItems().length} items are enabled. Disable an optional item or increase capacity. Home and Settings remain enabled. Items not shown until corrected: ${omitted}.`);
+  }
+  const usableWidth=Math.max(0,Math.min(window.innerWidth,document.documentElement.clientWidth)-24);
+  const itemWidth=renderedCount ? usableWidth/renderedCount : usableWidth;
+  if(navigationSettings.style==="dock" && itemWidth<44){
+    messages.push(navigationSettings.adaptiveLayout
+      ? "Screen space is very limited. All enabled items are retained; consider hiding labels or reducing the Dock capacity."
+      : "Screen space is very limited. Enable Adaptive Layout, hide labels, or reduce the Dock capacity.");
+  }
+  validation.textContent=messages.join(" ");
+  dockWarning.textContent=messages.join(" ");
+  validation.hidden=messages.length===0;
+  dockWarning.hidden=navigationSettings.style!=="dock" || messages.length===0;
+  const reservedSpace=navigationSettings.position==="bottom"
+    ? navigationSettings.style==="dock" && messages.length ? 176 : 86
+    : 0;
+  document.documentElement.style.setProperty("--navigation-reserved-space",`${reservedSpace}px`);
+}
+
+function updateAdaptiveNavigationLayout(){
+  const dock=$("#adaptiveDock");
+  const count=dock.children.length;
+  const availableWidth=Math.max(0,Math.min(window.innerWidth,document.documentElement.clientWidth)-24);
+  dock.style.setProperty("--dock-width",`${Math.min(860,Math.max(128,count*96),availableWidth)}px`);
+  const itemWidth=count ? availableWidth/count : availableWidth;
+  const compact=navigationSettings.style==="dock" && navigationSettings.adaptiveLayout && itemWidth<(navigationSettings.labels?78:60);
+  document.body.classList.toggle("navigation-compact",compact);
+  updateNavigationWarnings(count);
+}
+
+function renderDockNavigation(){
+  const mainNav=$("#mainNav");
+  const host=$("#adaptiveNavigationHost");
+  const dock=$("#adaptiveDock");
+  if(!mainNav || !host || !dock) return;
+
+  document.body.dataset.navStyle=navigationSettings.style;
+  document.body.dataset.navPosition=navigationSettings.position;
+  for(const id of navigationSettings.order){
+    const item=mainNav.querySelector(`[data-nav-item="${id}"]`);
+    if(item){
+      item.hidden=!navigationSettings.enabled[id];
+      mainNav.append(item);
+    }
+  }
+  mainNav.querySelectorAll("[data-page]").forEach(button=>{
+    const active=button.dataset.page===currentPage;
+    button.classList.toggle("active",active);
+    if(active) button.setAttribute("aria-current","page");
+    else button.removeAttribute("aria-current");
+  });
+
+  host.hidden=navigationSettings.style!=="dock";
+  const enabled=enabledNavigationItems();
+  const overflow=navigationOverflowIds();
+  const overflowSet=new Set(overflow);
+  const rendered=enabled.filter(id=>!overflowSet.has(id));
+  dock.innerHTML=rendered.map(id=>{
+    const item=navigationItem(id);
+    return `<button class="nav-dock-item" type="button" data-page="${item.route}" data-nav-item="${item.id}" aria-label="${item.label}">
+      ${getDockItemIconMarkup(item)}<span class="nav-dock-label">${item.label}</span>
+    </button>`;
+  }).join("");
+  setDockActiveItem(dock,currentPage);
+  setDockAvatar(dock,profileImageObjectUrl || profile.avatarUrl || null);
+  dock.dataset.labels=String(navigationSettings.labels);
+  dock.dataset.border=String(navigationSettings.border);
+  dock.style.setProperty("--dock-opacity",`${100-navigationSettings.transparency}%`);
+  dock.style.setProperty("--dock-blur",`${navigationSettings.blur}px`);
+  dock.style.setProperty("--dock-radius",`${navigationSettings.cornerRadius}px`);
+  dock.style.setProperty("--dock-icon-size",`${navigationSettings.iconSize}px`);
+  dock.style.setProperty("--dock-shadow-opacity",String(navigationSettings.shadow/100*.24));
+  if(navigationSettings.style!=="dock" || !navigationSettings.autoHide || examStarted || vocabActive){
+    document.body.classList.remove("navigation-auto-hidden");
+  }
+  updateAdaptiveNavigationLayout();
+}
+
+function persistNavigationSettings(nextSettings){
+  const status=$("#navigationSettingsStatus");
+  try{
+    navigationSettings=dataService.saveNavigationSettings(nextSettings);
+    renderNavigationSettingsControls();
+    renderDockNavigation();
+    status.textContent="Navigation preferences saved.";
+    status.classList.remove("is-error");
+  }catch(error){
+    status.textContent=`Could not save navigation preferences: ${error.message}`;
+    status.classList.add("is-error");
+    console.error("Navigation settings save failed:",error);
+  }
+}
+
+function updateNavigationSettings(patch){
+  persistNavigationSettings({
+    ...navigationSettings,
+    ...patch,
+    enabled:patch.enabled ? {...navigationSettings.enabled,...patch.enabled} : navigationSettings.enabled,
+    order:patch.order || navigationSettings.order
+  });
+}
+
+function moveNavigationItem(sourceId,targetId){
+  if(!sourceId || !targetId || sourceId===targetId) return;
+  const order=[...navigationSettings.order];
+  const sourceIndex=order.indexOf(sourceId);
+  const targetIndex=order.indexOf(targetId);
+  if(sourceIndex<0 || targetIndex<0) return;
+  order.splice(sourceIndex,1);
+  order.splice(targetIndex,0,sourceId);
+  updateNavigationSettings({order});
+}
+
+bindDockNavigation($("#adaptiveDock"),navigate);
+$("#adaptiveDock").addEventListener("focusin",()=>document.body.classList.remove("navigation-auto-hidden"));
+$$('input[name="navigationStyle"]').forEach(input=>input.addEventListener("change",()=>{
+  if(input.checked) updateNavigationSettings({style:input.value});
+}));
+$$('input[name="navigationPosition"]').forEach(input=>input.addEventListener("change",()=>{
+  if(input.checked) updateNavigationSettings({position:input.value});
+}));
+$("#navigationCapacity").addEventListener("change",event=>updateNavigationSettings({capacity:Number(event.target.value)}));
+$("#navigationAdaptiveLayout").addEventListener("change",event=>updateNavigationSettings({adaptiveLayout:event.target.checked}));
+$("#navigationItemToggles").addEventListener("change",event=>{
+  const input=event.target.closest("[data-navigation-toggle]");
+  if(input) updateNavigationSettings({enabled:{[input.dataset.navigationToggle]:input.checked}});
+});
+$("#navigationBorder").addEventListener("change",event=>updateNavigationSettings({border:event.target.checked}));
+$("#navigationLabels").addEventListener("change",event=>updateNavigationSettings({labels:event.target.checked}));
+$("#navigationAutoHide").addEventListener("change",event=>updateNavigationSettings({autoHide:event.target.checked}));
+[
+  ["navigationTransparency","transparency"],
+  ["navigationBlur","blur"],
+  ["navigationShadow","shadow"],
+  ["navigationRadius","cornerRadius"],
+  ["navigationIconSize","iconSize"]
+].forEach(([id,key])=>$(`#${id}`).addEventListener("input",event=>updateNavigationSettings({[key]:Number(event.target.value)})));
+
+const navigationOrderList=$("#navigationOrderList");
+navigationOrderList.addEventListener("click",event=>{
+  const button=event.target.closest("[data-navigation-order]");
+  const item=button?.closest("[data-navigation-item]");
+  if(!button || !item) return;
+  const order=[...navigationSettings.order];
+  const index=order.indexOf(item.dataset.navigationItem);
+  const nextIndex=index+(button.dataset.navigationOrder==="up" ? -1 : 1);
+  if(nextIndex<0 || nextIndex>=order.length) return;
+  [order[index],order[nextIndex]]=[order[nextIndex],order[index]];
+  updateNavigationSettings({order});
+});
+navigationOrderList.addEventListener("dragstart",event=>{
+  const item=event.target.closest("[data-navigation-item]");
+  if(!item) return;
+  draggedNavigationItem=item.dataset.navigationItem;
+  event.dataTransfer.effectAllowed="move";
+  event.dataTransfer.setData("text/plain",draggedNavigationItem);
+});
+navigationOrderList.addEventListener("dragover",event=>{
+  if(event.target.closest("[data-navigation-item]")) event.preventDefault();
+});
+navigationOrderList.addEventListener("drop",event=>{
+  const target=event.target.closest("[data-navigation-item]");
+  if(!target) return;
+  event.preventDefault();
+  moveNavigationItem(draggedNavigationItem,target.dataset.navigationItem);
+  draggedNavigationItem=null;
+});
+navigationOrderList.addEventListener("dragend",()=>{draggedNavigationItem=null;});
+navigationOrderList.addEventListener("pointerdown",event=>{
+  const handle=event.target.closest(".navigation-order-handle");
+  if(!handle) return;
+  pointerNavigationItem=handle.closest("[data-navigation-item]")?.dataset.navigationItem || null;
+  if(pointerNavigationItem && event.pointerType==="touch") event.preventDefault();
+});
+document.addEventListener("pointerup",event=>{
+  if(!pointerNavigationItem) return;
+  const target=document.elementFromPoint(event.clientX,event.clientY)?.closest("[data-navigation-item]");
+  if(target) moveNavigationItem(pointerNavigationItem,target.dataset.navigationItem);
+  pointerNavigationItem=null;
+});
+document.addEventListener("pointercancel",()=>{pointerNavigationItem=null;});
+$("#resetNavigationSettings").addEventListener("click",()=>persistNavigationSettings(DEFAULT_NAVIGATION_SETTINGS));
+window.addEventListener("resize",updateAdaptiveNavigationLayout,{passive:true});
+window.addEventListener("scroll",()=>{
+  const currentY=window.scrollY;
+  const delta=currentY-lastNavigationScrollY;
+  if(navigationSettings.style==="dock" && navigationSettings.autoHide && !examStarted && !vocabActive){
+    if(delta>8 && currentY>100) document.body.classList.add("navigation-auto-hidden");
+    else if(delta< -8) document.body.classList.remove("navigation-auto-hidden");
+  }else{
+    document.body.classList.remove("navigation-auto-hidden");
+  }
+  lastNavigationScrollY=currentY;
+},{passive:true});
+window.visualViewport?.addEventListener("resize",()=>{
+  const viewport=window.visualViewport;
+  const keyboardOffset=Math.max(0,window.innerHeight-(viewport.offsetTop+viewport.height));
+  document.documentElement.style.setProperty("--navigation-keyboard-offset",`${keyboardOffset}px`);
+},{passive:true});
 
 function reportExamActivity(){
   const active = examStarted || vocabActive;
+  document.body.classList.toggle("navigation-practice-active",active);
   window.dispatchEvent(new CustomEvent("teacher-exam-activity-change", {detail:{active}}));
 }
 
@@ -337,12 +619,11 @@ function setProfileUI(){
   const displayName = profile.name || "ผู้เข้าสอบ";
   const welcomeName = $("#welcomeName");
   if (welcomeName) welcomeName.textContent = displayName;
-  $("#topUserName").textContent = displayName;
   const initial = displayName.trim().charAt(0) || "ผ";
-  $("#avatarSmallInitial").textContent = initial;
   $("#profileAvatarInitial").textContent = initial;
   $("#profileName").value = profile.name || "";
   $("#profileGoal").value = profile.goal || "";
+  renderDockNavigation();
 }
 
 function setProfileImageStatus(message,isError=false,target="#profileImageStatus"){
@@ -354,19 +635,18 @@ function setProfileImageStatus(message,isError=false,target="#profileImageStatus
 function renderProfileImage(blob){
   const previousUrl = profileImageObjectUrl;
   profileImageObjectUrl = blob ? URL.createObjectURL(blob) : null;
-  const imageElements = [$("#avatarSmallImage"),$("#profileAvatarImage")];
-  const initialElements = [$("#avatarSmallInitial"),$("#profileAvatarInitial")];
-  imageElements.forEach((image,index)=>{
-    if(profileImageObjectUrl){
-      image.src = profileImageObjectUrl;
-      image.hidden = false;
-      initialElements[index].hidden = true;
-    }else{
-      image.removeAttribute("src");
-      image.hidden = true;
-      initialElements[index].hidden = false;
-    }
-  });
+  const image=$("#profileAvatarImage");
+  const initial=$("#profileAvatarInitial");
+  if(profileImageObjectUrl){
+    image.src=profileImageObjectUrl;
+    image.hidden=false;
+    initial.hidden=true;
+  }else{
+    image.removeAttribute("src");
+    image.hidden=true;
+    initial.hidden=false;
+  }
+  setDockAvatar($("#adaptiveDock"),profileImageObjectUrl || profile.avatarUrl || null);
   if(previousUrl) URL.revokeObjectURL(previousUrl);
   $("#removeProfileImage").disabled = !blob;
 }
@@ -557,6 +837,11 @@ $("#removeProfileImage").addEventListener("click",async event=>{
 
 function navigate(page, fromHistory = false){
   if (!pageIds.has(page)) return;
+  if((examStarted||vocabActive) && page!==currentPage && !confirm("กำลังทำแบบฝึกอยู่ ต้องการออกจากหน้านี้หรือไม่? ความคืบหน้าปัจจุบันจะยังคงอยู่")){
+    setDockActiveItem($("#adaptiveDock"),currentPage);
+    if(fromHistory) window.history.pushState({page:currentPage},"",window.location.href);
+    return;
+  }
   if (!fromHistory && page !== currentPage) window.history.pushState({page}, "", window.location.href);
   currentPage = page;
   if(page === "vocab" && !vocabActive) resetVocabSetup();
@@ -564,6 +849,7 @@ function navigate(page, fromHistory = false){
   reportExamActivity();
   $$(".page").forEach(p=>p.classList.toggle("active",p.id===`page-${page}`));
   $$(".nav-link").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+  renderDockNavigation();
   const nav = $("#mainNav");
   nav.classList.remove("open");
   $("#mobileMenu").setAttribute("aria-expanded", "false");
@@ -1095,4 +1381,4 @@ $("#exportHistory").addEventListener("click",()=>downloadJSON({history:dataServi
 $("#exportAll").addEventListener("click",()=>downloadJSON(dataService.exportAll(),"teacher-exam-backup.json"));
 $("#importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data.profile&&!Array.isArray(data.history))throw new Error("รูปแบบไฟล์ไม่ถูกต้อง");if(!confirm("การนำเข้าจะเขียนทับข้อมูลโปรไฟล์และประวัติเดิม ต้องการดำเนินการหรือไม่?"))return;dataService.importAll(data);profile=dataService.getProfile();currentSettings=dataService.getSettings(profile.id);applyAppSettings(currentSettings);setProfileUI();loadProfileImage();renderAll();alert("นำเข้าข้อมูลสำเร็จ");}catch(err){alert("ไม่สามารถนำเข้าไฟล์ได้: "+err.message);}e.target.value="";});
 
-setProfileUI();renderAll();loadProfileImage();
+setProfileUI();renderNavigationSettingsControls();renderDockNavigation();renderAll();loadProfileImage();

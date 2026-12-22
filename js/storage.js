@@ -1,4 +1,6 @@
-const KEYS = {profile:"tel_profile_v1",history:"tel_history_v1",adaptive:"tel_adaptive_v1",settings:"tel_settings_v1"};
+import { normalizeNavigationSettings } from "./navigationConfig.js";
+
+const KEYS = {profile:"tel_profile_v1",history:"tel_history_v1",adaptive:"tel_adaptive_v1",settings:"tel_settings_v1",navigation:"tel_navigation_v1"};
 const DEFAULT_PROFILE_ID = "profile-default";
 const VALID_ITEM_TYPES = new Set(["vocabulary","question"]);
 const VALID_FONT_SIZES = new Set(["small","medium","large","extraLarge"]);
@@ -79,6 +81,14 @@ export const storage = {
     const savedSettings = normalizeSettings(settings);
     settingsByProfile[profileId] = savedSettings;
     write(KEYS.settings,settingsByProfile);
+    return savedSettings;
+  },
+  getNavigationSettings(){
+    return normalizeNavigationSettings(read(KEYS.navigation,{}));
+  },
+  saveNavigationSettings(settings){
+    const savedSettings=normalizeNavigationSettings(settings);
+    write(KEYS.navigation,savedSettings);
     return savedSettings;
   },
   getHistory(){ return read(KEYS.history,[]); },
