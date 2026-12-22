@@ -58,7 +58,7 @@ export function normalizeNavigationSettings(value){
     border:typeof input.border==="boolean" ? input.border : DEFAULT_NAVIGATION_SETTINGS.border,
     shadow:boundedNumber(input.shadow,DEFAULT_NAVIGATION_SETTINGS.shadow,0,100),
     cornerRadius:boundedNumber(input.cornerRadius,DEFAULT_NAVIGATION_SETTINGS.cornerRadius,8,40),
-    iconSize:boundedNumber(input.iconSize,DEFAULT_NAVIGATION_SETTINGS.iconSize,16,32),
+    iconSize:boundedNumber(input.iconSize,DEFAULT_NAVIGATION_SETTINGS.iconSize,16,40),
     labels:typeof input.labels==="boolean" ? input.labels : DEFAULT_NAVIGATION_SETTINGS.labels,
     autoHide:typeof input.autoHide==="boolean" ? input.autoHide : DEFAULT_NAVIGATION_SETTINGS.autoHide,
     adaptiveLayout:typeof input.adaptiveLayout==="boolean" ? input.adaptiveLayout : DEFAULT_NAVIGATION_SETTINGS.adaptiveLayout
