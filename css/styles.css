@@ -2081,3 +2081,42 @@ body[data-color-theme="christmas"] .adaptive-dock::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 60'%3E%3Cpath d='M40 30 C28 10, 12 12, 6 24 C16 28, 18 36, 12 42 C24 44, 34 38, 40 30 Z' fill='%2316a34a'/%3E%3Cpath d='M40 30 C52 10, 68 12, 74 24 C64 28, 62 36, 68 42 C56 44, 46 38, 40 30 Z' fill='%2315803d'/%3E%3Cpath d='M40 30 L12 25 M40 30 L68 25' stroke='%2314532d' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='35' cy='32' r='6.5' fill='%23dc2626'/%3E%3Ccircle cx='45' cy='32' r='6.5' fill='%23b91c1c'/%3E%3Ccircle cx='40' cy='24' r='6.5' fill='%23ef4444'/%3E%3Ccircle cx='38' cy='22' r='1.8' fill='%23fecaca'/%3E%3Ccircle cx='33' cy='30' r='1.5' fill='%23fecaca'/%3E%3Ccircle cx='43' cy='30' r='1.5' fill='%23fecaca'/%3E%3C/svg%3E");
 }
 
+/* ให้รูปโปรไฟล์ปรับขนาดตามสไลเดอร์ได้ แต่ใหญ่กว่าไอคอนอื่น +6px เสมอ */
+.adaptive-dock .nav-dock-item[data-nav-item="profile"] {
+  padding: 4px 10px !important;
+  position: relative;
+}
+
+.adaptive-dock .nav-dock-item[data-nav-item="profile"] :is(.nav-dock-avatar, .dock-avatar, img) {
+  width: calc(var(--dock-icon-size, 22px) + 6px) !important;
+  height: calc(var(--dock-icon-size, 22px) + 6px) !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  box-sizing: border-box;
+}
+
+/* กันไอคอน SVG ซ้อนหลังรูปโปรไฟล์ */
+.adaptive-dock .nav-dock-item[data-nav-item="profile"]:has(img[src]) svg,
+.adaptive-dock .nav-dock-item[data-nav-item="profile"]:has(img:not([hidden])) svg {
+  display: none !important;
+}
+/* แก้ปัญหาขอบไอคอนคน/จุดขาวโผล่ซ้อนหลังรูปโปรไฟล์ใน Dock */
+.adaptive-dock .nav-dock-item[data-nav-item="profile"] {
+  position: relative;
+}
+
+/* บังคับกรอบรูปโปรไฟล์ให้ตัดส่วนเกินทุกอย่างให้เป็นวงกลมเนียนกริบ */
+.adaptive-dock .nav-dock-item[data-nav-item="profile"] :is(.nav-dock-avatar, .dock-avatar) {
+  overflow: hidden !important;
+  border-radius: 50% !important;
+  background-color: transparent !important;
+}
+
+/* ซ่อนไอคอน SVG คน หรือข้อความตัวอักษรย่อ ที่อาจซ้อนอยู่ข้างหลังเมื่อมีรูปโปรไฟล์แล้ว */
+.adaptive-dock .nav-dock-item[data-nav-item="profile"]:has(img[src]) svg,
+.adaptive-dock .nav-dock-item[data-nav-item="profile"]:has(img:not([hidden])) svg {
+  display: none !important;
+}
