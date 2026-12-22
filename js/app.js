@@ -1382,3 +1382,45 @@ $("#exportAll").addEventListener("click",()=>downloadJSON(dataService.exportAll(
 $("#importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data.profile&&!Array.isArray(data.history))throw new Error("รูปแบบไฟล์ไม่ถูกต้อง");if(!confirm("การนำเข้าจะเขียนทับข้อมูลโปรไฟล์และประวัติเดิม ต้องการดำเนินการหรือไม่?"))return;dataService.importAll(data);profile=dataService.getProfile();currentSettings=dataService.getSettings(profile.id);applyAppSettings(currentSettings);setProfileUI();loadProfileImage();renderAll();alert("นำเข้าข้อมูลสำเร็จ");}catch(err){alert("ไม่สามารถนำเข้าไฟล์ได้: "+err.message);}e.target.value="";});
 
 setProfileUI();renderNavigationSettingsControls();renderDockNavigation();renderAll();loadProfileImage();
+
+/* ==========================================================================
+   Christmas Snowfall Generator
+   ========================================================================== */
+function updateChristmasSnow() {
+  const layer = document.getElementById('snowLayer');
+  if (!layer) return;
+
+  const isChristmas = document.body.getAttribute('data-color-theme') === 'christmas';
+
+  // ถ้าไม่ได้อยู่ธีมคริสต์มาส ให้ล้างทิ้งเพื่อไม่ให้กินเครื่อง
+  if (!isChristmas) {
+    layer.innerHTML = '';
+    return;
+  }
+
+  // ถ้ามีเกล็ดหิมะอยู่แล้ว ไม่ต้องสร้างซ้ำ
+  if (layer.children.length > 0) return;
+
+  const rand = (min, max) => Math.random() * (max - min) + min;
+  const count = window.innerWidth < 640 ? 22 : 36;
+
+  for (let i = 0; i < count; i++) {
+    const flake = document.createElement('span');
+    const size = rand(3.5, 8.5);
+    flake.className = 'snowflake';
+    flake.style.width = `${size}px`;
+    flake.style.height = `${size}px`;
+    flake.style.left = `${rand(0, 100)}%`;
+    flake.style.setProperty('--dur', `${rand(8, 17)}s`);
+    flake.style.setProperty('--delay', `${rand(-16, 0)}s`);
+    flake.style.setProperty('--sway', `${rand(-45, 45)}px`);
+    flake.style.setProperty('--op', rand(0.55, 0.95).toFixed(2));
+    layer.appendChild(flake);
+  }
+}
+
+new MutationObserver(updateChristmasSnow).observe(document.body, {
+  attributes: true,
+  attributeFilter: ['data-color-theme']
+});
+updateChristmasSnow();
