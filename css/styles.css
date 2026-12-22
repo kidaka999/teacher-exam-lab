@@ -578,18 +578,34 @@ body.dark-theme{
 .theme-swatch-default i{background:#c9d6ec}
 .theme-swatch-default i:nth-child(2){background:#9eadd0}
 .theme-swatch-default i:nth-child(3){background:#788bb5}
+.dark-theme .theme-swatch-default{background:#121825}
+.dark-theme .theme-swatch-default i{background:#283857}
+.dark-theme .theme-swatch-default i:nth-child(2){background:#8297c1}
+.dark-theme .theme-swatch-default i:nth-child(3){background:#6b68a6}
 .theme-swatch-lavender{background:#f1ebf5}
 .theme-swatch-lavender i{background:#d7c9df}
 .theme-swatch-lavender i:nth-child(2){background:#b49fbe}
 .theme-swatch-lavender i:nth-child(3){background:#887493}
+.dark-theme .theme-swatch-lavender{background:#1d1922}
+.dark-theme .theme-swatch-lavender i{background:#382f40}
+.dark-theme .theme-swatch-lavender i:nth-child(2){background:#695575}
+.dark-theme .theme-swatch-lavender i:nth-child(3){background:#d3c1dc}
 .theme-swatch-sage{background:#edf3ed}
 .theme-swatch-sage i{background:#c7d8c8}
 .theme-swatch-sage i:nth-child(2){background:#9eb39f}
 .theme-swatch-sage i:nth-child(3){background:#718b74}
+.dark-theme .theme-swatch-sage{background:#171d18}
+.dark-theme .theme-swatch-sage i{background:#273129}
+.dark-theme .theme-swatch-sage i:nth-child(2){background:#536c57}
+.dark-theme .theme-swatch-sage i:nth-child(3){background:#cfddcf}
 .theme-swatch-rose{background:#f6ecee}
 .theme-swatch-rose i{background:#e2c6cb}
 .theme-swatch-rose i:nth-child(2){background:#c69da5}
 .theme-swatch-rose i:nth-child(3){background:#a57580}
+.dark-theme .theme-swatch-rose{background:#21181b}
+.dark-theme .theme-swatch-rose i{background:#30252a}
+.dark-theme .theme-swatch-rose i:nth-child(2){background:#754b56}
+.dark-theme .theme-swatch-rose i:nth-child(3){background:#dfc4ca}
 .theme-swatch-peach{background:#FFF4EF}
 .theme-swatch-peach i{background:#FFE2D6}
 .theme-swatch-peach i:nth-child(2){background:#F5B19B}
@@ -866,10 +882,14 @@ body[data-color-theme="lavender"] .search-field,body[data-color-theme="sage"] .s
 .settings-theme-swatch i{border-radius:7.5px}
 
 /* Cherry Burgundy */
-.theme-swatch-cherry-burgundy{background:#F2D7DB}
+.theme-swatch-cherry-burgundy{background:#FFF8F9}
 .theme-swatch-cherry-burgundy i{background:#F3D7DC}
 .theme-swatch-cherry-burgundy i:nth-child(2){background:#D88C9A}
 .theme-swatch-cherry-burgundy i:nth-child(3){background:#5A0F1A}
+.dark-theme .theme-swatch-cherry-burgundy{background:#FFF8F9}
+.dark-theme .theme-swatch-cherry-burgundy i{background:#5B0F1B}
+.dark-theme .theme-swatch-cherry-burgundy i:nth-child(2){background:#D88C9A}
+.dark-theme .theme-swatch-cherry-burgundy i:nth-child(3){background:#F3D7DC}
 body[data-color-theme="cherry-burgundy"]{
   --theme-color:#F2D7DB;--theme-page-a:#fff8f8;--theme-page-b:#f8ecef;--theme-page-c:#fdf7f7;
   --theme-card:#fffdfd;--theme-card-soft:#fff7f8;--theme-border:#ead5d9;--theme-input:#fffafa;
