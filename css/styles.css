@@ -992,3 +992,125 @@ body.dark-theme[data-color-theme="peach"] .question-count-options input:checked 
 @media(max-width:760px){
   .vocab-big-count{border-radius:33px}
 }
+
+/* Keep shared controls within each selected non-default palette. */
+@media(max-width:900px){
+  body[data-color-theme]:not([data-color-theme="default"]) .nav{
+    background:var(--theme-card);
+    border-color:var(--theme-border);
+  }
+  body[data-color-theme]:not([data-color-theme="default"]) .nav-link{
+    background:transparent;
+    color:var(--ink-soft);
+  }
+  body[data-color-theme]:not([data-color-theme="default"]) .nav-link:hover,
+  body[data-color-theme]:not([data-color-theme="default"]) .nav-link:focus-visible,
+  body[data-color-theme]:not([data-color-theme="default"]) .nav-link.active{
+    background:var(--theme-primary-soft);
+    color:var(--theme-primary);
+  }
+  body[data-color-theme]:not([data-color-theme="default"]) .nav-link.active:after{
+    background:var(--theme-primary-alt);
+  }
+}
+
+body[data-color-theme]:not([data-color-theme="default"]) .memory-compact-stat,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-metric-card{
+  background:var(--theme-card-soft);
+  border-color:var(--theme-border);
+  color:var(--ink);
+}
+body[data-color-theme]:not([data-color-theme="default"]) .memory-compact-stat span,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-compact-stat small,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-metric-label,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-metric-card small,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-legend-item,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-bar-caption{
+  color:var(--ink-soft);
+}
+body[data-color-theme]:not([data-color-theme="default"]) .memory-compact-stat strong,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-metric-card strong,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-legend-item strong{
+  color:var(--ink);
+}
+body[data-color-theme]:not([data-color-theme="default"]) .memory-stacked-bar{
+  background:var(--theme-card);
+  border-color:var(--theme-border);
+}
+body[data-color-theme]:not([data-color-theme="default"]) .memory-dot.memory-level-0,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-bar-seg.memory-level-0{background:var(--theme-primary-soft)}
+body[data-color-theme]:not([data-color-theme="default"]) .memory-dot.memory-level-1,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-bar-seg.memory-level-1{background:var(--blue)}
+body[data-color-theme]:not([data-color-theme="default"]) .memory-dot.memory-level-2,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-bar-seg.memory-level-2{background:var(--violet)}
+body[data-color-theme]:not([data-color-theme="default"]) .memory-dot.memory-level-3,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-bar-seg.memory-level-3{background:var(--violet-pale)}
+body[data-color-theme]:not([data-color-theme="default"]) .memory-dot.memory-level-4,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-bar-seg.memory-level-4{background:var(--blue-deep)}
+body[data-color-theme]:not([data-color-theme="default"]) .memory-dot{border-color:var(--theme-border)}
+body.dark-theme[data-color-theme]:not([data-color-theme="default"]) .memory-dot.memory-level-0,
+body.dark-theme[data-color-theme]:not([data-color-theme="default"]) .memory-bar-seg.memory-level-0{background:var(--blue)}
+body.dark-theme[data-color-theme]:not([data-color-theme="default"]) .memory-dot.memory-level-1,
+body.dark-theme[data-color-theme]:not([data-color-theme="default"]) .memory-bar-seg.memory-level-1{background:var(--violet)}
+body.dark-theme[data-color-theme]:not([data-color-theme="default"]) .memory-dot.memory-level-2,
+body.dark-theme[data-color-theme]:not([data-color-theme="default"]) .memory-bar-seg.memory-level-2{background:var(--blue-deep)}
+body.dark-theme[data-color-theme]:not([data-color-theme="default"]) .memory-dot.memory-level-3,
+body.dark-theme[data-color-theme]:not([data-color-theme="default"]) .memory-bar-seg.memory-level-3{background:var(--ink-soft)}
+body.dark-theme[data-color-theme]:not([data-color-theme="default"]) .memory-dot.memory-level-4,
+body.dark-theme[data-color-theme]:not([data-color-theme="default"]) .memory-bar-seg.memory-level-4{background:var(--blue-deep)}
+body[data-color-theme]:not([data-color-theme="default"]) .memory-level-card.memory-level-0,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-level-card.memory-level-1,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-level-card.memory-level-2,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-level-card.memory-level-3,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-level-card.memory-level-4{
+  background:var(--theme-card-soft);
+  border-color:var(--theme-border);
+  color:var(--ink-soft);
+}
+body[data-color-theme]:not([data-color-theme="default"]) .memory-card-code{
+  background:var(--theme-card);
+  color:var(--theme-primary);
+}
+body[data-color-theme]:not([data-color-theme="default"]) .memory-level-card:hover{
+  box-shadow:0 9px 20px color-mix(in srgb,var(--theme-primary) 18%,transparent);
+}
+body[data-color-theme]:not([data-color-theme="default"]) .memory-detail-panel{
+  background:var(--theme-card-soft);
+  border-color:var(--theme-border);
+  color:var(--ink);
+}
+body[data-color-theme]:not([data-color-theme="default"]) .memory-detail-head h3,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-item-title strong,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-item-metrics dd{
+  color:var(--ink);
+}
+body[data-color-theme]:not([data-color-theme="default"]) .memory-detail-search,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-detail-item{
+  background:var(--theme-card);
+  border-color:var(--theme-border);
+  color:var(--ink);
+}
+body[data-color-theme]:not([data-color-theme="default"]) .memory-detail-search::placeholder,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-item-type,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-item-sub,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-item-metrics dt,
+body[data-color-theme]:not([data-color-theme="default"]) .memory-item-metrics .memory-item-date dd{
+  color:var(--ink-soft);
+}
+body[data-color-theme]:not([data-color-theme="default"]) .memory-item-chip{
+  background:var(--theme-primary-soft);
+  color:var(--theme-primary);
+}
+
+body[data-color-theme]:not([data-color-theme="default"]) .cefr-level-options .level-pending[data-level="C1"] span,
+body[data-color-theme]:not([data-color-theme="default"]) .cefr-level-options .level-pending[data-level="C2"] span,
+body[data-color-theme]:not([data-color-theme="default"]) .cefr-level-options .level-pending[data-level="C1"]:hover span,
+body[data-color-theme]:not([data-color-theme="default"]) .cefr-level-options .level-pending[data-level="C2"]:hover span{
+  background:var(--theme-card-soft);
+  border-color:var(--theme-border);
+  color:var(--ink-soft);
+}
+body[data-color-theme]:not([data-color-theme="default"]) .cefr-level-options .level-pending[data-level="C1"] small,
+body[data-color-theme]:not([data-color-theme="default"]) .cefr-level-options .level-pending[data-level="C2"] small{
+  color:var(--muted);
+}
