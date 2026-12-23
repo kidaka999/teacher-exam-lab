@@ -21,8 +21,24 @@ const themeColorMeta = $('meta[name="theme-color"]');
 const FONT_SCALES = {small:"0.9",medium:"1",large:"1.15",extraLarge:"1.3"};
 let profile = dataService.getProfile();
 let currentSettings = dataService.getSettings(profile.id);
+const isMobileOrTablet = window.matchMedia("(max-width: 1024px)").matches;
 let navigationSettings = dataService.getNavigationSettings();
 
+// ค่าเริ่มต้นสำหรับมือถือและแท็บเล็ต (ทำงานเฉพาะตอนที่ผู้ใช้ยังไม่เคยบันทึกค่า navigation เอง)
+const hasSavedNav = Object.keys(localStorage).some(k => k.toLowerCase().includes("nav"));
+if (isMobileOrTablet && !hasSavedNav) {
+  navigationSettings = {
+    ...navigationSettings,
+    style: "dock",
+    position: "bottom",
+    capacity: 5,
+    transparency: 100,
+    blur: 8,
+    border: true,
+    cornerRadius: 40,
+    iconSize: 32
+  };
+}
 function syncThemeColor(){
   const color = getComputedStyle(document.body).getPropertyValue("--theme-color").trim();
   if(color) themeColorMeta.setAttribute("content",color);
