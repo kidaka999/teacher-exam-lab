@@ -82,7 +82,6 @@
               <div class="hero-copy">
                 <span class="eyebrow light"><span class="eyebrow-dot"></span> SMALL STEPS, BIG PROGRESS</span>
                 <h1>ฝึกวันละนิด<br><em>พัฒนาได้ทุกวัน</em></h1>
-                <p>เริ่มจากชุดฝึกสั้น ๆ แล้วค่อยเพิ่มระดับ<br class="desktop-break"> พร้อมเก็บผลการฝึกไว้ดูความก้าวหน้า</p>
                 <button class="hero-link" data-go="analytics">ดูพัฒนาการของฉัน <span>→</span></button>
               </div>
               <div class="hero-art art-chart" aria-hidden="true">
@@ -97,7 +96,6 @@
               <div class="hero-copy">
                 <span class="eyebrow light"><span class="eyebrow-dot"></span> BUILD YOUR CONFIDENCE</span>
                 <h1>รู้จุดแข็ง<br><em>เติมเต็มจุดที่ต้องพัฒนา</em></h1>
-                <p>ทบทวนข้อที่ผิด ดูคะแนนย้อนหลัง<br class="desktop-break"> และวางแผนฝึกให้ตรงกับเป้าหมาย</p>
                 <button class="hero-link" data-go="history">ดูประวัติการฝึก <span>→</span></button>
               </div>
               <div class="hero-art art-target" aria-hidden="true">
@@ -134,14 +132,14 @@
             <div class="block-heading"><div><span class="eyebrow">PRACTICE CATEGORIES</span><h2>หมวดฝึกสอบ <span class="heading-arrow">›</span></h2></div></div>
             <div class="category-grid">
               <button class="category-card category-active" data-go="exam">
-                <span class="category-art cat-english">Aa</span><strong>ภาษาอังกฤษ</strong><small>Vocabulary · 10 ข้อ</small><span class="category-go">ฝึกเลย ↗</span>
+                <span class="category-art cat-english">Aa</span><strong>ภาษาอังกฤษ</strong><span class="category-go">ฝึกเลย ↗</span>
               </button>
               <button class="category-card category-active category-a1" data-go="vocab">
-                <span class="category-art cat-a1">A1</span><strong>โคตรพ่อโคตรแม่คำศัพท์</strong><small>A1-B2 Vocabulary · 1000+ คำ</small><span class="category-go">เปิดคลังคำศัพท์ ↗</span><span class="new-chip">NEW</span>
+                <span class="category-art cat-a1">A1</span><strong>โคตรพ่อโคตรแม่คำศัพท์</strong><span class="category-go">เปิดคลังคำศัพท์ ↗</span><span class="new-chip">NEW</span>
               </button>
-              <div class="category-card category-muted"><span class="category-art cat-logic">∑</span><strong>ความสามารถทั่วไป</strong><small>กำลังจัดเตรียม</small><span class="coming-soon">เร็ว ๆ นี้</span></div>
-              <div class="category-card category-muted"><span class="category-art cat-law">§</span><strong>กฎหมายการศึกษา</strong><small>กำลังจัดเตรียม</small><span class="coming-soon">เร็ว ๆ นี้</span></div>
-              <div class="category-card category-muted"><span class="category-art cat-teacher">✧</span><strong>วิชาชีพครู</strong><small>กำลังจัดเตรียม</small><span class="coming-soon">เร็ว ๆ นี้</span></div>
+              <div class="category-card category-muted"><span class="category-art cat-logic">∑</span><strong>ความสามารถทั่วไป</strong><span class="coming-soon">เร็ว ๆ นี้</span></div>
+              <div class="category-card category-muted"><span class="category-art cat-law">§</span><strong>กฎหมายการศึกษา</strong><span class="coming-soon">เร็ว ๆ นี้</span></div>
+              <div class="category-card category-muted"><span class="category-art cat-teacher">✧</span><strong>วิชาชีพครู</strong><span class="coming-soon">เร็ว ๆ นี้</span></div>
             </div>
             <button class="view-more" data-go="exam">ดูแบบทดสอบที่มีอยู่ <span>→</span></button>
           </section>
@@ -171,7 +169,7 @@
                 <span class="quick-action-meta"><span id="quickExamCount" class="quick-action-count"></span><span aria-hidden="true">↗</span></span>
               </button>
             </div>
-            <div class="search-result-note" id="searchResultNote" aria-live="polite">เลือกหัวข้อเพื่อเริ่มฝึกภาษาอังกฤษ</div>
+            <div class="search-result-note" id="searchResultNote" aria-live="polite"></div>
             <div class="recent-activity"><div class="recent-heading"><strong>การสอบล่าสุด</strong><button class="recent-history-link" type="button" data-page="history">ประวัติทั้งหมด ↗</button></div><div id="recentActivity" class="empty-state compact">ยังไม่มีประวัติการสอบ<br>เริ่มทำแบบทดสอบเพื่อบันทึกผล</div></div>
           </section>
 
@@ -219,7 +217,7 @@
             <div><span class="rule-mark rule-wrong">−0.5</span><strong>ตอบผิด</strong><small>หักครึ่งคะแนน</small></div>
             <div><span class="rule-mark rule-unknown">0</span><strong>ไม่รู้</strong><small>ไม่บวกไม่หัก</small></div>
           </div>
-          <fieldset class="cefr-level-control"><legend>เลือกระดับที่ต้องการฝึก</legend><div class="cefr-level-options" role="radiogroup" aria-label="ระดับ CEFR"><label><input type="radio" name="vocabLevel" value="A1" checked><span><b>A1</b><small>Beginner · <i id="countA1">—</i> คำ</small></span></label><label><input type="radio" name="vocabLevel" value="A2"><span><b>A2</b><small>Elementary · <i id="countA2">—</i> คำ</small></span></label><label><input type="radio" name="vocabLevel" value="B1"><span><b>B1</b><small>Intermediate · <i id="countB1">—</i> คำ</small></span></label><label><input type="radio" name="vocabLevel" value="B2"><span><b>B2</b><small>Upper Intermediate · <i id="countB2">—</i> คำ</small></span></label><label class="level-pending" data-level="C1"><input type="radio" name="vocabLevel" value="C1" disabled><span><b>C1</b><small>Coming soon · ยังไม่มีข้อมูล</small></span></label><label class="level-pending" data-level="C2"><input type="radio" name="vocabLevel" value="C2" disabled><span><b>C2</b><small>Coming soon · ยังไม่มีข้อมูล</small></span></label><label class="level-all"><input type="radio" name="vocabLevel" value="all"><span><b>A1–B2</b><small>ทุกระดับ · <i id="countAll">—</i> คำ</small></span></label></div></fieldset>
+          <fieldset class="cefr-level-control"><legend>เลือกระดับที่ต้องการฝึก</legend><div class="cefr-level-options" role="radiogroup" aria-label="ระดับ CEFR"><label><input type="radio" name="vocabLevel" value="A1" checked><span><b>A1</b><small>Beginner · <i id="countA1">—</i> คำ</small></span></label><label><input type="radio" name="vocabLevel" value="A2"><span><b>A2</b><small>Elementary · <i id="countA2">—</i> คำ</small></span></label><label><input type="radio" name="vocabLevel" value="B1"><span><b>B1</b><small>Intermediate · <i id="countB1">—</i> คำ</small></span></label><label><input type="radio" name="vocabLevel" value="B2"><span><b>B2</b><small>Upper Intermediate · <i id="countB2">—</i> คำ</small></span></label><label class="level-pending" data-level="C1"><input type="radio" name="vocabLevel" value="C1" disabled><span><b>C1</b><small>Coming soon</small></span></label><label class="level-pending" data-level="C2"><input type="radio" name="vocabLevel" value="C2" disabled><span><b>C2</b><small>Coming soon</small></span></label><label class="level-all"><input type="radio" name="vocabLevel" value="all"><span><b>A1–B2</b><small>ทุกระดับ · <i id="countAll">—</i> คำ</small></span></label></div></fieldset>
           <div class="vocab-start-row">
             <fieldset class="question-count-control">
               <legend>เลือกจำนวนข้อที่ต้องการฝึก</legend>

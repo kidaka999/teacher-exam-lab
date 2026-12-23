@@ -274,27 +274,28 @@ function renderMemoryDashboard(){
     btn.classList.toggle("active", isActive);
     btn.setAttribute("aria-selected", String(isActive));
   });
+const notRememberedTotal = summary.needsPractice + summary.unassessed; // Level 1 + Level 0
+const notRememberedPercent = summary.total ? (notRememberedTotal / summary.total) * 100 : 0;
 
-  $("#memoryKeyMetrics").innerHTML = `
-    <div class="memory-metric-card">
-      <span class="memory-metric-label">สัดส่วนที่เคยประเมินแล้ว</span>
-      <strong>${formatPercent(summary.assessedPercent)}</strong>
-      <small>${summary.assessed.toLocaleString("th-TH")} / ${summary.total.toLocaleString("th-TH")} รายการ (ยังไม่เคยประเมิน ${summary.unassessed.toLocaleString("th-TH")})</small>
-    </div>
-    <div class="memory-metric-card">
-      <span class="memory-metric-label">จำได้ &amp; จำได้แม่น (Level 3–4)</span>
-      <strong>${formatPercent(summary.knownPercent)}</strong>
-      <small>${summary.knownTotal.toLocaleString("th-TH")} / ${summary.total.toLocaleString("th-TH")} รายการ</small>
-    </div>
-    <div class="memory-metric-card">
-      <span class="memory-metric-label">ยังต้องฝึกเพิ่มเติม (Level 1)</span>
-      <strong>${formatPercent(summary.needsPracticePercent)}</strong>
-      <small>${summary.needsPractice.toLocaleString("th-TH")} รายการ (ไม่รวม Level 0)</small>
-    </div>`;
-
+$("#memoryKeyMetrics").innerHTML = `
+  <div class="memory-metric-card">
+    <span class="memory-metric-label">ประเมินแล้ว</span>
+    <strong>${formatPercent(summary.assessedPercent)}</strong>
+    <small>${summary.assessed.toLocaleString("th-TH")} / ${summary.total.toLocaleString("th-TH")} รายการ</small>
+  </div>
+  <div class="memory-metric-card">
+    <span class="memory-metric-label">จำได้แล้ว</span>
+    <strong>${formatPercent(summary.knownPercent)}</strong>
+    <small>${summary.knownTotal.toLocaleString("th-TH")} รายการ</small>
+  </div>
+  <div class="memory-metric-card">
+    <span class="memory-metric-label">ยังจำไม่ได้</span>
+    <strong>${formatPercent(notRememberedPercent)}</strong>
+    <small>${notRememberedTotal.toLocaleString("th-TH")} รายการ</small>
+  </div>`;
   const scopeLabel = memoryFilter === "vocabulary" ? "คลังคำศัพท์" : memoryFilter === "question" ? "คลังข้อสอบ" : "ทั้งหมด (คำศัพท์ + ข้อสอบ)";
   $("#memoryTotalCaption").textContent = `${scopeLabel} · รวม ${summary.total.toLocaleString("th-TH")} รายการ`;
-  $("#memoryBreakdownCaption").textContent = `ประเมินแล้ว ${summary.assessed.toLocaleString("th-TH")} · ยังไม่เคยประเมิน ${summary.unassessed.toLocaleString("th-TH")} · กำลังเรียนรู้ ${summary.learning.toLocaleString("th-TH")} · จำได้ ${summary.remembered.toLocaleString("th-TH")} · จำได้แม่น ${summary.mastered.toLocaleString("th-TH")}`;
+  
   $("#memoryStackedBar").innerHTML = renderStackedBarHtml(summary);
 
   $("#memoryLevelGrid").innerHTML = MEMORY_LEVEL_META.map(meta=>{
@@ -308,7 +309,6 @@ function renderMemoryDashboard(){
       </span>
       <strong class="memory-card-count">${count.toLocaleString("th-TH")}</strong>
       <span class="memory-card-title">${escapeHtml(meta.labelTh)}</span>
-      <small class="memory-card-en">${escapeHtml(meta.labelEn)}</small>
     </button>`;
   }).join("");
 
@@ -1101,7 +1101,11 @@ function average(){return history.length?history.reduce((s,x)=>s+x.percent,0)/hi
 function chartHTML(records){
   if(!records.length)return '<div class="empty-state">ทำแบบทดสอบเพื่อดูกราฟพัฒนาการ</div>';
   const list=records.slice(0,5).reverse();
-  return `<div class="bar-chart">${list.map((r,i)=>`<div class="bar-col"><span class="bar-value">${r.percent}%</span><div class="bar" style="height:${Math.max(3,r.percent)}%"></div><span class="bar-label">ครั้ง ${i+1}</span></div>`).join("")}</div>`;
+  return `<div class="bar-chart">${list.map((r,i)=>{
+    const isNegative = r.percent < 0;
+    const height = Math.max(6, Math.abs(r.percent));
+    return `<div class="bar-col"><span class="bar-value${isNegative ? " is-negative-text" : ""}">${r.percent}%</span><div class="bar${isNegative ? " is-negative" : ""}" style="height:${height}%"></div><span class="bar-label">ครั้ง ${i+1}</span></div>`;
+  }).join("")}</div>`;
 }
 function renderDashboard(){
   $("#statAttempts").textContent=history.length;
@@ -1110,10 +1114,30 @@ function renderDashboard(){
   $("#statCorrect").textContent=history.reduce((s,x)=>s+x.correct,0);
   $("#dashboardChart").innerHTML=chartHTML(history);
   if(history.length){
-    const x=history[0];
-    const recentSummary = x.score!==undefined ? `คะแนนสุทธิ ${Number(x.score).toFixed(1)}/${x.total} · ถูก ${x.correct} · ผิด ${x.wrong} · ไม่รู้ ${x.unknown}` : `${x.correct}/${x.total} ข้อ`;
-    $("#recentActivity").innerHTML=`<div class="analysis-line"><span>${new Date(x.date).toLocaleString("th-TH")}</span><strong>${Number(x.percent).toFixed(x.score!==undefined?1:0)}%</strong></div><p class="muted small">${recentSummary} · ${x.title}</p>`;
-  }else $("#recentActivity").innerHTML="ยังไม่มีประวัติการสอบ<br>เริ่มทำแบบทดสอบเพื่อบันทึกผล";
+    const x = history[0];
+    const shortTitle = (x.title || "").replace(/\s*·\s*คลังคำศัพท์$/, "");
+    const shortDate = new Date(x.date).toLocaleString("th-TH", {
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+    const percentText = `${Number(x.percent).toFixed(x.score !== undefined ? 1 : 0)}%`;
+    const isNeg = Number(x.percent) < 0;
+    const recentSummary = x.score !== undefined
+      ? `${Number(x.score).toFixed(1)}/${x.total} · ถูก ${x.correct} ผิด ${x.wrong} ไม่รู้ ${x.unknown}`
+      : `${x.correct}/${x.total} ข้อ`;
+
+    $("#recentActivity").innerHTML = `
+      <div class="analysis-line recent-top">
+        <span class="recent-title">${shortTitle}</span>
+        <strong class="${isNeg ? "is-negative-text" : ""}">${percentText}</strong>
+      </div>
+      <div class="recent-sub muted small">${shortDate} · ${recentSummary}</div>`;
+  } else {
+    $("#recentActivity").innerHTML = "ยังไม่มีประวัติการสอบ<br>เริ่มทำแบบทดสอบเพื่อบันทึกผล";
+  }
   renderDashboardMemorySummary();
   updateQuickActionCounts();
 }
@@ -1130,7 +1154,7 @@ function renderAnalytics(){
   renderMemoryDashboard();
   if(!history.length){$("#strengthWeakness").textContent="ทำแบบทดสอบเพื่อดูการวิเคราะห์";return;}
   const avg=average();
-  $("#strengthWeakness").innerHTML=`<div class="analysis-line"><span>ภาพรวม</span><strong>${avg.toFixed(1)}%</strong></div><p class="muted small">${avg>=80?"ผลการฝึกอยู่ในระดับดีมาก รักษาความสม่ำเสมอและลองทำข้อสอบที่ยากขึ้น":avg>=60?"มีพื้นฐานที่ดี ควรทบทวนข้อที่ผิดและเพิ่มความหลากหลายของโจทย์":"ควรทบทวนคำศัพท์และทำแบบฝึกหัดเพิ่มเติมก่อนเพิ่มระดับความยาก"}</p><div class="analysis-line"><span>คะแนนสูงสุด</span><strong>${Math.max(...history.map(x=>x.percent))}%</strong></div><div class="analysis-line"><span>คะแนนต่ำสุด</span><strong>${Math.min(...history.map(x=>x.percent))}%</strong></div><p class="muted small">หมายเหตุ: ชุดตัวอย่างนี้วัดเฉพาะ Vocabulary จึงยังไม่สามารถเปรียบเทียบจุดแข็งระหว่างหมวดวิชาได้</p>`;
+  $("#strengthWeakness").innerHTML=`<div class="analysis-line"><span>ภาพรวม</span><strong>${avg.toFixed(1)}%</strong></div><div class="analysis-line"><span>คะแนนสูงสุด</span><strong>${Math.max(...history.map(x=>x.percent))}%</strong></div><div class="analysis-line"><span>คะแนนต่ำสุด</span><strong>${Math.min(...history.map(x=>x.percent))}%</strong></div>`;
 }
 function renderAll(){history=dataService.getHistory();renderDashboard();renderHistory();renderAnalytics();}
 function startTimer(){

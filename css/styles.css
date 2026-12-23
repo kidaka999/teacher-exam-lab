@@ -2394,3 +2394,97 @@ body.dark-theme .custom-confirm-dialog .custom-confirm-cancel {
 #vocabQuestionNumber {
   display: none !important;
 }
+/* ข้อ 2: สีกราฟแท่งเมื่อคะแนนติดลบ */
+.bar.is-negative {
+  background: linear-gradient(180deg, #ef4444, #f97316) !important;
+}
+
+.bar-value.is-negative-text {
+  color: #dc2626 !important;
+}
+
+/* ข้อ 3: ซ่อนชื่อภาษาอังกฤษในการ์ดระดับความจำ */
+.memory-card-en {
+  display: none !important;
+}
+
+/* ข้อ 4: ซ่อน Footer ด้านล่างสุด (ถ้าอยากเก็บไว้ให้เปลี่ยนเป็น padding-bottom: 100px !important;) */
+.footer {
+  display: none !important;
+}
+/* เพิ่มระยะห่างเหนือการ์ด "ความก้าวหน้าแยกตามระดับ CEFR" ให้บาลานซ์กับช่องว่างตรงกลาง */
+.panel:has(#cefrAnalytics) {
+  margin-top: 20px !important;
+}
+/* ==========================================================================
+   หน้า Analytics (มือถือ): แก้ปุ่มฟิลเตอร์เบี้ยว + การ์ด 3 ช่องเรียงแนวนอน
+   ========================================================================== */
+@media (max-width: 640px) {
+  /* 1. แถบปุ่ม ภาพรวมทั้งหมด | คลังคำศัพท์ | คลังข้อสอบ ให้เรียงแถวเดียวไม่ตกบรรทัด */
+  .memory-filter-btn {
+    padding: 7px 8px !important;
+    font-size: 0.78rem !important;
+    white-space: nowrap !important;
+    flex: 1 1 0 !important;
+    text-align: center !important;
+  }
+
+  #memoryDashboard :has(> .memory-filter-btn) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    gap: 4px !important;
+    padding: 4px !important;
+    border-radius: 999px !important; /* เปลี่ยนจาก 16px เป็น 999px ให้เป็นทรงแคปซูล */
+  }
+
+  /* 2. การ์ด ประเมินแล้ว / จำได้แล้ว / ยังจำไม่ได้ เรียง 3 ช่องแนวนอนกระชับๆ */
+  #memoryKeyMetrics {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  #memoryKeyMetrics .memory-metric-card {
+    padding: 10px 8px !important;
+    border-radius: 14px !important;
+    text-align: center !important;
+  }
+
+  #memoryKeyMetrics .memory-metric-label {
+    font-size: 0.72rem !important;
+  }
+
+  #memoryKeyMetrics .memory-metric-card strong {
+    font-size: 1.15rem !important;
+    margin: 2px 0 !important;
+  }
+
+  #memoryKeyMetrics .memory-metric-card small {
+    font-size: 0.68rem !important;
+  }
+}
+/* ==========================================================================
+   กล่อง "การสอบล่าสุด" (#recentActivity): จัด 2 แถวชิดซ้าย คลีนๆ
+   ========================================================================== */
+#recentActivity {
+  text-align: left !important;
+}
+
+#recentActivity .recent-top {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-bottom: 4px !important;
+}
+
+#recentActivity .recent-title {
+  font-weight: 700;
+}
+
+#recentActivity .recent-sub {
+  text-align: left !important;
+  margin: 0 !important;
+  line-height: 1.45 !important;
+}
