@@ -42,6 +42,7 @@ if (isMobileOrTablet && !hasSavedNav) {
       exam: false
     }
   };
+dataService.saveNavigationSettings
 }
 function syncThemeColor(){
   const color = getComputedStyle(document.body).getPropertyValue("--theme-color").trim();
