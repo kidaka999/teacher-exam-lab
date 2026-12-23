@@ -23,8 +23,7 @@ let profile = dataService.getProfile();
 let currentSettings = dataService.getSettings(profile.id);
 const isMobileOrTablet = window.matchMedia("(max-width: 1024px)").matches;
 let navigationSettings = dataService.getNavigationSettings();
-
-// ค่าเริ่มต้นสำหรับมือถือและแท็บเล็ต (ทำงานเฉพาะตอนที่ผู้ใช้ยังไม่เคยบันทึกค่า navigation เอง)
+//ค่าเริ่มต้นมือถือและแท็บเล็ต Navbar
 const hasSavedNav = Object.keys(localStorage).some(k => k.toLowerCase().includes("nav"));
 if (isMobileOrTablet && !hasSavedNav) {
   navigationSettings = {
@@ -32,6 +31,7 @@ if (isMobileOrTablet && !hasSavedNav) {
     style: "dock",
     position: "bottom",
     capacity: 5,
+    labels: false,        // <-- ซ่อน label (hide label)
     transparency: 100,
     blur: 8,
     border: true,
@@ -42,7 +42,7 @@ if (isMobileOrTablet && !hasSavedNav) {
       practice: false
     }
   };
-dataService.saveNavigationSettings
+  dataService.saveNavigationSettings(navigationSettings);
 }
 function syncThemeColor(){
   const color = getComputedStyle(document.body).getPropertyValue("--theme-color").trim();
@@ -92,6 +92,19 @@ function persistAppSettings(settings){
 }
 
 const savedTheme = localStorage.getItem("tel_theme_v1");
+
+// ถ้าผู้ใช้ยังไม่เคยบันทึกการตั้งค่าธีมสีเอง ให้เริ่มต้นที่ธีมคริสต์มาส
+const hasSavedTheme = Object.keys(localStorage).some(k => k.toLowerCase().includes("setting"));
+if (!hasSavedTheme) {
+  currentSettings = {
+    ...currentSettings,
+    colorTheme: "christmas"
+  };
+}
+
+applyAppSettings(currentSettings);
+// ถ้ายังไม่เคยเลือกโหมดมืด/สว่างเอง ให้เริ่มที่ "light" (โหมดสว่าง)
+applyTheme(savedTheme || "light");
 applyAppSettings(currentSettings);
 applyTheme(savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
 themeToggle.addEventListener("click",()=>{const theme=document.body.classList.contains("dark-theme") ? "light" : "dark";localStorage.setItem("tel_theme_v1",theme);applyTheme(theme);});
