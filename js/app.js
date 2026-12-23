@@ -36,7 +36,11 @@ if (isMobileOrTablet && !hasSavedNav) {
     blur: 8,
     border: true,
     cornerRadius: 40,
-    iconSize: 32
+    iconSize: 32,
+    enabled: {
+      ...navigationSettings.enabled,
+      exam: false
+    }
   };
 }
 function syncThemeColor(){
