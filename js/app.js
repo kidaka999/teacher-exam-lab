@@ -39,7 +39,7 @@ if (isMobileOrTablet && !hasSavedNav) {
     iconSize: 32,
     enabled: {
       ...navigationSettings.enabled,
-      exam: false
+      practice: false
     }
   };
 }
