@@ -238,9 +238,10 @@
 
         <div id="vocabWorkspace" class="hidden">
           <div class="vocab-workspace-top"><div><div class="exam-progress-row"><span id="vocabQuestionCounter">ข้อ 1 จาก 20</span><span id="vocabAnsweredCounter">เลือกแล้ว 0/20</span></div><div class="progress-track"><div id="vocabProgress" class="progress-fill"></div></div></div>
-            <div class="vocab-mode-toggles"><label class="instant-toggle" for="instantRevealToggle"><input type="checkbox" id="instantRevealToggle"><span class="toggle-ui"></span><span><strong>เฉลยเลย</strong><small>ปิดไว้เพื่อเลือกแก้ก่อนกดถัดไป</small></span></label><label class="instant-toggle flash-toggle" for="flashModeToggle"><input type="checkbox" id="flashModeToggle"><span class="toggle-ui"></span><span><strong>The Flash ⚡</strong><small>เฉลยแล้วไปข้อต่อไปใน 2 วิ</small></span></label></div>
+            <div class="vocab-mode-toggles"><label class="instant-toggle" for="instantRevealToggle"><input type="checkbox" id="instantRevealToggle"><span class="toggle-ui"></span><span><strong>เฉลยเลย</strong><small></small></span></label><label class="instant-toggle flash-toggle" for="flashModeToggle"><input type="checkbox" id="flashModeToggle"><span class="toggle-ui"></span><span><strong>The Flash</strong><small></small></span></label></div>
           </div>
           <article class="panel question-panel vocab-question-panel">
+
             <div class="question-top"><div class="question-tags"><span class="tag" id="vocabQuestionTag">A1 VOCABULARY</span><span id="vocabMemoryBadge" class="memory-badge memory-level-0">Level 0 · ยังไม่เคยประเมิน</span></div><span id="vocabQuestionNumber" class="muted small">QUESTION 01</span></div>
             <p id="vocabPromptLabel" class="vocab-prompt-label">คำศัพท์ภาษาอังกฤษนี้หมายถึงอะไร?</p>
             <h2 id="vocabQuestionText" class="vocab-question-text"></h2>
@@ -259,7 +260,7 @@
       </section>
 
       <section class="page" id="page-analytics">
-        <div class="section-title"><div><span class="eyebrow">PERFORMANCE</span><h1>วิเคราะห์ผลการฝึกสอบ</h1><p class="muted">ดูแนวโน้มคะแนน ความจำตามระดับ และหัวข้อที่ควรพัฒนา</p></div></div>
+        <div class="section-title"><div><span class="eyebrow">PERFORMANCE</span><h1>วิเคราะห์ผลการฝึกสอบ</h1></div></div>
         <div class="stats-grid two"><article class="stat-card"><div><span class="stat-label">คะแนนเฉลี่ยสะสม</span><strong id="analyticsAverage">—</strong></div></article><article class="stat-card"><div><span class="stat-label">จำนวนครั้งที่สอบ</span><strong id="analyticsAttempts">0</strong></div></article></div>
 
         <article class="panel memory-dashboard-panel" id="memoryDashboard" aria-labelledby="memoryDashboardTitle">
@@ -267,7 +268,6 @@
             <div>
               <span class="eyebrow">ADAPTIVE LEARNING &amp; MEMORY PROGRESS</span>
               <h2 id="memoryDashboardTitle">ระดับความสามารถในการจดจำ</h2>
-              <p class="muted small">ข้อมูลจริงจากคลังคำศัพท์และคลังข้อสอบ แยกสถานะ “ยังไม่เคยประเมิน” ออกจาก “จำไม่ได้”</p>
             </div>
             <div class="memory-filter-tabs" role="tablist" aria-label="ตัวกรองคลังข้อมูลความจำ">
               <button class="memory-filter-btn active" type="button" role="tab" aria-selected="true" data-memory-filter="all">ภาพรวมทั้งหมด</button>

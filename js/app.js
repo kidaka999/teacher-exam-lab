@@ -114,8 +114,14 @@ function formatPercent(value){
 }
 
 function memoryBadgeText(level){
-  const meta = MEMORY_LEVEL_META[level] || MEMORY_LEVEL_META[0];
-  return `Level ${meta.level} · ${meta.labelTh}`;
+  const shortLabels = {
+    0: "ยังไม่เคยฝึก",
+    1: "จำไม่ได้",
+    2: "กำลังฝึก",
+    3: "จำได้",
+    4: "จำได้แม่น"
+  };
+  return shortLabels[level] || "ยังไม่เคยฝึก";
 }
 
 function updateMemoryBadge(el, itemType, itemId){
@@ -609,10 +615,53 @@ window.visualViewport?.addEventListener("resize",()=>{
   document.documentElement.style.setProperty("--navigation-keyboard-offset",`${keyboardOffset}px`);
 },{passive:true});
 
-function reportExamActivity(){
+/* ==========================================================================
+   Focus Mode Bar: สร้างแถว [← ออก] (ซ้าย) คู่กับ [โหมดมืด/สว่าง] (ขวา)
+   ========================================================================== */
+const originalThemeToggleParent = themeToggle.parentElement;
+const originalThemeToggleNext = themeToggle.nextSibling;
+
+let practiceFocusBar = null;
+function ensurePracticeFocusBar() {
+  if (practiceFocusBar) return practiceFocusBar;
+  practiceFocusBar = document.createElement("div");
+  practiceFocusBar.id = "practiceFocusBar";
+
+  const exitBtn = document.createElement("button");
+  exitBtn.type = "button";
+  exitBtn.className = "practice-exit-btn";
+  exitBtn.textContent = "← ออก";
+  exitBtn.addEventListener("click", () => {
+    navigate("dashboard");
+  });
+
+  practiceFocusBar.appendChild(exitBtn);
+  return practiceFocusBar;
+}
+
+function reportExamActivity() {
   const active = examStarted || vocabActive;
-  document.body.classList.toggle("navigation-practice-active",active);
-  window.dispatchEvent(new CustomEvent("teacher-exam-activity-change", {detail:{active}}));
+  document.body.classList.toggle("navigation-practice-active", active);
+
+  const bar = ensurePracticeFocusBar();
+  const activeWorkspace = vocabActive
+    ? $("#vocabWorkspace")
+    : examStarted
+      ? $("#examWorkspace")
+      : null;
+
+  if (active && activeWorkspace && activeWorkspace.parentElement) {
+    // เอาแถว [← ออก] + [โหมดมืด/สว่าง] ไปวางไว้เหนือกล่องโจทย์
+    if (bar.nextSibling !== activeWorkspace) {
+      activeWorkspace.parentElement.insertBefore(bar, activeWorkspace);
+    }
+    bar.appendChild(themeToggle);
+  } else if (originalThemeToggleParent) {
+    // พอเลิกทำ ย้ายปุ่มโหมดมืด/สว่างกลับไปไว้ที่เดิม
+    originalThemeToggleParent.insertBefore(themeToggle, originalThemeToggleNext);
+  }
+
+  window.dispatchEvent(new CustomEvent("teacher-exam-activity-change", { detail: { active } }));
 }
 
 function setProfileUI(){
@@ -835,12 +884,64 @@ $("#removeProfileImage").addEventListener("click",async event=>{
   }
 });
 
-function navigate(page, fromHistory = false){
+let exitConfirmDialog = null;
+function showExitConfirm(message) {
+  return new Promise((resolve) => {
+    if (!exitConfirmDialog) {
+      exitConfirmDialog = document.createElement("dialog");
+      exitConfirmDialog.className = "custom-confirm-dialog";
+      exitConfirmDialog.innerHTML = `
+        <h3>ออกจากหน้าฝึก?</h3>
+        <p class="custom-confirm-msg"></p>
+        <div class="custom-confirm-actions">
+          <button type="button" class="custom-confirm-cancel">ทำต่อ</button>
+          <button type="button" class="custom-confirm-ok">ออกจากหน้านี้</button>
+        </div>
+      `;
+      document.body.appendChild(exitConfirmDialog);
+    }
+
+    exitConfirmDialog.querySelector(".custom-confirm-msg").textContent = message;
+    const cancelBtn = exitConfirmDialog.querySelector(".custom-confirm-cancel");
+    const okBtn = exitConfirmDialog.querySelector(".custom-confirm-ok");
+
+    const cleanup = (result) => {
+      cancelBtn.removeEventListener("click", onCancel);
+      okBtn.removeEventListener("click", onOk);
+      exitConfirmDialog.removeEventListener("cancel", onCancel);
+      exitConfirmDialog.close();
+      resolve(result);
+    };
+
+    const onCancel = () => cleanup(false);
+    const onOk = () => cleanup(true);
+
+    cancelBtn.addEventListener("click", onCancel);
+    okBtn.addEventListener("click", onOk);
+    exitConfirmDialog.addEventListener("cancel", onCancel);
+    exitConfirmDialog.showModal();
+  });
+}
+
+async function navigate(page, fromHistory = false){
   if (!pageIds.has(page)) return;
-  if((examStarted||vocabActive) && page!==currentPage && !confirm("กำลังทำแบบฝึกอยู่ ต้องการออกจากหน้านี้หรือไม่? ความคืบหน้าปัจจุบันจะยังคงอยู่")){
-    setDockActiveItem($("#adaptiveDock"),currentPage);
-    if(fromHistory) window.history.pushState({page:currentPage},"",window.location.href);
-    return;
+  if((examStarted||vocabActive) && page!==currentPage){
+    const ok = await showExitConfirm("กำลังทำแบบฝึกอยู่ ต้องการออกจากหน้านี้หรือไม่? ความคืบหน้าปัจจุบันจะยังคงอยู่");
+    if(!ok){
+      setDockActiveItem($("#adaptiveDock"),currentPage);
+      if(fromHistory) window.history.pushState({page:currentPage},"",window.location.href);
+      return;
+    }
+    // กดยืนยันออกจากหน้าฝึก -> ปิดโหมดโฟกัสเพื่อให้ Navbar กลับมา
+    if(examStarted){
+      clearInterval(timerInterval);
+      examStarted = false;
+    }
+    if(vocabActive){
+      clearTimeout(vocabFlashTimer);
+      vocabFlashTimer = null;
+      vocabActive = false;
+    }
   }
   if (!fromHistory && page !== currentPage) window.history.pushState({page}, "", window.location.href);
   currentPage = page;
@@ -1152,7 +1253,7 @@ function startVocabPractice(retryIds = []){
   $("#vocabIntro").classList.add("hidden");
   $("#vocabResult").classList.add("hidden");
   $("#vocabWorkspace").classList.remove("hidden");
-  $("#vocabQuestionTag").textContent = isRetry ? `REVENGE ROUND · ${level}` : `${level} VOCABULARY`;
+ $("#vocabQuestionTag").textContent = isRetry ? `แก้มือ · ${level}` : `${level}`;
   $("#vocabFinish").textContent = isRetry ? "จบรอบแก้มือและดูคะแนน" : "ส่งคำตอบและดูคะแนน";
   $("#instantRevealToggle").checked = vocabInstantReveal;
   $("#flashModeToggle").checked = vocabFlashMode;
@@ -1178,10 +1279,15 @@ function renderVocabFeedback(question, selected){
   }
   const isCorrect = selected !== null && selected !== 4 && selected === question.answerIndex;
   const isUnknown = selected === null || selected === 4;
-  feedback.className = `vocab-feedback ${isCorrect?"is-correct":isUnknown?"":"is-wrong"}`;
-  const heading = isCorrect ? "ถูกต้อง! +1 คะแนน" : isUnknown ? "ข้อนี้นับเป็นไม่รู้ · 0 คะแนน" : "ยังไม่ถูก · −0.5 คะแนน";
-  const note = isCorrect ? "เยี่ยมมาก รักษาความแม่นยำไว้!" : isUnknown ? "จดจำคำนี้ไว้ แล้วกลับมาเอาคืนในรอบแก้มือ" : "ไม่เป็นไร อ่านคำแปลให้แม่น แล้วกลับมาแก้มือได้";
-  feedback.innerHTML = `<strong>${heading}</strong><span>${note}</span><br><b>เฉลย: ${vocabCorrectMapping(question)}</b>`;
+  feedback.hidden = true;
+
+/* เผื่ออยากเปิดกลับมาใช้ทีหลัง
+feedback.hidden = false;
+feedback.className = `vocab-feedback ${isCorrect?"is-correct":isUnknown?"":"is-wrong"}`;
+const heading = isCorrect ? "ถูกต้อง! +1 คะแนน" : isUnknown ? "ข้อนี้นับเป็นไม่รู้ · 0 คะแนน" : "ยังไม่ถูก · −0.5 คะแนน";
+const note = isCorrect ? "เยี่ยมมาก รักษาความแม่นยำไว้!" : isUnknown ? "จดจำคำนี้ไว้ แล้วกลับมาเอาคืนในรอบแก้มือ" : "ไม่เป็นไร อ่านคำแปลให้แม่น แล้วกลับมาแก้มือได้";
+feedback.innerHTML = `<strong>${heading}</strong><span>${note}</span><br><b>เฉลย: ${vocabCorrectMapping(question)}</b>`;
+*/
 }
 function renderVocabQuestion(){
   if(!vocabQuestions.length) return;
@@ -1288,15 +1394,18 @@ function finishVocabPractice(force){
 function renderVocabResult(attempt){
   const retryIds = getRetryIds(attempt.details);
   const scoreText = Number(attempt.score).toFixed(1);
-  const review = attempt.details.map((item,index)=>{
+  const review = attempt.details.map((item, index) => {
     const statusText = item.status === "correct" ? "ถูกต้อง" : item.status === "wrong" ? "ตอบผิด" : "ไม่รู้";
-    const selectedText = vocabAnswerLabel({options:item.options},item.selected);
+    const selectedText = vocabAnswerLabel({ options: item.options }, item.selected);
     const correctText = item.direction === "en-th" ? item.word.meaningTh : item.word.word;
-    const partOfSpeech = item.word.pos ? ` · ${item.word.pos}${item.word.posThai ? ` / ${item.word.posThai}` : ""}` : "";
-    return `<article class="vocab-review-item ${item.status}"><strong>${index+1}. ${item.promptLabel} ${item.prompt}</strong><p>ผล: ${statusText} · คำตอบของคุณ: ${selectedText}</p><p>เฉลย: ${correctText} <span>(${item.word.word} = ${item.word.meaningTh}${partOfSpeech})</span></p></article>`;
+    return `<article class="vocab-review-item ${item.status}">
+      <strong>${index + 1}. ${item.prompt}</strong>
+      <p>ผล: ${statusText} · คุณตอบ: ${selectedText}</p>
+      <p class="vocab-review-answer">เฉลย: <b>${correctText}</b></p>
+    </article>`;
   }).join("");
   $("#vocabResult").innerHTML = `
-    <section class="vocab-result-score"><span class="eyebrow">PRACTICE COMPLETED · ${attempt.cefrLevel === "all" ? "A1–B2" : attempt.cefrLevel}</span><div class="score-number">${scoreText} / ${attempt.total}</div><h2>คะแนนสุทธิ</h2><p>คิดจากตอบถูก +1 · ตอบผิด −0.5 · ไม่รู้ 0</p>
+    <section class="vocab-result-score"><span class="eyebrow">PRACTICE COMPLETED · ${attempt.cefrLevel === "all" ? "A1–B2" : attempt.cefrLevel}</span><div class="score-number">${scoreText} / ${attempt.total}</div><h2>คะแนนสุทธิ</h2>
       <div class="vocab-result-summary">
         <div class="vocab-result-stat correct"><span>ตอบถูก</span><strong>${attempt.correct}</strong></div>
         <div class="vocab-result-stat wrong"><span>ตอบผิด</span><strong>${attempt.wrong}</strong></div>

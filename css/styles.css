@@ -2120,3 +2120,277 @@ body[data-color-theme="christmas"] .adaptive-dock::after {
 .adaptive-dock .nav-dock-item[data-nav-item="profile"]:has(img:not([hidden])) svg {
   display: none !important;
 }
+
+/* ==========================================================================
+   Focus Mode: ซ่อน Header, Footer (ตัดเครื่องหมาย > ออกเพื่อให้หาเจอทุกชั้น)
+   ========================================================================== */
+body.navigation-practice-active header,
+body.navigation-practice-active .site-header,
+body.navigation-practice-active .app-header,
+body.navigation-practice-active footer,
+body.navigation-practice-active .site-footer,
+body.navigation-practice-active .app-footer {
+  display: none !important;
+}
+
+/* ปรับระยะขอบบนให้พอดีเมื่อซ่อน header ไปแล้ว */
+body.navigation-practice-active main {
+  padding-top: 16px !important;
+}
+/* ==========================================================================
+   Focus Mode: ซ่อน Header, Footer, ชื่อหน้า + ป้ายคลัง & โชว์ Focus Bar
+   ========================================================================== */
+
+/* 1. ซ่อน Header และ Footer */
+body.navigation-practice-active header,
+body.navigation-practice-active .site-header,
+body.navigation-practice-active .app-header,
+body.navigation-practice-active footer,
+body.navigation-practice-active .site-footer,
+body.navigation-practice-active .app-footer {
+  display: none !important;
+}
+
+/* 2. ซ่อน CEFR VOCABULARY LAB, ชื่อโคตรพ่อโคตรแม่คำศัพท์ และป้ายคลัง 2,671 คำ */
+body.navigation-practice-active #page-vocab .section-title,
+body.navigation-practice-active #page-exam .section-title,
+body.navigation-practice-active #vocabHeaderCount,
+body.navigation-practice-active :has(> #vocabHeaderCount) {
+  display: none !important;
+}
+
+/* 3. ปรับระยะขอบบนให้พอดีเมื่อซ่อน header ไปแล้ว */
+body.navigation-practice-active main {
+  padding-top: 16px !important;
+}
+
+/* 4. แถวใหม่: ปุ่ม [← ออก] (ซ้าย) คู่ [โหมดมืด/สว่าง] (ขวา) */
+#practiceFocusBar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+body.navigation-practice-active #practiceFocusBar {
+  display: flex;
+}
+
+/* 5. สไตล์ปุ่มออก */
+.practice-exit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  background: var(--theme-surface-soft, rgba(255, 255, 255, 0.85));
+  color: inherit;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.practice-exit-btn:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+body.dark-theme .practice-exit-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* ==========================================================================
+   Custom Exit Confirm Modal (แทน confirm() ของระบบ)
+   ========================================================================== */
+.custom-confirm-dialog {
+  border: none;
+  border-radius: 22px;
+  padding: 24px 22px 20px;
+  max-width: 380px;
+  width: calc(100% - 32px);
+  background: var(--theme-surface, #ffffff);
+  color: inherit;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+  text-align: center;
+  margin: auto;
+}
+
+.custom-confirm-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.custom-confirm-dialog h3 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.custom-confirm-dialog p {
+  margin: 0 0 20px;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+.custom-confirm-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.custom-confirm-actions button {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.94rem;
+  cursor: pointer;
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.custom-confirm-actions button:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.custom-confirm-dialog .custom-confirm-cancel {
+  background: var(--theme-surface-soft, rgba(128, 128, 128, 0.12));
+  color: inherit;
+}
+
+/* ล็อกสีปุ่ม "ออกจากหน้านี้" ให้คมชัดทุกธีม ทั้งโหมดสว่างและโหมดมืด */
+.custom-confirm-dialog .custom-confirm-ok {
+  background: #dc2626 !important;
+  background-color: #dc2626 !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  opacity: 1 !important;
+}
+
+.custom-confirm-dialog .custom-confirm-ok:hover {
+  background: #b91c1c !important;
+  background-color: #b91c1c !important;
+}
+
+/* โหมดมืด */
+body.dark-theme .custom-confirm-dialog {
+  background: #1e222a;
+  color: #f3f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.dark-theme .custom-confirm-dialog .custom-confirm-cancel {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f3f4f6;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* ==========================================================================
+   ซ่อนแถวล่างสุด (ข้อความ "ข้อที่ยังไม่เลือก..." + ปุ่ม "ส่งคำตอบและดูคะแนน")
+   ========================================================================== */
+#vocabWorkspace :has(> #vocabFinish),
+#vocabFinish {
+  display: none !important;
+}
+/* ==========================================================================
+   หน้าสรุปคะแนน (Vocab Result): คลีน กระชับ ลำดับปุ่มชัด
+   ========================================================================== */
+
+/* ข้อ 1: ซ่อน CEFR VOCABULARY LAB, ชื่อโคตรพ่อฯ และป้ายคลัง 2,671 คำ ในหน้าสรุปคะแนน */
+#page-vocab:has(#vocabResult:not(.hidden)) .section-title {
+  display: none !important;
+}
+
+/* ข้อ 2: จัดลำดับความเด่นของปุ่ม (ให้ปุ่มกูแค้นเด่นสุด ปุ่มอื่นเป็นปุ่มรอง) */
+#vocabResult #vocabRevenge {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.25);
+}
+
+#vocabResult #vocabNewRound,
+#vocabResult #vocabHome {
+  background: transparent !important;
+  color: inherit !important;
+  border: 1px solid rgba(128, 128, 128, 0.3) !important;
+  box-shadow: none !important;
+}
+
+/* ข้อ 3: ลดความสูงกล่องสถิติ 4 ช่อง ให้เป็นแถวเตี้ยๆ กระชับ ไม่ดันเฉลยตกขอบ Dock */
+#vocabResult .vocab-result-summary {
+  gap: 8px !important;
+  margin: 14px 0 !important;
+}
+
+#vocabResult .vocab-result-stat {
+  padding: 10px 8px !important;
+  border-radius: 14px !important;
+}
+
+#vocabResult .vocab-result-stat span {
+  font-size: 0.78rem !important;
+}
+
+#vocabResult .vocab-result-stat strong {
+  font-size: 1.15rem !important;
+  margin-top: 2px !important;
+}
+
+/* ลดช่องว่างในรายการเฉลยรายข้อให้สแกนไวขึ้น */
+#vocabResult .vocab-review-item {
+  padding: 12px 14px !important;
+  margin-bottom: 8px !important;
+}
+
+#vocabResult .vocab-review-item p {
+  margin: 4px 0 0 !important;
+  font-size: 0.92rem;
+}
+/* บังคับแยกเฉลยลงบรรทัดใหม่เสมอ */
+#vocabResult .vocab-review-item p {
+  display: block !important;
+  margin: 4px 0 0 !important;
+}
+
+#vocabResult .vocab-review-answer {
+  margin-top: 2px !important;
+}
+
+#vocabResult .vocab-review-answer::before {
+  content: none !important;
+}
+
+/* ==========================================================================
+   หน้าทำข้อสอบ (มือถือ): จับ "เฉลยเลย" กับ "The Flash" มาอยู่แถวเดียวกัน
+   ========================================================================== */
+@media (max-width: 640px) {
+  .vocab-mode-toggles {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+
+  .vocab-mode-toggles .instant-toggle {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    justify-content: center !important;
+    padding: 8px 10px !important;
+    font-size: 0.85rem !important;
+    white-space: nowrap !important;
+  }
+}
+/* ซ่อนข้อความ "QUESTION 01" ในหน้าทำข้อสอบ */
+#vocabQuestionNumber {
+  display: none !important;
+}
