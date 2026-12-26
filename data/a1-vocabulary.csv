@@ -1,579 +1,901 @@
-﻿ID,English,Thai,Topic
-a1-001,baby,ทารก,People & family
-a1-002,boy,เด็กผู้ชาย,People & family
-a1-003,girl,เด็กผู้หญิง,People & family
-a1-004,man,ผู้ชาย,People & family
-a1-005,woman,ผู้หญิง,People & family
-a1-006,child,เด็ก,People & family
-a1-007,children,เด็กหลายคน,People & family
-a1-008,person,บุคคล,People & family
-a1-009,people,ผู้คน,People & family
-a1-010,friend,เพื่อน,People & family
-a1-011,family,ครอบครัว,People & family
-a1-012,mother,แม่,People & family
-a1-013,father,พ่อ,People & family
-a1-014,mum,แม่,People & family
-a1-015,mom,แม่,People & family
-a1-016,dad,พ่อ,People & family
-a1-017,parent,ผู้ปกครอง,People & family
-a1-018,brother,พี่ชายหรือน้องชาย,People & family
-a1-019,sister,พี่สาวหรือน้องสาว,People & family
-a1-020,son,ลูกชาย,People & family
-a1-021,daughter,ลูกสาว,People & family
-a1-022,husband,สามี,People & family
-a1-023,wife,ภรรยา,People & family
-a1-024,uncle,ลุงหรืออา,People & family
-a1-025,aunt,ป้าหรือน้า,People & family
-a1-026,cousin,ลูกพี่ลูกน้อง,People & family
-a1-027,grandmother,ย่า/ยาย,People & family
-a1-028,grandfather,ปู่/ตา,People & family
-a1-029,grandparent,ปู่ย่าตายาย,People & family
-a1-030,teacher,ครู,People & family
-a1-031,student,นักเรียน,People & family
-a1-032,doctor,แพทย์,People & family
-a1-033,nurse,พยาบาล,People & family
-a1-034,police officer,เจ้าหน้าที่ตำรวจ,People & family
-a1-035,farmer,เกษตรกร,People & family
-a1-036,worker,คนงาน,People & family
-a1-037,waiter,พนักงานเสิร์ฟ,People & family
-a1-038,waitress,พนักงานเสิร์ฟหญิง,People & family
-a1-039,customer,ลูกค้า,People & family
-a1-040,visitor,ผู้มาเยือน,People & family
-a1-041,neighbour,เพื่อนบ้าน,People & family
-a1-042,friendship,มิตรภาพ,People & family
-a1-043,name,ชื่อ,People & family
-a1-044,age,อายุ,People & family
-a1-045,house,บ้าน,Home & objects
-a1-046,home,บ้าน/ที่พักอาศัย,Home & objects
-a1-047,apartment,อพาร์ตเมนต์,Home & objects
-a1-048,flat,แฟลต/ห้องชุด,Home & objects
-a1-049,room,ห้อง,Home & objects
-a1-050,bedroom,ห้องนอน,Home & objects
-a1-051,bathroom,ห้องน้ำ,Home & objects
-a1-052,kitchen,ห้องครัว,Home & objects
-a1-053,living room,ห้องนั่งเล่น,Home & objects
-a1-054,dining room,ห้องรับประทานอาหาร,Home & objects
-a1-055,garden,สวน,Home & objects
-a1-056,door,ประตู,Home & objects
-a1-057,window,หน้าต่าง,Home & objects
-a1-058,wall,ผนัง,Home & objects
-a1-059,floor,พื้น,Home & objects
-a1-060,roof,หลังคา,Home & objects
-a1-061,bed,เตียง,Home & objects
-a1-062,chair,เก้าอี้,Home & objects
-a1-063,table,โต๊ะ,Home & objects
-a1-064,desk,โต๊ะทำงาน,Home & objects
-a1-065,sofa,โซฟา,Home & objects
-a1-066,armchair,เก้าอี้นวม,Home & objects
-a1-067,cupboard,ตู้เก็บของ,Home & objects
-a1-068,wardrobe,ตู้เสื้อผ้า,Home & objects
-a1-069,shelf,ชั้นวางของ,Home & objects
-a1-070,lamp,โคมไฟ,Home & objects
-a1-071,light,ไฟ/แสง,Home & objects
-a1-072,clock,นาฬิกา,Home & objects
-a1-073,mirror,กระจกเงา,Home & objects
-a1-074,picture,รูปภาพ,Home & objects
-a1-075,photo,ภาพถ่าย,Home & objects
-a1-076,telephone,โทรศัพท์,Home & objects
-a1-077,phone,โทรศัพท์,Home & objects
-a1-078,computer,คอมพิวเตอร์,Home & objects
-a1-079,television,โทรทัศน์,Home & objects
-a1-080,TV,ทีวี,Home & objects
-a1-081,radio,วิทยุ,Home & objects
-a1-082,camera,กล้องถ่ายรูป,Home & objects
-a1-083,key,กุญแจ,Home & objects
-a1-084,bag,กระเป๋า,Home & objects
-a1-085,box,กล่อง,Home & objects
-a1-086,bottle,ขวด,Home & objects
-a1-087,cup,ถ้วย,Home & objects
-a1-088,plate,จาน,Home & objects
-a1-089,bowl,ชาม,Home & objects
-a1-090,spoon,ช้อน,Home & objects
-a1-091,fork,ส้อม,Home & objects
-a1-092,knife,มีด,Home & objects
-a1-093,towel,ผ้าเช็ดตัว,Home & objects
-a1-094,soap,สบู่,Home & objects
-a1-095,brush,แปรง,Home & objects
-a1-096,food,อาหาร,Food & drink
-a1-097,drink,เครื่องดื่ม,Food & drink
-a1-098,water,น้ำ,Food & drink
-a1-099,milk,นม,Food & drink
-a1-100,coffee,กาแฟ,Food & drink
-a1-101,tea,ชา,Food & drink
-a1-102,juice,น้ำผลไม้,Food & drink
-a1-103,bread,ขนมปัง,Food & drink
-a1-104,rice,ข้าว,Food & drink
-a1-105,noodles,ก๋วยเตี๋ยว/บะหมี่,Food & drink
-a1-106,pasta,พาสต้า,Food & drink
-a1-107,meat,เนื้อสัตว์,Food & drink
-a1-108,chicken,เนื้อไก่,Food & drink
-a1-109,beef,เนื้อวัว,Food & drink
-a1-110,pork,เนื้อหมู,Food & drink
-a1-111,fish,ปลา,Food & drink
-a1-112,egg,ไข่,Food & drink
-a1-113,cheese,ชีส,Food & drink
-a1-114,butter,เนย,Food & drink
-a1-115,sugar,น้ำตาล,Food & drink
-a1-116,salt,เกลือ,Food & drink
-a1-117,pepper,พริกไทย,Food & drink
-a1-118,fruit,ผลไม้,Food & drink
-a1-119,vegetable,ผัก,Food & drink
-a1-120,apple,แอปเปิล,Food & drink
-a1-121,banana,กล้วย,Food & drink
-a1-122,orange,ส้ม,Food & drink
-a1-123,lemon,มะนาว,Food & drink
-a1-124,mango,มะม่วง,Food & drink
-a1-125,grape,องุ่น,Food & drink
-a1-126,watermelon,แตงโม,Food & drink
-a1-127,strawberry,สตรอว์เบอร์รี,Food & drink
-a1-128,potato,มันฝรั่ง,Food & drink
-a1-129,tomato,มะเขือเทศ,Food & drink
-a1-130,onion,หัวหอม,Food & drink
-a1-131,carrot,แครอท,Food & drink
-a1-132,bean,ถั่ว,Food & drink
-a1-133,pea,ถั่วลันเตา,Food & drink
-a1-134,salad,สลัด,Food & drink
-a1-135,sandwich,แซนด์วิช,Food & drink
-a1-136,pizza,พิซซ่า,Food & drink
-a1-137,burger,เบอร์เกอร์,Food & drink
-a1-138,soup,ซุป,Food & drink
-a1-139,cake,เค้ก,Food & drink
-a1-140,ice cream,ไอศกรีม,Food & drink
-a1-141,chocolate,ช็อกโกแลต,Food & drink
-a1-142,cookie,คุกกี้,Food & drink
-a1-143,biscuit,ขนมปังกรอบ,Food & drink
-a1-144,breakfast,อาหารเช้า,Food & drink
-a1-145,lunch,อาหารกลางวัน,Food & drink
-a1-146,dinner,อาหารเย็น,Food & drink
-a1-147,meal,มื้ออาหาร,Food & drink
-a1-148,restaurant,ร้านอาหาร,Food & drink
-a1-149,menu,เมนูอาหาร,Food & drink
-a1-150,clothes,เสื้อผ้า,Clothes & body
-a1-151,shirt,เสื้อเชิ้ต,Clothes & body
-a1-152,T-shirt,เสื้อยืด,Clothes & body
-a1-153,trousers,กางเกงขายาว,Clothes & body
-a1-154,pants,กางเกงขายาว,Clothes & body
-a1-155,shorts,กางเกงขาสั้น,Clothes & body
-a1-156,jeans,กางเกงยีนส์,Clothes & body
-a1-157,skirt,กระโปรง,Clothes & body
-a1-158,dress,ชุดเดรส,Clothes & body
-a1-159,coat,เสื้อโค้ต,Clothes & body
-a1-160,jacket,เสื้อแจ็กเก็ต,Clothes & body
-a1-161,sweater,เสื้อกันหนาว,Clothes & body
-a1-162,shoes,รองเท้า,Clothes & body
-a1-163,boots,รองเท้าบูต,Clothes & body
-a1-164,socks,ถุงเท้า,Clothes & body
-a1-165,hat,หมวก,Clothes & body
-a1-166,cap,หมวกแก๊ป,Clothes & body
-a1-167,scarf,ผ้าพันคอ,Clothes & body
-a1-168,watch,นาฬิกาข้อมือ,Clothes & body
-a1-169,glasses,แว่นตา,Clothes & body
-a1-170,body,ร่างกาย,Clothes & body
-a1-171,head,ศีรษะ,Clothes & body
-a1-172,face,ใบหน้า,Clothes & body
-a1-173,hair,เส้นผม,Clothes & body
-a1-174,eye,ดวงตา,Clothes & body
-a1-175,ear,หู,Clothes & body
-a1-176,nose,จมูก,Clothes & body
-a1-177,mouth,ปาก,Clothes & body
-a1-178,tooth,ฟัน,Clothes & body
-a1-179,teeth,ฟันหลายซี่,Clothes & body
-a1-180,neck,คอ,Clothes & body
-a1-181,shoulder,ไหล่,Clothes & body
-a1-182,arm,แขน,Clothes & body
-a1-183,hand,มือ,Clothes & body
-a1-184,finger,นิ้วมือ,Clothes & body
-a1-185,leg,ขา,Clothes & body
-a1-186,foot,เท้า,Clothes & body
-a1-187,feet,เท้าหลายข้าง,Clothes & body
-a1-188,knee,เข่า,Clothes & body
-a1-189,back,หลัง,Clothes & body
-a1-190,stomach,ท้อง,Clothes & body
-a1-191,heart,หัวใจ,Clothes & body
-a1-192,animal,สัตว์,Animals & nature
-a1-193,cat,แมว,Animals & nature
-a1-194,dog,สุนัข,Animals & nature
-a1-195,bird,นก,Animals & nature
-a1-196,horse,ม้า,Animals & nature
-a1-197,cow,วัว,Animals & nature
-a1-198,pig,หมู,Animals & nature
-a1-199,sheep,แกะ,Animals & nature
-a1-200,goat,แพะ,Animals & nature
-a1-201,duck,เป็ด,Animals & nature
-a1-202,rabbit,กระต่าย,Animals & nature
-a1-203,mouse,หนู,Animals & nature
-a1-204,monkey,ลิง,Animals & nature
-a1-205,elephant,ช้าง,Animals & nature
-a1-206,lion,สิงโต,Animals & nature
-a1-207,tiger,เสือ,Animals & nature
-a1-208,bear,หมี,Animals & nature
-a1-209,snake,งู,Animals & nature
-a1-210,frog,กบ,Animals & nature
-a1-211,spider,แมงมุม,Animals & nature
-a1-212,bee,ผึ้ง,Animals & nature
-a1-213,butterfly,ผีเสื้อ,Animals & nature
-a1-214,insect,แมลง,Animals & nature
-a1-215,pet,สัตว์เลี้ยง,Animals & nature
-a1-216,zoo,สวนสัตว์,Animals & nature
-a1-217,farm,ฟาร์ม,Animals & nature
-a1-218,flower,ดอกไม้,Animals & nature
-a1-219,tree,ต้นไม้,Animals & nature
-a1-220,plant,พืช,Animals & nature
-a1-221,grass,หญ้า,Animals & nature
-a1-222,leaf,ใบไม้,Animals & nature
-a1-223,forest,ป่า,Animals & nature
-a1-224,river,แม่น้ำ,Animals & nature
-a1-225,sea,ทะเล,Animals & nature
-a1-226,beach,ชายหาด,Animals & nature
-a1-227,mountain,ภูเขา,Animals & nature
-a1-228,island,เกาะ,Animals & nature
-a1-229,lake,ทะเลสาบ,Animals & nature
-a1-230,sun,ดวงอาทิตย์,Animals & nature
-a1-231,moon,ดวงจันทร์,Animals & nature
-a1-232,star,ดาว,Animals & nature
-a1-233,sky,ท้องฟ้า,Animals & nature
-a1-234,cloud,เมฆ,Animals & nature
-a1-235,rain,ฝน,Animals & nature
-a1-236,snow,หิมะ,Animals & nature
-a1-237,wind,ลม,Animals & nature
-a1-238,weather,สภาพอากาศ,Animals & nature
-a1-239,school,โรงเรียน,School & learning
-a1-240,class,ชั้นเรียน,School & learning
-a1-241,classroom,ห้องเรียน,School & learning
-a1-242,lesson,บทเรียน,School & learning
-a1-243,subject,วิชา,School & learning
-a1-244,English,ภาษาอังกฤษ,School & learning
-a1-245,science,วิทยาศาสตร์,School & learning
-a1-246,geography,ภูมิศาสตร์,School & learning
-a1-247,history,ประวัติศาสตร์,School & learning
-a1-248,art,ศิลปะ,School & learning
-a1-249,music,ดนตรี,School & learning
-a1-250,sport,กีฬา,School & learning
-a1-251,book,หนังสือ,School & learning
-a1-252,notebook,สมุดบันทึก,School & learning
-a1-253,page,หน้า (หนังสือ),School & learning
-a1-254,paper,กระดาษ,School & learning
-a1-255,pen,ปากกา,School & learning
-a1-256,pencil,ดินสอ,School & learning
-a1-257,rubber,ยางลบ,School & learning
-a1-258,ruler,ไม้บรรทัด,School & learning
-a1-259,letter,ตัวอักษร/จดหมาย,School & learning
-a1-260,word,คำศัพท์,School & learning
-a1-261,sentence,ประโยค,School & learning
-a1-262,question,คำถาม,School & learning
-a1-263,answer,คำตอบ,School & learning
-a1-264,dictionary,พจนานุกรม,School & learning
-a1-265,exam,การสอบ,School & learning
-a1-266,test,แบบทดสอบ,School & learning
-a1-267,homework,การบ้าน,School & learning
-a1-268,exercise,แบบฝึกหัด,School & learning
-a1-269,example,ตัวอย่าง,School & learning
-a1-270,number,ตัวเลข,School & learning
-a1-271,map,แผนที่,School & learning
-a1-272,place,สถานที่,Places & travel
-a1-273,city,เมือง,Places & travel
-a1-274,town,เมืองเล็ก,Places & travel
-a1-275,village,หมู่บ้าน,Places & travel
-a1-276,country,ประเทศ,Places & travel
-a1-277,street,ถนน,Places & travel
-a1-278,road,ถนน,Places & travel
-a1-279,park,สวนสาธารณะ,Places & travel
-a1-280,shop,ร้านค้า,Places & travel
-a1-281,supermarket,ซูเปอร์มาร์เก็ต,Places & travel
-a1-282,market,ตลาด,Places & travel
-a1-283,bank,ธนาคาร,Places & travel
-a1-284,hospital,โรงพยาบาล,Places & travel
-a1-285,office,สำนักงาน,Places & travel
-a1-286,hotel,โรงแรม,Places & travel
-a1-287,airport,สนามบิน,Places & travel
-a1-288,station,สถานี,Places & travel
-a1-289,bus stop,ป้ายรถโดยสาร,Places & travel
-a1-290,bus,รถโดยสาร,Places & travel
-a1-291,train,รถไฟ,Places & travel
-a1-292,plane,เครื่องบิน,Places & travel
-a1-293,car,รถยนต์,Places & travel
-a1-294,bicycle,จักรยาน,Places & travel
-a1-295,bike,จักรยาน,Places & travel
-a1-296,motorbike,รถจักรยานยนต์,Places & travel
-a1-297,taxi,รถแท็กซี่,Places & travel
-a1-298,boat,เรือ,Places & travel
-a1-299,airplane,เครื่องบิน,Places & travel
-a1-300,ticket,ตั๋ว,Places & travel
-a1-301,passport,หนังสือเดินทาง,Places & travel
-a1-302,suitcase,กระเป๋าเดินทาง,Places & travel
-a1-303,trip,การเดินทาง/ทริป,Places & travel
-a1-304,journey,การเดินทาง,Places & travel
-a1-305,holiday,วันหยุด,Places & travel
-a1-306,vacation,วันหยุดพักผ่อน,Places & travel
-a1-307,cinema,โรงภาพยนตร์,Places & travel
-a1-308,museum,พิพิธภัณฑ์,Places & travel
-a1-309,library,ห้องสมุด,Places & travel
-a1-310,theatre,โรงละคร,Places & travel
-a1-311,pool,สระว่ายน้ำ,Places & travel
-a1-312,gym,โรงยิม,Places & travel
-a1-313,be,เป็น/อยู่/คือ,Everyday verbs
-a1-314,have,มี,Everyday verbs
-a1-315,do,ทำ,Everyday verbs
-a1-316,go,ไป,Everyday verbs
-a1-317,come,มา,Everyday verbs
-a1-318,get,ได้รับ/ไปถึง,Everyday verbs
-a1-319,make,ทำ/สร้าง,Everyday verbs
-a1-320,say,พูด,Everyday verbs
-a1-321,speak,พูด,Everyday verbs
-a1-322,talk,พูดคุย,Everyday verbs
-a1-323,tell,บอก,Everyday verbs
-a1-324,ask,ถาม,Everyday verbs
-a1-325,know,รู้,Everyday verbs
-a1-326,think,คิด,Everyday verbs
-a1-327,understand,เข้าใจ,Everyday verbs
-a1-328,learn,เรียนรู้,Everyday verbs
-a1-329,study,ศึกษา,Everyday verbs
-a1-330,teach,สอน,Everyday verbs
-a1-331,read,อ่าน,Everyday verbs
-a1-332,write,เขียน,Everyday verbs
-a1-333,spell,สะกดคำ,Everyday verbs
-a1-334,listen,ฟัง,Everyday verbs
-a1-335,hear,ได้ยิน,Everyday verbs
-a1-336,see,เห็น,Everyday verbs
-a1-337,look,มอง,Everyday verbs
-a1-338,smile,ยิ้ม,Everyday verbs
-a1-339,laugh,หัวเราะ,Everyday verbs
-a1-340,cry,ร้องไห้,Everyday verbs
-a1-341,like,ชอบ,Everyday verbs
-a1-342,love,รัก,Everyday verbs
-a1-343,want,ต้องการ,Everyday verbs
-a1-344,need,จำเป็นต้อง/ต้องการ,Everyday verbs
-a1-345,use,ใช้,Everyday verbs
-a1-346,work,ทำงาน,Everyday verbs
-a1-347,play,เล่น,Everyday verbs
-a1-348,run,วิ่ง,Everyday verbs
-a1-349,walk,เดิน,Everyday verbs
-a1-350,sit,นั่ง,Everyday verbs
-a1-351,stand,ยืน,Everyday verbs
-a1-352,sleep,นอนหลับ,Everyday verbs
-a1-353,wake,ตื่นนอน,Everyday verbs
-a1-354,eat,กิน,Everyday verbs
-a1-355,cook,ทำอาหาร,Everyday verbs
-a1-356,buy,ซื้อ,Everyday verbs
-a1-357,pay,จ่ายเงิน,Everyday verbs
-a1-358,sell,ขาย,Everyday verbs
-a1-359,give,ให้,Everyday verbs
-a1-360,take,เอา/หยิบ,Everyday verbs
-a1-361,bring,นำมา,Everyday verbs
-a1-362,carry,ถือ/แบก,Everyday verbs
-a1-363,open,เปิด,Everyday verbs
-a1-364,close,ปิด,Everyday verbs
-a1-365,start,เริ่มต้น,Everyday verbs
-a1-366,stop,หยุด,Everyday verbs
-a1-367,finish,เสร็จสิ้น,Everyday verbs
-a1-368,help,ช่วยเหลือ,Everyday verbs
-a1-369,clean,ทำความสะอาด,Everyday verbs
-a1-370,wash,ล้าง/ซัก,Everyday verbs
-a1-371,wear,สวมใส่,Everyday verbs
-a1-372,put,วาง/ใส่,Everyday verbs
-a1-373,find,หา/พบ,Everyday verbs
-a1-374,look for,ค้นหา,Everyday verbs
-a1-375,meet,พบ/พบปะ,Everyday verbs
-a1-376,visit,เยี่ยมเยือน,Everyday verbs
-a1-377,live,อาศัยอยู่,Everyday verbs
-a1-378,stay,พัก/อยู่,Everyday verbs
-a1-379,travel,เดินทาง,Everyday verbs
-a1-380,drive,ขับรถ,Everyday verbs
-a1-381,ride,ขี่,Everyday verbs
-a1-382,swim,ว่ายน้ำ,Everyday verbs
-a1-383,dance,เต้น,Everyday verbs
-a1-384,sing,ร้องเพลง,Everyday verbs
-a1-385,fly,บิน,Everyday verbs
-a1-386,fall,ตก/ล้ม,Everyday verbs
-a1-387,happen,เกิดขึ้น,Everyday verbs
-a1-388,wait,รอ,Everyday verbs
-a1-389,remember,จำได้,Everyday verbs
-a1-390,forget,ลืม,Everyday verbs
-a1-391,choose,เลือก,Everyday verbs
-a1-392,change,เปลี่ยน,Everyday verbs
-a1-393,try,พยายาม/ลอง,Everyday verbs
-a1-394,move,เคลื่อนย้าย,Everyday verbs
-a1-395,turn,เลี้ยว/หมุน,Everyday verbs
-a1-396,follow,ติดตาม,Everyday verbs
-a1-397,good,ดี,Adjectives & feelings
-a1-398,bad,แย่/ไม่ดี,Adjectives & feelings
-a1-399,big,ใหญ่,Adjectives & feelings
-a1-400,small,เล็ก,Adjectives & feelings
-a1-401,large,ใหญ่,Adjectives & feelings
-a1-402,little,เล็กน้อย,Adjectives & feelings
-a1-403,long,ยาว,Adjectives & feelings
-a1-404,short,สั้น/เตี้ย,Adjectives & feelings
-a1-405,tall,สูง,Adjectives & feelings
-a1-406,high,สูง,Adjectives & feelings
-a1-407,low,ต่ำ,Adjectives & feelings
-a1-408,old,เก่า/แก่,Adjectives & feelings
-a1-409,new,ใหม่,Adjectives & feelings
-a1-410,young,อายุน้อย,Adjectives & feelings
-a1-411,beautiful,สวยงาม,Adjectives & feelings
-a1-412,pretty,น่ารัก/สวย,Adjectives & feelings
-a1-413,ugly,น่าเกลียด,Adjectives & feelings
-a1-414,happy,มีความสุข,Adjectives & feelings
-a1-415,sad,เศร้า,Adjectives & feelings
-a1-416,angry,โกรธ,Adjectives & feelings
-a1-417,tired,เหนื่อย,Adjectives & feelings
-a1-418,hungry,หิว,Adjectives & feelings
-a1-419,thirsty,กระหายน้ำ,Adjectives & feelings
-a1-420,sick,ป่วย,Adjectives & feelings
-a1-421,ill,ป่วย,Adjectives & feelings
-a1-422,healthy,สุขภาพดี,Adjectives & feelings
-a1-423,hot,ร้อน,Adjectives & feelings
-a1-424,cold,หนาว/เย็น,Adjectives & feelings
-a1-425,warm,อบอุ่น,Adjectives & feelings
-a1-426,cool,เย็น/เจ๋ง,Adjectives & feelings
-a1-427,fast,เร็ว,Adjectives & feelings
-a1-428,slow,ช้า,Adjectives & feelings
-a1-429,easy,ง่าย,Adjectives & feelings
-a1-430,difficult,ยาก,Adjectives & feelings
-a1-431,hard,ยาก/แข็ง,Adjectives & feelings
-a1-432,interesting,น่าสนใจ,Adjectives & feelings
-a1-433,boring,น่าเบื่อ,Adjectives & feelings
-a1-434,funny,ตลก,Adjectives & feelings
-a1-435,nice,ดี/น่ารัก,Adjectives & feelings
-a1-436,kind,ใจดี,Adjectives & feelings
-a1-437,friendly,เป็นมิตร,Adjectives & feelings
-a1-438,busy,ยุ่ง,Adjectives & feelings
-a1-439,free,ว่าง/ฟรี,Adjectives & feelings
-a1-440,expensive,แพง,Adjectives & feelings
-a1-441,cheap,ราคาถูก,Adjectives & feelings
-a1-442,rich,ร่ำรวย,Adjectives & feelings
-a1-443,poor,ยากจน,Adjectives & feelings
-a1-444,strong,แข็งแรง,Adjectives & feelings
-a1-445,weak,อ่อนแอ,Adjectives & feelings
-a1-446,dirty,สกปรก,Adjectives & feelings
-a1-447,right,ถูกต้อง/ขวา,Adjectives & feelings
-a1-448,wrong,ผิด,Adjectives & feelings
-a1-449,correct,ถูกต้อง,Adjectives & feelings
-a1-450,ready,พร้อม,Adjectives & feelings
-a1-451,important,สำคัญ,Adjectives & feelings
-a1-452,possible,เป็นไปได้,Adjectives & feelings
-a1-453,sure,แน่ใจ,Adjectives & feelings
-a1-454,famous,มีชื่อเสียง,Adjectives & feelings
-a1-455,popular,เป็นที่นิยม,Adjectives & feelings
-a1-456,special,พิเศษ,Adjectives & feelings
-a1-457,same,เหมือนกัน,Adjectives & feelings
-a1-458,different,แตกต่าง,Adjectives & feelings
-a1-459,full,เต็ม,Adjectives & feelings
-a1-460,empty,ว่างเปล่า,Adjectives & feelings
-a1-461,closed,ปิด,Adjectives & feelings
-a1-462,true,จริง,Adjectives & feelings
-a1-463,false,เท็จ,Adjectives & feelings
-a1-464,time,เวลา,"Time, numbers & colours"
-a1-465,day,วัน,"Time, numbers & colours"
-a1-466,week,สัปดาห์,"Time, numbers & colours"
-a1-467,month,เดือน,"Time, numbers & colours"
-a1-468,year,ปี,"Time, numbers & colours"
-a1-469,morning,ตอนเช้า,"Time, numbers & colours"
-a1-470,afternoon,ตอนบ่าย,"Time, numbers & colours"
-a1-471,evening,ตอนเย็น,"Time, numbers & colours"
-a1-472,night,กลางคืน,"Time, numbers & colours"
-a1-473,today,วันนี้,"Time, numbers & colours"
-a1-474,tomorrow,พรุ่งนี้,"Time, numbers & colours"
-a1-475,yesterday,เมื่อวาน,"Time, numbers & colours"
-a1-476,weekend,วันสุดสัปดาห์,"Time, numbers & colours"
-a1-477,Monday,วันจันทร์,"Time, numbers & colours"
-a1-478,Tuesday,วันอังคาร,"Time, numbers & colours"
-a1-479,Wednesday,วันพุธ,"Time, numbers & colours"
-a1-480,Thursday,วันพฤหัสบดี,"Time, numbers & colours"
-a1-481,Friday,วันศุกร์,"Time, numbers & colours"
-a1-482,Saturday,วันเสาร์,"Time, numbers & colours"
-a1-483,Sunday,วันอาทิตย์,"Time, numbers & colours"
-a1-484,January,มกราคม,"Time, numbers & colours"
-a1-485,February,กุมภาพันธ์,"Time, numbers & colours"
-a1-486,March,มีนาคม,"Time, numbers & colours"
-a1-487,April,เมษายน,"Time, numbers & colours"
-a1-488,May,พฤษภาคม,"Time, numbers & colours"
-a1-489,June,มิถุนายน,"Time, numbers & colours"
-a1-490,July,กรกฎาคม,"Time, numbers & colours"
-a1-491,August,สิงหาคม,"Time, numbers & colours"
-a1-492,September,กันยายน,"Time, numbers & colours"
-a1-493,October,ตุลาคม,"Time, numbers & colours"
-a1-494,November,พฤศจิกายน,"Time, numbers & colours"
-a1-495,December,ธันวาคม,"Time, numbers & colours"
-a1-496,hour,ชั่วโมง,"Time, numbers & colours"
-a1-497,minute,นาที,"Time, numbers & colours"
-a1-498,second,วินาที,"Time, numbers & colours"
-a1-499,first,ที่หนึ่ง/แรก,"Time, numbers & colours"
-a1-500,third,ที่สาม,"Time, numbers & colours"
-a1-501,last,สุดท้าย,"Time, numbers & colours"
-a1-502,next,ถัดไป,"Time, numbers & colours"
-a1-503,one,หนึ่ง,"Time, numbers & colours"
-a1-504,two,สอง,"Time, numbers & colours"
-a1-505,three,สาม,"Time, numbers & colours"
-a1-506,four,สี่,"Time, numbers & colours"
-a1-507,five,ห้า,"Time, numbers & colours"
-a1-508,six,หก,"Time, numbers & colours"
-a1-509,seven,เจ็ด,"Time, numbers & colours"
-a1-510,eight,แปด,"Time, numbers & colours"
-a1-511,nine,เก้า,"Time, numbers & colours"
-a1-512,ten,สิบ,"Time, numbers & colours"
-a1-513,eleven,สิบเอ็ด,"Time, numbers & colours"
-a1-514,twelve,สิบสอง,"Time, numbers & colours"
-a1-515,twenty,ยี่สิบ,"Time, numbers & colours"
-a1-516,thirty,สามสิบ,"Time, numbers & colours"
-a1-517,forty,สี่สิบ,"Time, numbers & colours"
-a1-518,fifty,ห้าสิบ,"Time, numbers & colours"
-a1-519,hundred,หนึ่งร้อย,"Time, numbers & colours"
-a1-520,thousand,หนึ่งพัน,"Time, numbers & colours"
-a1-521,colour,สี,"Time, numbers & colours"
-a1-522,red,สีแดง,"Time, numbers & colours"
-a1-523,blue,สีน้ำเงิน,"Time, numbers & colours"
-a1-524,green,สีเขียว,"Time, numbers & colours"
-a1-525,yellow,สีเหลือง,"Time, numbers & colours"
-a1-526,black,สีดำ,"Time, numbers & colours"
-a1-527,white,สีขาว,"Time, numbers & colours"
-a1-528,brown,สีน้ำตาล,"Time, numbers & colours"
-a1-529,pink,สีชมพู,"Time, numbers & colours"
-a1-530,purple,สีม่วง,"Time, numbers & colours"
-a1-531,grey,สีเทา,"Time, numbers & colours"
-a1-532,hello,สวัสดี,Common words & expressions
-a1-533,hi,สวัสดี,Common words & expressions
-a1-534,goodbye,ลาก่อน,Common words & expressions
-a1-535,bye,ลาก่อน,Common words & expressions
-a1-536,please,กรุณา/โปรด,Common words & expressions
-a1-537,thank you,ขอบคุณ,Common words & expressions
-a1-538,thanks,ขอบคุณ,Common words & expressions
-a1-539,sorry,ขอโทษ,Common words & expressions
-a1-540,welcome,ยินดีต้อนรับ,Common words & expressions
-a1-541,yes,ใช่,Common words & expressions
-a1-542,no,ไม่,Common words & expressions
-a1-543,okay,ตกลง/โอเค,Common words & expressions
-a1-544,maybe,อาจจะ,Common words & expressions
-a1-545,always,เสมอ,Common words & expressions
-a1-546,usually,โดยปกติ,Common words & expressions
-a1-547,often,บ่อยครั้ง,Common words & expressions
-a1-548,sometimes,บางครั้ง,Common words & expressions
-a1-549,never,ไม่เคย,Common words & expressions
-a1-550,very,มาก,Common words & expressions
-a1-551,really,จริง ๆ,Common words & expressions
-a1-552,again,อีกครั้ง,Common words & expressions
-a1-553,here,ที่นี่,Common words & expressions
-a1-554,there,ที่นั่น,Common words & expressions
-a1-555,now,ตอนนี้,Common words & expressions
-a1-556,soon,เร็ว ๆ นี้,Common words & expressions
-a1-557,late,สาย/ช้า,Common words & expressions
-a1-558,early,เร็ว/แต่เช้า,Common words & expressions
-a1-559,near,ใกล้,Common words & expressions
-a1-560,far,ไกล,Common words & expressions
-a1-561,inside,ข้างใน,Common words & expressions
-a1-562,outside,ข้างนอก,Common words & expressions
-a1-563,under,ใต้,Common words & expressions
-a1-564,above,เหนือ,Common words & expressions
-a1-565,behind,ข้างหลัง,Common words & expressions
-a1-566,between,ระหว่าง,Common words & expressions
-a1-567,next to,ถัดจาก,Common words & expressions
-a1-568,in front of,ข้างหน้า,Common words & expressions
-a1-569,with,กับ,Common words & expressions
-a1-570,without,โดยไม่มี,Common words & expressions
-a1-571,and,และ,Common words & expressions
-a1-572,but,แต่,Common words & expressions
-a1-573,because,เพราะว่า,Common words & expressions
-a1-574,or,หรือ,Common words & expressions
-a1-575,before,ก่อน,Common words & expressions
-a1-576,after,หลังจาก,Common words & expressions
-a1-577,about,เกี่ยวกับ,Common words & expressions
-a1-578,around,รอบ ๆ,Common words & expressions
+﻿ID,English,POS,POS_TH,Meaning_TH,CEFR,Category
+a1-001,"a, an",article,คำนำหน้านาม,คำนำหน้าคำนามนับได้เอกพจน์,A1,General & Function Words
+a1-002,about,preposition; adverb,คำบุพบท; คำกริยาวิเศษณ์,เกี่ยวกับ,A1,General & Function Words
+a1-003,above,preposition; adverb,คำบุพบท; คำกริยาวิเศษณ์,"เหนือ, สูงกว่า",A1,General & Function Words
+a1-004,across,preposition; adverb,คำบุพบท; คำกริยาวิเศษณ์,ข้ามจากด้านหนึ่งไปอีกด้าน,A1,General & Function Words
+a1-005,action,noun,คำนาม,การกระทำ,A1,Actions & Processes
+a1-006,activity,noun,คำนาม,กิจกรรม,A1,Sports & Leisure
+a1-007,actor,noun,คำนาม,นักแสดง,A1,"Arts, Culture & Media"
+a1-008,actress,noun,คำนาม,นักแสดงหญิง,A1,"Arts, Culture & Media"
+a1-009,add,verb,คำกริยา,เพิ่ม,A1,Actions & Processes
+a1-010,address,noun,คำนาม,ที่อยู่; คำกล่าวหรือคำปราศรัย,A1,Communication & Language
+a1-011,adult,noun,คำนาม,ผู้ใหญ่,A1,People & Relationships
+a1-012,advice,noun,คำนาม,คำแนะนำ,A1,Communication & Language
+a1-013,afraid,adjective,คำคุณศัพท์,กลัว; เกรงว่า (ใช้เกริ่นข่าวที่ผู้ฟังอาจผิดหวัง),A1,Personality & Emotions
+a1-014,after,preposition,คำบุพบท,"หลัง, ภายหลัง; หลังจากที่; หลังจากนั้น",A1,General & Function Words
+a1-015,afternoon,noun,คำนาม,ตอนบ่าย,A1,"Time, Numbers & Measurement"
+a1-016,again,adverb,คำกริยาวิเศษณ์,อีกครั้ง,A1,General & Function Words
+a1-017,age,noun,คำนาม,อายุ; วัย; ยุค,A1,"Time, Numbers & Measurement"
+a1-018,ago,adverb,คำกริยาวิเศษณ์,"ที่แล้ว, ก่อนหน้านี้",A1,"Time, Numbers & Measurement"
+a1-019,agree,verb,คำกริยา,"เห็นด้วย, มีความเห็นตรงกัน; ตกลงว่าจะทำสิ่งใด",A1,Communication & Language
+a1-020,air,noun,คำนาม,อากาศ,A1,Nature & Environment
+a1-021,airport,noun,คำนาม,สนามบิน,A1,Travel & Transport
+a1-022,all,determiner; pronoun,คำกำหนดนาม; คำสรรพนาม,"ทุก, ทั้งหมด (หน้าคำนาม); ทั้งหมด, ทุกสิ่ง; โดยสิ้นเชิง, หมด",A1,General & Function Words
+a1-023,also,adverb,คำกริยาวิเศษณ์,"ด้วย, เช่นกัน",A1,General & Function Words
+a1-024,always,adverb,คำกริยาวิเศษณ์,"เสมอ, ทุกครั้ง",A1,General & Function Words
+a1-025,amazing,adjective,คำคุณศัพท์,"น่าทึ่ง, ยอดเยี่ยม",A1,Ideas & Abstract Concepts
+a1-026,and,conjunction,คำสันธาน,และ,A1,General & Function Words
+a1-027,angry,adjective,คำคุณศัพท์,โกรธ,A1,Personality & Emotions
+a1-028,animal,noun,คำนาม,สัตว์,A1,Animals & Plants
+a1-029,another,determiner; pronoun,คำกำหนดนาม; คำสรรพนาม,อีกหนึ่ง,A1,General & Function Words
+a1-030,answer,noun; verb,คำนาม; คำกริยา,คำตอบ,A1,Communication & Language
+a1-031,any,determiner; pronoun,คำกำหนดนาม; คำสรรพนาม,บ้าง หรือสักข้อ; ขึ้นเลย,A1,General & Function Words
+a1-032,anyone,pronoun,คำสรรพนาม,ใครก็ได้,A1,General & Function Words
+a1-033,anything,pronoun,คำสรรพนาม,อะไรก็ได้,A1,General & Function Words
+a1-034,apartment,noun,คำนาม,อพาร์ทเมนต์,A1,Home & Daily Life
+a1-035,apple,noun,คำนาม,แอปเปิ้ล,A1,Food & Drink
+a1-036,April,noun,คำนาม,เมษายน,A1,"Time, Numbers & Measurement"
+a1-037,area,noun,คำนาม,พื้นที่,A1,Places & Geography
+a1-038,arm,noun,คำนาม,แขน,A1,Body & Health
+a1-039,around,preposition; adverb,คำบุพบท; คำกริยาวิเศษณ์,รอบ,A1,General & Function Words
+a1-040,arrive,verb,คำกริยา,มาถึง,A1,Travel & Transport
+a1-041,art,noun,คำนาม,ศิลปะ,A1,"Arts, Culture & Media"
+a1-042,article,noun,คำนาม,บทความ,A1,Communication & Language
+a1-043,artist,noun,คำนาม,ศิลปิน,A1,"Arts, Culture & Media"
+a1-044,as,preposition,คำบุพบท,"ในฐานะ, เป็น; เนื่องจาก",A1,General & Function Words
+a1-045,ask,verb,คำกริยา,ถาม,A1,Communication & Language
+a1-046,at,preposition,คำบุพบท,ที่,A1,General & Function Words
+a1-047,August,noun,คำนาม,สิงหาคม,A1,"Time, Numbers & Measurement"
+a1-048,aunt,noun,คำนาม,ป้า,A1,People & Relationships
+a1-049,away,adverb,คำกริยาวิเศษณ์,ห่างออกไป,A1,General & Function Words
+a1-050,awesome,adjective,คำคุณศัพท์,เจ๋งมาก,A1,Ideas & Abstract Concepts
+a1-051,baby,noun,คำนาม,ที่รัก,A1,People & Relationships
+a1-052,back,noun; adverb,คำนาม; คำกริยาวิเศษณ์,หลัง; ด้านหลัง; สนับสนุน,A1,Body & Health
+a1-053,bad,adjective,คำคุณศัพท์,ไม่ดี,A1,Ideas & Abstract Concepts
+a1-054,bag,noun,คำนาม,กระเป๋า,A1,Home & Daily Life
+a1-055,ball,noun,คำนาม,ลูกบอล,A1,Sports & Leisure
+a1-056,banana,noun,คำนาม,กล้วย,A1,Food & Drink
+a1-057,band,noun,คำนาม,วงดนตรี,A1,"Arts, Culture & Media"
+a1-058,bank,noun,คำนาม,ธนาคาร,A1,Business & Finance
+a1-059,bar,noun,คำนาม,บาร์,A1,Food & Drink
+a1-060,baseball,noun,คำนาม,เบสบอล,A1,Sports & Leisure
+a1-061,basketball,noun,คำนาม,บาสเก็ตบอล,A1,Sports & Leisure
+a1-062,bath,noun,คำนาม,อาบน้ำ,A1,Home & Daily Life
+a1-063,bathroom,noun,คำนาม,ห้องน้ำ,A1,Home & Daily Life
+a1-064,be,verb; auxiliary verb,คำกริยา; กริยาช่วย,เป็น,A1,General & Function Words
+a1-065,beach,noun,คำนาม,ชายหาด,A1,Places & Geography
+a1-066,beautiful,adjective,คำคุณศัพท์,สวยงาม,A1,Ideas & Abstract Concepts
+a1-067,because,conjunction,คำสันธาน,เพราะว่า,A1,General & Function Words
+a1-068,become,verb,คำกริยา,กลายเป็น,A1,Actions & Processes
+a1-069,bed,noun,คำนาม,เตียง,A1,Home & Daily Life
+a1-070,bedroom,noun,คำนาม,ห้องนอน,A1,Home & Daily Life
+a1-071,beer,noun,คำนาม,เบียร์,A1,Food & Drink
+a1-072,before,preposition,คำบุพบท,ก่อน; มาก่อน,A1,General & Function Words
+a1-073,begin,verb,คำกริยา,เริ่มต้น,A1,Actions & Processes
+a1-074,beginning,noun,คำนาม,การเริ่มต้น,A1,Actions & Processes
+a1-075,behind,preposition; adverb,คำบุพบท; คำกริยาวิเศษณ์,ข้างหลัง,A1,General & Function Words
+a1-076,believe,verb,คำกริยา,เชื่อ,A1,Ideas & Abstract Concepts
+a1-077,below,adverb; preposition,คำกริยาวิเศษณ์; คำบุพบท,ใต้,A1,General & Function Words
+a1-078,best,adjective,คำคุณศัพท์,ดีที่สุด; ความสามารถอย่างเต็มที่,A1,Ideas & Abstract Concepts
+a1-079,better,adjective,คำคุณศัพท์,ดีขึ้น; สิ่งที่ดีขึ้น,A1,Ideas & Abstract Concepts
+a1-080,between,preposition,คำบุพบท,ระหว่าง,A1,General & Function Words
+a1-081,bicycle,noun,คำนาม,จักรยาน,A1,Travel & Transport
+a1-082,big,adjective,คำคุณศัพท์,ใหญ่,A1,"Time, Numbers & Measurement"
+a1-083,bike,noun,คำนาม,จักรยาน,A1,Travel & Transport
+a1-084,bill,noun,คำนาม,ใบเรียกเก็บเงิน,A1,Business & Finance
+a1-085,bird,noun,คำนาม,นก,A1,Animals & Plants
+a1-086,birthday,noun,คำนาม,วันเกิด,A1,"Time, Numbers & Measurement"
+a1-087,black,adjective; noun,คำคุณศัพท์; คำนาม,ที่มีสีดำ,A1,Ideas & Abstract Concepts
+a1-088,blog,noun,คำนาม,บล็อก,A1,"Arts, Culture & Media"
+a1-089,blond,adjective,คำคุณศัพท์,สีบลอนด์,A1,Ideas & Abstract Concepts
+a1-090,blue,adjective; noun,คำคุณศัพท์; คำนาม,ที่มีสีฟ้าหรือสีน้ำเงิน,A1,Ideas & Abstract Concepts
+a1-091,boat,noun,คำนาม,เรือ,A1,Travel & Transport
+a1-092,body,noun,คำนาม,ร่างกาย,A1,Body & Health
+a1-093,book,noun,คำนาม,หนังสือ,A1,Education & Learning
+a1-094,boot,noun,คำนาม,บูต,A1,Home & Daily Life
+a1-095,bored,adjective,คำคุณศัพท์,เบื่อ,A1,Personality & Emotions
+a1-096,boring,adjective,คำคุณศัพท์,น่าเบื่อ,A1,Personality & Emotions
+a1-097,born,verb,คำกริยา,เกิด,A1,People & Relationships
+a1-098,both,determiner; pronoun,คำกำหนดนาม; คำสรรพนาม,ทั้งสอง,A1,General & Function Words
+a1-099,bottle,noun,คำนาม,ขวด,A1,Home & Daily Life
+a1-100,box,noun,คำนาม,กล่อง,A1,Home & Daily Life
+a1-101,boy,noun,คำนาม,เด็กชาย,A1,People & Relationships
+a1-102,boyfriend,noun,คำนาม,แฟน,A1,People & Relationships
+a1-103,bread,noun,คำนาม,ขนมปัง,A1,Food & Drink
+a1-104,break,verb; noun,คำกริยา; คำนาม,ทำให้แตกหรือหัก,A1,Actions & Processes
+a1-105,breakfast,noun,คำนาม,อาหารเช้า,A1,Food & Drink
+a1-106,bring,verb,คำกริยา,นำ,A1,Actions & Processes
+a1-107,brother,noun,คำนาม,พี่ชาย,A1,People & Relationships
+a1-108,brown,adjective; noun,คำคุณศัพท์; คำนาม,ที่มีสีน้ำตาล,A1,Ideas & Abstract Concepts
+a1-109,build,verb,คำกริยา,สร้าง,A1,Actions & Processes
+a1-110,building,noun,คำนาม,อาคาร,A1,Places & Geography
+a1-111,bus,noun,คำนาม,รถประจำทาง,A1,Travel & Transport
+a1-112,business,noun,คำนาม,ธุรกิจ,A1,Business & Finance
+a1-113,busy,adjective,คำคุณศัพท์,ไม่ว่าง,A1,Ideas & Abstract Concepts
+a1-114,but,conjunction,คำสันธาน,แต่,A1,General & Function Words
+a1-115,butter,noun,คำนาม,เนย,A1,Food & Drink
+a1-116,buy,verb,คำกริยา,ซื้อ,A1,Business & Finance
+a1-117,by,preposition,คำบุพบท,โดย,A1,General & Function Words
+a1-118,bye,interjection,คำอุทาน,ลาก่อน,A1,General & Function Words
+a1-119,cafe,noun,คำนาม,คาเฟ่,A1,Food & Drink
+a1-120,cake,noun,คำนาม,เค้ก,A1,Food & Drink
+a1-121,call,verb; noun,คำกริยา; คำนาม,โทรหา; สายโทรศัพท์,A1,Communication & Language
+a1-122,camera,noun,คำนาม,กล้อง,A1,Science & Technology
+a1-123,can,modal verb; verb,กริยาช่วยแสดงทัศนภาวะ; คำกริยา,สามารถ,A1,General & Function Words
+a1-124,cannot,verb,คำกริยา,ไม่สามารถ,A1,General & Function Words
+a1-125,capital,noun; adjective,คำนาม; คำคุณศัพท์,เงินทุน,A1,Business & Finance
+a1-126,car,noun,คำนาม,รถยนต์,A1,Travel & Transport
+a1-127,card,noun,คำนาม,การ์ด,A1,Home & Daily Life
+a1-128,career,noun,คำนาม,อาชีพ; เส้นทางอาชีพ,A1,Work & Careers
+a1-129,carrot,noun,คำนาม,แครอท,A1,Food & Drink
+a1-130,carry,verb,คำกริยา,ถือ; ขนส่ง,A1,Actions & Processes
+a1-131,cat,noun,คำนาม,แมว,A1,Animals & Plants
+a1-132,CD,noun,คำนาม,ซีดี,A1,"Arts, Culture & Media"
+a1-133,cent,noun,คำนาม,ร้อยละ,A1,"Time, Numbers & Measurement"
+a1-134,center,noun,คำนาม,ใจกลาง,A1,Places & Geography
+a1-135,chair,noun,คำนาม,เก้าอี้,A1,Home & Daily Life
+a1-136,change,verb; noun,คำกริยา; คำนาม,"เปลี่ยน, เปลี่ยนแปลง; เงินทอน",A1,Actions & Processes
+a1-137,chart,noun,คำนาม,แผนภูมิ,A1,Science & Technology
+a1-138,cheap,adjective,คำคุณศัพท์,ราคาถูก,A1,Business & Finance
+a1-139,check,verb,คำกริยา,ตรวจสอบ,A1,Actions & Processes
+a1-140,cheese,noun,คำนาม,ชีส,A1,Food & Drink
+a1-141,chicken,noun,คำนาม,ไก่,A1,Animals & Plants
+a1-142,child,noun,คำนาม,เด็ก,A1,People & Relationships
+a1-143,chocolate,noun,คำนาม,ช็อคโกแลต,A1,Food & Drink
+a1-144,choose,verb,คำกริยา,เลือก,A1,Actions & Processes
+a1-145,city,noun,คำนาม,เมือง,A1,Places & Geography
+a1-146,class,noun,คำนาม,ชั้นเรียน,A1,Education & Learning
+a1-147,classroom,noun,คำนาม,ห้องเรียน,A1,Education & Learning
+a1-148,clean,adjective; verb,คำคุณศัพท์; คำกริยา,ทำความสะอาด,A1,Actions & Processes
+a1-149,climb,verb,คำกริยา,ปีน,A1,Actions & Processes
+a1-150,clock,noun,คำนาม,นาฬิกา,A1,Home & Daily Life
+a1-151,close,verb,คำกริยา,ปิด,A1,Actions & Processes
+a1-152,clothes,noun,คำนาม,เสื้อผ้า,A1,Home & Daily Life
+a1-153,club,noun,คำนาม,สโมสร,A1,Sports & Leisure
+a1-154,coat,noun,คำนาม,เสื้อคลุม,A1,Home & Daily Life
+a1-155,coffee,noun,คำนาม,กาแฟ,A1,Food & Drink
+a1-156,cold,adjective; noun,คำคุณศัพท์; คำนาม,หนาว,A1,Body & Health
+a1-157,college,noun,คำนาม,วิทยาลัย,A1,Education & Learning
+a1-158,color,noun,คำนาม,สี,A1,Ideas & Abstract Concepts
+a1-159,come,verb,คำกริยา,มา,A1,Actions & Processes
+a1-160,common,adjective,คำคุณศัพท์,ทั่วไป,A1,Ideas & Abstract Concepts
+a1-161,company,noun,คำนาม,บริษัท,A1,Business & Finance
+a1-162,compare,verb,คำกริยา,"เปรียบเทียบ, เทียบเคียง",A1,Actions & Processes
+a1-163,complete,adjective; verb,คำคุณศัพท์; คำกริยา,กรอกให้เสร็จ,A1,Actions & Processes
+a1-164,computer,noun,คำนาม,คอมพิวเตอร์,A1,Science & Technology
+a1-165,concert,noun,คำนาม,คอนเสิร์ต,A1,"Arts, Culture & Media"
+a1-166,conversation,noun,คำนาม,บทสนทนา,A1,Communication & Language
+a1-167,cook,verb,คำกริยา,ทำอาหาร,A1,Food & Drink
+a1-168,cooking,noun,คำนาม,การทำอาหาร,A1,Food & Drink
+a1-169,cool,adjective,คำคุณศัพท์,เย็นลง,A1,Nature & Environment
+a1-170,correct,adjective; verb,คำคุณศัพท์; คำกริยา,แก้ไขให้ถูก,A1,Actions & Processes
+a1-171,cost,noun; verb,คำนาม; คำกริยา,มีราคา,A1,Business & Finance
+a1-172,could,modal verb; verb,กริยาช่วยแสดงทัศนภาวะ; คำกริยา,ได้,A1,General & Function Words
+a1-173,country,noun,คำนาม,ประเทศ,A1,Places & Geography
+a1-174,course,noun,คำนาม,แน่นอน,A1,General & Function Words
+a1-175,cousin,noun,คำนาม,ลูกพี่ลูกน้อง,A1,People & Relationships
+a1-176,cow,noun,คำนาม,วัว,A1,Animals & Plants
+a1-177,cream,noun,คำนาม,ครีม,A1,Food & Drink
+a1-178,create,verb,คำกริยา,สร้าง,A1,Actions & Processes
+a1-179,culture,noun,คำนาม,วัฒนธรรม,A1,"Arts, Culture & Media"
+a1-180,cup,noun,คำนาม,ถ้วย,A1,Home & Daily Life
+a1-181,customer,noun,คำนาม,ลูกค้า,A1,Business & Finance
+a1-182,cut,verb,คำกริยา,ตัด,A1,Actions & Processes
+a1-183,dad,noun,คำนาม,พ่อ,A1,People & Relationships
+a1-184,dance,noun; verb,คำนาม; คำกริยา,เต้นรำ,A1,"Arts, Culture & Media"
+a1-185,dancer,noun,คำนาม,นักเต้น,A1,"Arts, Culture & Media"
+a1-186,dancing,noun,คำนาม,การเต้นรำ,A1,"Arts, Culture & Media"
+a1-187,dangerous,adjective,คำคุณศัพท์,"ที่อันตราย, ไม่ปลอดภัย",A1,Ideas & Abstract Concepts
+a1-188,dark,adjective,คำคุณศัพท์,มืด,A1,Nature & Environment
+a1-189,date,noun,คำนาม,วันที่,A1,"Time, Numbers & Measurement"
+a1-190,daughter,noun,คำนาม,ลูกสาว,A1,People & Relationships
+a1-191,day,noun,คำนาม,วัน,A1,"Time, Numbers & Measurement"
+a1-192,dear,adjective,คำคุณศัพท์,"ที่รัก, ราคาแพง",A1,People & Relationships
+a1-193,December,noun,คำนาม,ธันวาคม,A1,"Time, Numbers & Measurement"
+a1-194,decide,verb,คำกริยา,ตัดสินใจ,A1,Actions & Processes
+a1-195,delicious,adjective,คำคุณศัพท์,อรอย,A1,Food & Drink
+a1-196,describe,verb,คำกริยา,บรรยาย,A1,Communication & Language
+a1-197,description,noun,คำนาม,คำอธิบาย,A1,Communication & Language
+a1-198,design,noun; verb,คำนาม; คำกริยา,ออกแบบ,A1,"Arts, Culture & Media"
+a1-199,desk,noun,คำนาม,โต๊ะทำงาน,A1,Home & Daily Life
+a1-200,detail,noun,คำนาม,รายละเอียด,A1,Ideas & Abstract Concepts
+a1-201,dialogue,noun,คำนาม,บทสนทนา,A1,Communication & Language
+a1-202,dictionary,noun,คำนาม,พจนานุกรม,A1,Communication & Language
+a1-203,die,verb,คำกริยา,ตาย,A1,Body & Health
+a1-204,diet,noun,คำนาม,อาหาร,A1,Food & Drink
+a1-205,difference,noun,คำนาม,ความแตกต่าง,A1,Ideas & Abstract Concepts
+a1-206,different,adjective,คำคุณศัพท์,แตกต่าง,A1,Ideas & Abstract Concepts
+a1-207,difficult,adjective,คำคุณศัพท์,ยาก,A1,Ideas & Abstract Concepts
+a1-208,dinner,noun,คำนาม,อาหารเย็น,A1,Food & Drink
+a1-209,dirty,adjective,คำคุณศัพท์,สกปรก,A1,Home & Daily Life
+a1-210,discuss,verb,คำกริยา,อภิปราย/คุย,A1,Communication & Language
+a1-211,dish,noun,คำนาม,จาน,A1,Food & Drink
+a1-212,do,verb; auxiliary verb,คำกริยา; กริยาช่วย,ทำ,A1,Actions & Processes
+a1-213,doctor,noun,คำนาม,คุณหมอ,A1,Body & Health
+a1-214,dog,noun,คำนาม,สุนัข,A1,Animals & Plants
+a1-215,dollar,noun,คำนาม,ดอลลาร์,A1,Business & Finance
+a1-216,door,noun,คำนาม,ประตู,A1,Home & Daily Life
+a1-217,down,adverb; preposition,คำกริยาวิเศษณ์; คำบุพบท,ลงไปตาม,A1,General & Function Words
+a1-218,downstairs,adverb,คำกริยาวิเศษณ์,อยู่ชั้นล่าง,A1,Places & Geography
+a1-219,draw,verb,คำกริยา,วาด,A1,"Arts, Culture & Media"
+a1-220,dress,noun; verb,คำนาม; คำกริยา,ชุดกระโปรง,A1,Home & Daily Life
+a1-221,drink,noun; verb,คำนาม; คำกริยา,เครื่องดื่ม,A1,Food & Drink
+a1-222,drive,verb,คำกริยา,ขับรถ,A1,Travel & Transport
+a1-223,driver,noun,คำนาม,คนขับ,A1,Travel & Transport
+a1-224,during,preposition,คำบุพบท,ระหว่าง,A1,General & Function Words
+a1-225,DVD,noun,คำนาม,ดีวีดี,A1,"Arts, Culture & Media"
+a1-226,each,determiner; pronoun; adverb,คำกำหนดนาม; คำสรรพนาม; คำกริยาวิเศษณ์,แต่ละคน,A1,General & Function Words
+a1-227,ear,noun,คำนาม,หู,A1,Body & Health
+a1-228,early,adjective; adverb,คำคุณศัพท์; คำกริยาวิเศษณ์,ก่อนเวลา,A1,"Time, Numbers & Measurement"
+a1-229,east,noun; adjective; adverb,คำนาม; คำคุณศัพท์; คำกริยาวิเศษณ์,ทิศตะวันออก; ไปทางตะวันออก,A1,Places & Geography
+a1-230,easy,adjective,คำคุณศัพท์,ง่าย,A1,Ideas & Abstract Concepts
+a1-231,eat,verb,คำกริยา,กิน,A1,Food & Drink
+a1-232,egg,noun,คำนาม,ไข่,A1,Food & Drink
+a1-233,eight,numeral,คำบอกจำนวน,แปด,A1,"Time, Numbers & Measurement"
+a1-234,eighteen,numeral,คำบอกจำนวน,สิบแปด,A1,"Time, Numbers & Measurement"
+a1-235,eighty,numeral,คำบอกจำนวน,แปดสิบ,A1,"Time, Numbers & Measurement"
+a1-236,elephant,noun,คำนาม,ช้าง,A1,Animals & Plants
+a1-237,eleven,numeral,คำบอกจำนวน,สิบเอ็ด,A1,"Time, Numbers & Measurement"
+a1-238,else,adverb,คำกริยาวิเศษณ์,อย่างอื่น,A1,General & Function Words
+a1-239,email,noun; verb,คำนาม; คำกริยา,ส่งอีเมล,A1,Communication & Language
+a1-240,end,noun; verb,คำนาม; คำกริยา,จบลง,A1,Actions & Processes
+a1-241,enjoy,verb,คำกริยา,เพลิดเพลิน,A1,Actions & Processes
+a1-242,enough,determiner; pronoun; adverb,คำกำหนดนาม; คำสรรพนาม; คำกริยาวิเศษณ์,เพียงพอ; พอ,A1,General & Function Words
+a1-243,euro,noun,คำนาม,ยูโร,A1,Business & Finance
+a1-244,even,adverb,คำกริยาวิเศษณ์,แม้แต่,A1,General & Function Words
+a1-245,evening,noun,คำนาม,ตอนเย็น,A1,"Time, Numbers & Measurement"
+a1-246,event,noun,คำนาม,เหตุการณ์,A1,Ideas & Abstract Concepts
+a1-247,ever,adverb,คำกริยาวิเศษณ์,เคย,A1,General & Function Words
+a1-248,every,determiner,คำกำหนดนาม,ทุก ๆ,A1,General & Function Words
+a1-249,everybody,pronoun,คำสรรพนาม,ทุกคน,A1,General & Function Words
+a1-250,everyone,pronoun,คำสรรพนาม,ทุกคน,A1,General & Function Words
+a1-251,everything,pronoun,คำสรรพนาม,ทุกอย่าง,A1,General & Function Words
+a1-252,exam,noun,คำนาม,การสอบ,A1,Education & Learning
+a1-253,example,noun,คำนาม,ตัวอย่าง,A1,Ideas & Abstract Concepts
+a1-254,excited,adjective,คำคุณศัพท์,ตื่นเต้น,A1,Personality & Emotions
+a1-255,exciting,adjective,คำคุณศัพท์,น่าตื่นเต้น,A1,Personality & Emotions
+a1-256,exercise,noun; verb,คำนาม; คำกริยา,การออกกำลังกาย,A1,Sports & Leisure
+a1-257,expensive,adjective,คำคุณศัพท์,แพง,A1,Business & Finance
+a1-258,explain,verb,คำกริยา,อธิบาย,A1,Communication & Language
+a1-259,extra,adjective,คำคุณศัพท์,เพิ่มเติม; เพิ่มเป็นพิเศษ,A1,Ideas & Abstract Concepts
+a1-260,eye,noun,คำนาม,ตา,A1,Body & Health
+a1-261,face,noun,คำนาม,ใบหน้า,A1,Body & Health
+a1-262,fact,noun,คำนาม,ความจริง,A1,Ideas & Abstract Concepts
+a1-263,fall,verb; noun,คำกริยา; คำนาม,"ร่วง, ตก",A1,Actions & Processes
+a1-264,false,adjective,คำคุณศัพท์,เท็จ,A1,Ideas & Abstract Concepts
+a1-265,family,noun; adjective,คำนาม; คำคุณศัพท์,ครอบครัว,A1,People & Relationships
+a1-266,famous,adjective,คำคุณศัพท์,มีชื่อเสียง,A1,Ideas & Abstract Concepts
+a1-267,fantastic,adjective,คำคุณศัพท์,มหัศจรรย์,A1,Ideas & Abstract Concepts
+a1-268,far,adverb,คำกริยาวิเศษณ์,ไกล,A1,Places & Geography
+a1-269,farm,noun,คำนาม,ฟาร์ม,A1,Work & Careers
+a1-270,farmer,noun,คำนาม,ชาวนา,A1,Work & Careers
+a1-271,fast,adjective; adverb,คำคุณศัพท์; คำกริยาวิเศษณ์,เร็ว,A1,"Time, Numbers & Measurement"
+a1-272,fat,adjective,คำคุณศัพท์,อ้วน,A1,Body & Health
+a1-273,father,noun,คำนาม,พ่อ,A1,People & Relationships
+a1-274,favorite,adjective; noun,คำคุณศัพท์; คำนาม,ที่ชื่นชอบที่สุด,A1,Ideas & Abstract Concepts
+a1-275,February,noun,คำนาม,กุมภาพันธ์,A1,"Time, Numbers & Measurement"
+a1-276,feel,verb,คำกริยา,รู้สึก,A1,Personality & Emotions
+a1-277,feeling,noun,คำนาม,ความรู้สึก,A1,Personality & Emotions
+a1-278,festival,noun,คำนาม,เทศกาล,A1,"Arts, Culture & Media"
+a1-279,few,determiner; adjective; pronoun,คำกำหนดนาม; คำคุณศัพท์; คำสรรพนาม,จำนวนไม่กี่; เพียงไม่กี่คน,A1,General & Function Words
+a1-280,fifteen,numeral,คำบอกจำนวน,สิบห้า,A1,"Time, Numbers & Measurement"
+a1-281,fifth,ordinal numeral,คำบอกลำดับ,ลำดับที่ห้า; ที่ห้า,A1,"Time, Numbers & Measurement"
+a1-282,fifty,numeral,คำบอกจำนวน,ห้าสิบ,A1,"Time, Numbers & Measurement"
+a1-283,fill,verb,คำกริยา,เติม,A1,Actions & Processes
+a1-284,final,adjective,คำคุณศัพท์,สุดท้าย,A1,"Time, Numbers & Measurement"
+a1-285,find,verb,คำกริยา,พบ; หา,A1,Actions & Processes
+a1-286,fine,adjective,คำคุณศัพท์,"ดี, ใช้ได้",A1,Law & Crime
+a1-287,finish,verb,คำกริยา,ทำให้เสร็จ,A1,Actions & Processes
+a1-288,fire,noun,คำนาม,ไฟ,A1,Nature & Environment
+a1-289,first,determiner; adverb,คำกำหนดนาม; คำกริยาวิเศษณ์,ก่อน; ผู้ที่มาก่อนคนอื่น,A1,"Time, Numbers & Measurement"
+a1-290,fish,noun,คำนาม,ปลา,A1,Animals & Plants
+a1-291,five,numeral,คำบอกจำนวน,ห้า,A1,"Time, Numbers & Measurement"
+a1-292,flight,noun,คำนาม,เที่ยวบิน,A1,Travel & Transport
+a1-293,floor,noun,คำนาม,พื้น; ชั้น,A1,Home & Daily Life
+a1-294,flower,noun,คำนาม,ดอกไม้,A1,Animals & Plants
+a1-295,fly,verb,คำกริยา,บิน,A1,Actions & Processes
+a1-296,follow,verb,คำกริยา,ทำตาม,A1,Actions & Processes
+a1-297,food,noun,คำนาม,อาหาร,A1,Food & Drink
+a1-298,foot,noun,คำนาม,เท้า,A1,Body & Health
+a1-299,football,noun,คำนาม,ฟุตบอล,A1,Sports & Leisure
+a1-300,for,preposition,คำบุพบท,สำหรับ; เป็นเวลา,A1,General & Function Words
+a1-301,forget,verb,คำกริยา,ลืม,A1,Actions & Processes
+a1-302,form,noun; verb,คำนาม; คำกริยา,แบบฟอร์ม,A1,Ideas & Abstract Concepts
+a1-303,forty,numeral,คำบอกจำนวน,สี่สิบ,A1,"Time, Numbers & Measurement"
+a1-304,four,numeral,คำบอกจำนวน,สี่,A1,"Time, Numbers & Measurement"
+a1-305,fourteen,numeral,คำบอกจำนวน,สิบสี่,A1,"Time, Numbers & Measurement"
+a1-306,fourth,ordinal numeral,คำบอกลำดับ,ลำดับที่สี่; ที่สี่,A1,"Time, Numbers & Measurement"
+a1-307,free,adjective,คำคุณศัพท์,"ฟรี, ไม่เสียค่าใช้จ่าย; ปลดปล่อย",A1,Ideas & Abstract Concepts
+a1-308,Friday,noun,คำนาม,วันศุกร์,A1,"Time, Numbers & Measurement"
+a1-309,friend,noun,คำนาม,เพื่อน,A1,People & Relationships
+a1-310,friendly,adjective,คำคุณศัพท์,เป็นมิตร,A1,Personality & Emotions
+a1-311,from,preposition,คำบุพบท,จาก,A1,General & Function Words
+a1-312,front,noun; adjective,คำนาม; คำคุณศัพท์,ส่วนหน้า,A1,Places & Geography
+a1-313,fruit,noun,คำนาม,ผลไม้,A1,Food & Drink
+a1-314,full,adjective,คำคุณศัพท์,เต็ม,A1,Home & Daily Life
+a1-315,fun,noun,คำนาม,ความสนุก,A1,Sports & Leisure
+a1-316,funny,adjective,คำคุณศัพท์,ตลกดี,A1,Personality & Emotions
+a1-317,future,noun,คำนาม,อนาคต,A1,"Time, Numbers & Measurement"
+a1-318,game,noun,คำนาม,เกม,A1,Sports & Leisure
+a1-319,garden,noun,คำนาม,สวน,A1,Home & Daily Life
+a1-320,geography,noun,คำนาม,ภูมิศาสตร์,A1,Places & Geography
+a1-321,get,verb,คำกริยา,ไปถึง,A1,Actions & Processes
+a1-322,girl,noun,คำนาม,สาว,A1,People & Relationships
+a1-323,girlfriend,noun,คำนาม,แฟนสาว,A1,People & Relationships
+a1-324,give,verb,คำกริยา,ให้,A1,Actions & Processes
+a1-325,glass,noun,คำนาม,แก้ว,A1,Home & Daily Life
+a1-326,go,verb,คำกริยา,ไป,A1,Actions & Processes
+a1-327,good,adjective,คำคุณศัพท์,ดี,A1,Ideas & Abstract Concepts
+a1-328,goodbye,interjection; noun,คำอุทาน; คำนาม,ลาก่อน; คำกล่าวลา,A1,General & Function Words
+a1-329,grandfather,noun,คำนาม,คุณปู่,A1,People & Relationships
+a1-330,grandmother,noun,คำนาม,คุณยาย,A1,People & Relationships
+a1-331,grandparent,noun,คำนาม,ปู่ย่าตายาย,A1,People & Relationships
+a1-332,gray,adjective; noun,คำคุณศัพท์; คำนาม,สีเทา,A1,Ideas & Abstract Concepts
+a1-333,great,adjective,คำคุณศัพท์,ยอดเยี่ยม,A1,Personality & Emotions
+a1-334,green,adjective; noun,คำคุณศัพท์; คำนาม,สีเขียว,A1,Ideas & Abstract Concepts
+a1-335,group,noun,คำนาม,กลุ่ม,A1,Society & Government
+a1-336,grow,verb,คำกริยา,เติบโต; ปลูก,A1,Actions & Processes
+a1-337,guess,verb; noun,คำกริยา; คำนาม,เดา,A1,Actions & Processes
+a1-338,guitar,noun,คำนาม,กีตาร์,A1,"Arts, Culture & Media"
+a1-339,gym,noun,คำนาม,โรงยิม,A1,Sports & Leisure
+a1-340,hair,noun,คำนาม,ผม,A1,Body & Health
+a1-341,half,noun; determiner; pronoun,คำนาม; คำกำหนดนาม; คำสรรพนาม,ครึ่งหนึ่ง; จำนวนครึ่งหนึ่ง; กึ่งหนึ่ง,A1,"Time, Numbers & Measurement"
+a1-342,hand,noun,คำนาม,มือ,A1,Body & Health
+a1-343,happen,verb,คำกริยา,เกิดขึ้น,A1,Actions & Processes
+a1-344,happy,adjective,คำคุณศัพท์,มีความสุข,A1,Personality & Emotions
+a1-345,hard,adjective; adverb,คำคุณศัพท์; คำกริยาวิเศษณ์,ยาก; อย่างหนัก,A1,Ideas & Abstract Concepts
+a1-346,hat,noun,คำนาม,หมวก,A1,Home & Daily Life
+a1-347,hate,verb,คำกริยา,เกลียด,A1,Personality & Emotions
+a1-348,have,verb,คำกริยา,มี,A1,General & Function Words
+a1-349,have to,modal verb; verb,กริยาช่วยแสดงทัศนภาวะ; คำกริยา,ต้อง,A1,General & Function Words
+a1-350,he,pronoun,คำสรรพนาม,เขา,A1,General & Function Words
+a1-351,head,noun,คำนาม,ศีรษะ; มุ่งหน้า,A1,Body & Health
+a1-352,health,noun,คำนาม,สุขภาพ,A1,Body & Health
+a1-353,healthy,adjective,คำคุณศัพท์,สุขภาพดี,A1,Body & Health
+a1-354,hear,verb,คำกริยา,ได้ยิน,A1,Body & Health
+a1-355,hello,interjection; noun,คำอุทาน; คำนาม,สวัสดี; คำทักทาย,A1,General & Function Words
+a1-356,help,verb; noun,คำกริยา; คำนาม,ช่วย,A1,Actions & Processes
+a1-357,her,pronoun; determiner,คำสรรพนาม; คำกำหนดนาม,ของเธอ,A1,General & Function Words
+a1-358,here,adverb,คำกริยาวิเศษณ์,"ที่นี่, ตรงนี้",A1,General & Function Words
+a1-359,hey,interjection,คำอุทาน,เฮ้,A1,General & Function Words
+a1-360,hi,interjection,คำอุทาน,สวัสดี,A1,General & Function Words
+a1-361,high,adjective,คำคุณศัพท์,สูงขึ้นไป; ระดับสูงสุด,A1,"Time, Numbers & Measurement"
+a1-362,him,pronoun,คำสรรพนาม,เขา,A1,General & Function Words
+a1-363,his,determiner,คำกำหนดนาม,ของเขา (ใช้หน้าคำนาม),A1,General & Function Words
+a1-364,history,noun,คำนาม,ประวัติศาสตร์,A1,Education & Learning
+a1-365,hobby,noun,คำนาม,งานอดิเรก,A1,Sports & Leisure
+a1-366,home,noun; adverb,คำนาม; คำกริยาวิเศษณ์,"บ้าน; ที่บ้าน, ในบ้าน",A1,Home & Daily Life
+a1-367,homework,noun,คำนาม,การบ้าน,A1,Education & Learning
+a1-368,hope,verb,คำกริยา,หวัง,A1,Personality & Emotions
+a1-369,horse,noun,คำนาม,ม้า,A1,Animals & Plants
+a1-370,hospital,noun,คำนาม,โรงพยาบาล,A1,Body & Health
+a1-371,hot,adjective,คำคุณศัพท์,ร้อน,A1,Nature & Environment
+a1-372,hotel,noun,คำนาม,โรงแรม,A1,Travel & Transport
+a1-373,hour,noun,คำนาม,ชั่วโมง,A1,"Time, Numbers & Measurement"
+a1-374,house,noun; verb,คำนาม; คำกริยา,บ้าน,A1,Home & Daily Life
+a1-375,how,adverb,คำกริยาวิเศษณ์,อย่างไร,A1,General & Function Words
+a1-376,however,adverb,คำกริยาวิเศษณ์,อย่างไรก็ตาม,A1,General & Function Words
+a1-377,hundred,numeral,คำบอกจำนวน,หนึ่งร้อย; ร้อย,A1,"Time, Numbers & Measurement"
+a1-378,hungry,adjective,คำคุณศัพท์,หิว,A1,Food & Drink
+a1-379,husband,noun,คำนาม,สามี,A1,People & Relationships
+a1-380,I,pronoun,คำสรรพนาม,ฉัน,A1,General & Function Words
+a1-381,ice,noun,คำนาม,น้ำแข็ง,A1,Food & Drink
+a1-382,ice cream,noun,คำนาม,ไอศกรีม,A1,Food & Drink
+a1-383,idea,noun,คำนาม,ความคิด,A1,Ideas & Abstract Concepts
+a1-384,if,conjunction,คำสันธาน,ถ้า,A1,General & Function Words
+a1-385,imagine,verb,คำกริยา,ลองจินตนาการดู,A1,Ideas & Abstract Concepts
+a1-386,important,adjective,คำคุณศัพท์,สำคัญ,A1,Ideas & Abstract Concepts
+a1-387,improve,verb,คำกริยา,ปรับปรุง,A1,Actions & Processes
+a1-388,in,preposition; adverb,คำบุพบท; คำกริยาวิเศษณ์,ใน,A1,General & Function Words
+a1-389,include,verb,คำกริยา,รวม,A1,Actions & Processes
+a1-390,information,noun,คำนาม,ข้อมูล,A1,Communication & Language
+a1-391,interest,noun; verb,คำนาม; คำกริยา,ทำให้สนใจ,A1,Ideas & Abstract Concepts
+a1-392,interested,adjective,คำคุณศัพท์,สนใจ,A1,Personality & Emotions
+a1-393,interesting,adjective,คำคุณศัพท์,น่าสนใจ,A1,Personality & Emotions
+a1-394,internet,noun,คำนาม,อินเทอร์เน็ต,A1,Science & Technology
+a1-395,interview,noun; verb,คำนาม; คำกริยา,การสัมภาษณ์,A1,Work & Careers
+a1-396,into,preposition,คำบุพบท,เข้าไป,A1,General & Function Words
+a1-397,introduce,verb,คำกริยา,แนะนำ,A1,Communication & Language
+a1-398,island,noun,คำนาม,เกาะ,A1,Places & Geography
+a1-399,it,pronoun,คำสรรพนาม,มัน,A1,General & Function Words
+a1-400,its,determiner,คำกำหนดนาม,มัน,A1,General & Function Words
+a1-401,jacket,noun,คำนาม,แจ็คเก็ต,A1,Home & Daily Life
+a1-402,January,noun,คำนาม,มกราคม,A1,"Time, Numbers & Measurement"
+a1-403,jeans,noun,คำนาม,กางเกงยีนส์,A1,Home & Daily Life
+a1-404,job,noun,คำนาม,งาน,A1,Work & Careers
+a1-405,join,verb,คำกริยา,"ร่วมกัน, เชื่อมต่อกัน",A1,Actions & Processes
+a1-406,juice,noun,คำนาม,น้ำผลไม้,A1,Food & Drink
+a1-407,July,noun,คำนาม,กรกฎาคม,A1,"Time, Numbers & Measurement"
+a1-408,June,noun,คำนาม,มิถุนายน,A1,"Time, Numbers & Measurement"
+a1-409,just,adverb,คำกริยาวิเศษณ์,เพียงแค่,A1,General & Function Words
+a1-410,keep,verb,คำกริยา,เก็บ,A1,Actions & Processes
+a1-411,key,noun; adjective,คำนาม; คำคุณศัพท์,สำคัญ; ป้อนข้อมูล,A1,Home & Daily Life
+a1-412,kind,noun,คำนาม,ชนิด; ประเภท,A1,Personality & Emotions
+a1-413,kitchen,noun,คำนาม,ห้องครัว,A1,Home & Daily Life
+a1-414,know,verb,คำกริยา,รู้,A1,Ideas & Abstract Concepts
+a1-415,land,noun,คำนาม,ที่ดิน,A1,Places & Geography
+a1-416,language,noun,คำนาม,ภาษา,A1,Communication & Language
+a1-417,large,adjective,คำคุณศัพท์,ใหญ่,A1,"Time, Numbers & Measurement"
+a1-418,last,determiner,คำกำหนดนาม,สุดท้าย; คนหรือสิ่งสุดท้าย,A1,"Time, Numbers & Measurement"
+a1-419,late,adjective; adverb,คำคุณศัพท์; คำกริยาวิเศษณ์,สาย,A1,"Time, Numbers & Measurement"
+a1-420,later,adverb,คำกริยาวิเศษณ์,ในภายหลัง,A1,"Time, Numbers & Measurement"
+a1-421,laugh,verb; noun,คำกริยา; คำนาม,หัวเราะ,A1,Actions & Processes
+a1-422,learn,verb,คำกริยา,เรียนรู้,A1,Education & Learning
+a1-423,leave,verb,คำกริยา,ออกเดินทาง,A1,Actions & Processes
+a1-424,left,adjective; adverb; noun,คำคุณศัพท์; คำกริยาวิเศษณ์; คำนาม,ไปทางซ้าย; ทางซ้าย,A1,Places & Geography
+a1-425,leg,noun,คำนาม,ขา,A1,Body & Health
+a1-426,lesson,noun,คำนาม,บทเรียน,A1,Education & Learning
+a1-427,let,verb,คำกริยา,อนุญาต,A1,Actions & Processes
+a1-428,letter,noun,คำนาม,จดหมาย,A1,Communication & Language
+a1-429,library,noun,คำนาม,ห้องสมุด,A1,Education & Learning
+a1-430,lie,verb,คำกริยา,นอนราบ,A1,Actions & Processes
+a1-431,life,noun,คำนาม,ชีวิต,A1,Ideas & Abstract Concepts
+a1-432,light,noun; adjective,คำนาม; คำคุณศัพท์,แสง; จุดไฟ,A1,Nature & Environment
+a1-433,like,preposition,คำบุพบท,เหมือน; คล้ายกับ,A1,General & Function Words
+a1-434,like,verb,คำกริยา,ชอบ; ถูกใจ,A1,Personality & Emotions
+a1-435,line,noun,คำนาม,แถว,A1,Ideas & Abstract Concepts
+a1-436,lion,noun,คำนาม,สิงโต,A1,Animals & Plants
+a1-437,list,noun; verb,คำนาม; คำกริยา,รายชื่อ,A1,Communication & Language
+a1-438,listen,verb,คำกริยา,ฟัง,A1,Communication & Language
+a1-439,little,adjective; determiner; pronoun,คำคุณศัพท์; คำกำหนดนาม; คำสรรพนาม,ปริมาณน้อย; เล็ก; แทบจะไม่,A1,General & Function Words
+a1-440,live,verb,คำกริยา,อาศัยอยู่,A1,Home & Daily Life
+a1-441,local,adjective,คำคุณศัพท์,ในท้องถิ่น,A1,Places & Geography
+a1-442,long,adjective; adverb,คำคุณศัพท์; คำกริยาวิเศษณ์,ยาว,A1,"Time, Numbers & Measurement"
+a1-443,look,verb,คำกริยา,มอง,A1,Actions & Processes
+a1-444,lose,verb,คำกริยา,สูญเสีย,A1,Actions & Processes
+a1-445,lot,pronoun; determiner; adverb,คำสรรพนาม; คำกำหนดนาม; คำกริยาวิเศษณ์,จำนวนมากในรูป a lot of; อย่างมาก,A1,"Time, Numbers & Measurement"
+a1-446,love,noun; verb,คำนาม; คำกริยา,รัก,A1,Personality & Emotions
+a1-447,lunch,noun,คำนาม,อาหารกลางวัน,A1,Food & Drink
+a1-448,machine,noun,คำนาม,เครื่องจักร,A1,Science & Technology
+a1-449,magazine,noun,คำนาม,นิตยสาร,A1,"Arts, Culture & Media"
+a1-450,main,adjective,คำคุณศัพท์,หลัก; สำคัญ,A1,Ideas & Abstract Concepts
+a1-451,make,verb,คำกริยา,ทำ,A1,Actions & Processes
+a1-452,mall,noun,คำนาม,ศูนย์การค้า,A1,Business & Finance
+a1-453,man,noun,คำนาม,ผู้ชาย,A1,People & Relationships
+a1-454,many,determiner; pronoun,คำกำหนดนาม; คำสรรพนาม,หลาย,A1,General & Function Words
+a1-455,map,noun,คำนาม,แผนที่,A1,Places & Geography
+a1-456,March,noun,คำนาม,มีนาคม,A1,"Time, Numbers & Measurement"
+a1-457,market,noun,คำนาม,ตลาด,A1,Business & Finance
+a1-458,married,adjective,คำคุณศัพท์,แต่งงานแล้ว,A1,People & Relationships
+a1-459,match,noun; verb,คำนาม; คำกริยา,การแข่งขัน,A1,Sports & Leisure
+a1-460,May,noun,คำนาม,พฤษภาคม,A1,"Time, Numbers & Measurement"
+a1-461,maybe,adverb,คำกริยาวิเศษณ์,อาจจะ,A1,General & Function Words
+a1-462,me,pronoun,คำสรรพนาม,ฉัน,A1,General & Function Words
+a1-463,meal,noun,คำนาม,มื้ออาหาร,A1,Food & Drink
+a1-464,mean,verb,คำกริยา,หมายถึง,A1,Communication & Language
+a1-465,meaning,noun,คำนาม,ความหมาย,A1,Ideas & Abstract Concepts
+a1-466,meat,noun,คำนาม,เนื้อสัตว์,A1,Food & Drink
+a1-467,meet,verb,คำกริยา,พบ,A1,Actions & Processes
+a1-468,meeting,noun,คำนาม,การประชุม,A1,Work & Careers
+a1-469,member,noun,คำนาม,สมาชิก,A1,Society & Government
+a1-470,menu,noun,คำนาม,เมนู,A1,Food & Drink
+a1-471,message,noun,คำนาม,ข้อความ,A1,Communication & Language
+a1-472,meter,noun,คำนาม,เมตร,A1,"Time, Numbers & Measurement"
+a1-473,midnight,noun,คำนาม,เที่ยงคืน,A1,"Time, Numbers & Measurement"
+a1-474,mile,noun,คำนาม,ไมล์,A1,"Time, Numbers & Measurement"
+a1-475,milk,noun,คำนาม,นม,A1,Food & Drink
+a1-476,million,numeral,คำบอกจำนวน,หนึ่งล้าน; ล้าน,A1,"Time, Numbers & Measurement"
+a1-477,minute,noun,คำนาม,นาที,A1,"Time, Numbers & Measurement"
+a1-478,miss,verb,คำกริยา,คิดถึง,A1,Personality & Emotions
+a1-479,mistake,noun,คำนาม,ข้อผิดพลาด,A1,Ideas & Abstract Concepts
+a1-480,model,noun,คำนาม,แบบจำลอง,A1,Ideas & Abstract Concepts
+a1-481,modern,adjective,คำคุณศัพท์,ทันสมัย,A1,Society & Government
+a1-482,mom,noun,คำนาม,แม่,A1,People & Relationships
+a1-483,moment,noun,คำนาม,ช่วงเวลา,A1,"Time, Numbers & Measurement"
+a1-484,Monday,noun,คำนาม,วันจันทร์,A1,"Time, Numbers & Measurement"
+a1-485,money,noun,คำนาม,เงิน,A1,Business & Finance
+a1-486,month,noun,คำนาม,เดือน,A1,"Time, Numbers & Measurement"
+a1-487,more,determiner; pronoun; adverb,คำกำหนดนาม; คำสรรพนาม; คำกริยาวิเศษณ์,เพิ่มขึ้นอีก; ในระดับที่มากขึ้น,A1,General & Function Words
+a1-488,morning,noun,คำนาม,ตอนเช้า,A1,"Time, Numbers & Measurement"
+a1-489,most,determiner; pronoun; adverb,คำกำหนดนาม; คำสรรพนาม; คำกริยาวิเศษณ์,ส่วนใหญ่; มากที่สุด,A1,General & Function Words
+a1-490,mother,noun,คำนาม,แม่,A1,People & Relationships
+a1-491,mountain,noun,คำนาม,ภูเขา,A1,Places & Geography
+a1-492,mouse,noun,คำนาม,หนู,A1,Animals & Plants
+a1-493,mouth,noun,คำนาม,ปาก,A1,Body & Health
+a1-494,move,verb,คำกริยา,เคลื่อนย้าย,A1,Actions & Processes
+a1-495,movie,noun,คำนาม,ภาพยนตร์,A1,"Arts, Culture & Media"
+a1-496,much,determiner; pronoun; adverb,คำกำหนดนาม; คำสรรพนาม; คำกริยาวิเศษณ์,ปริมาณมากเพียงใด; มาก,A1,General & Function Words
+a1-497,museum,noun,คำนาม,พิพิธภัณฑ์,A1,"Arts, Culture & Media"
+a1-498,music,noun,คำนาม,ดนตรี,A1,"Arts, Culture & Media"
+a1-499,must,modal verb; verb,กริยาช่วยแสดงทัศนภาวะ; คำกริยา,ต้อง,A1,General & Function Words
+a1-500,my,determiner,คำกำหนดนาม,ของฉัน,A1,General & Function Words
+a1-501,name,noun; verb,คำนาม; คำกริยา,ชื่อ,A1,Communication & Language
+a1-502,natural,adjective,คำคุณศัพท์,ธรรมชาติ,A1,Nature & Environment
+a1-503,near,preposition; adjective; adverb,คำบุพบท; คำคุณศัพท์; คำกริยาวิเศษณ์,ใกล้กับ; ใกล้เข้ามา,A1,General & Function Words
+a1-504,need,verb,คำกริยา,ต้องการ,A1,Actions & Processes
+a1-505,negative,adjective,คำคุณศัพท์,เป็นการปฏิเสธ,A1,Ideas & Abstract Concepts
+a1-506,neighbor,noun,คำนาม,เพื่อนบ้าน,A1,People & Relationships
+a1-507,neighborhood,noun,คำนาม,ย่านที่อยู่อาศัย,A1,Places & Geography
+a1-508,never,adverb,คำกริยาวิเศษณ์,ไม่เคย,A1,General & Function Words
+a1-509,new,adjective,คำคุณศัพท์,ใหม่,A1,"Time, Numbers & Measurement"
+a1-510,news,noun,คำนาม,ข่าว,A1,"Arts, Culture & Media"
+a1-511,newspaper,noun,คำนาม,หนังสือพิมพ์,A1,"Arts, Culture & Media"
+a1-512,next,adjective; adverb,คำคุณศัพท์; คำกริยาวิเศษณ์,ถัดไป; คนหรือสิ่งถัดไป,A1,"Time, Numbers & Measurement"
+a1-513,next to,preposition,คำบุพบท,ข้าง ๆ,A1,General & Function Words
+a1-514,nice,adjective,คำคุณศัพท์,ดี; น่ารัก,A1,Personality & Emotions
+a1-515,night,noun,คำนาม,กลางคืน,A1,"Time, Numbers & Measurement"
+a1-516,nine,numeral,คำบอกจำนวน,เก้า,A1,"Time, Numbers & Measurement"
+a1-517,nineteen,numeral,คำบอกจำนวน,สิบเก้า,A1,"Time, Numbers & Measurement"
+a1-518,ninety,numeral,คำบอกจำนวน,เก้าสิบ,A1,"Time, Numbers & Measurement"
+a1-519,no,interjection; determiner,คำอุทาน; คำกำหนดนาม,ไม่; ไม่ใช่; ไม่มี,A1,General & Function Words
+a1-520,no one,pronoun,คำสรรพนาม,ไม่มีใคร,A1,General & Function Words
+a1-521,nobody,pronoun,คำสรรพนาม,ไม่มีใคร,A1,General & Function Words
+a1-522,north,noun; adjective; adverb,คำนาม; คำคุณศัพท์; คำกริยาวิเศษณ์,ทิศเหนือ; ไปทางเหนือ,A1,Places & Geography
+a1-523,nose,noun,คำนาม,จมูก,A1,Body & Health
+a1-524,not,adverb,คำกริยาวิเศษณ์,ไม่,A1,General & Function Words
+a1-525,note,noun,คำนาม,จดหรือสังเกตไว้,A1,Communication & Language
+a1-526,nothing,pronoun,คำสรรพนาม,ไม่มีอะไร,A1,General & Function Words
+a1-527,November,noun,คำนาม,พฤศจิกายน,A1,"Time, Numbers & Measurement"
+a1-528,now,adverb,คำกริยาวิเศษณ์,ตอนนี้,A1,General & Function Words
+a1-529,number,noun,คำนาม,ใส่หมายเลข,A1,"Time, Numbers & Measurement"
+a1-530,nurse,noun,คำนาม,พยาบาล,A1,Body & Health
+a1-531,object,noun,คำนาม,วัตถุ,A1,Ideas & Abstract Concepts
+a1-532,ocean,noun,คำนาม,มหาสมุทร,A1,Places & Geography
+a1-533,o’clock,adverb,คำกริยาวิเศษณ์,โมง,A1,"Time, Numbers & Measurement"
+a1-534,October,noun,คำนาม,ตุลาคม,A1,"Time, Numbers & Measurement"
+a1-535,of,preposition,คำบุพบท,ของ,A1,General & Function Words
+a1-536,off,adverb; preposition,คำกริยาวิเศษณ์; คำบุพบท,ปิด,A1,General & Function Words
+a1-537,office,noun,คำนาม,สำนักงาน,A1,Work & Careers
+a1-538,often,adverb,คำกริยาวิเศษณ์,บ่อยครั้ง,A1,General & Function Words
+a1-539,oh,interjection,คำอุทาน,โอ้,A1,General & Function Words
+a1-540,OK,interjection; adjective; adverb,คำอุทาน; คำคุณศัพท์; คำกริยาวิเศษณ์,เรียบร้อยดี,A1,General & Function Words
+a1-541,old,adjective,คำคุณศัพท์,เก่า,A1,"Time, Numbers & Measurement"
+a1-542,on,preposition; adverb,คำบุพบท; คำกริยาวิเศษณ์,บน,A1,General & Function Words
+a1-543,once,adverb,คำกริยาวิเศษณ์,หนึ่งครั้ง,A1,General & Function Words
+a1-544,one,determiner; pronoun,คำกำหนดนาม; คำสรรพนาม,ใช้แทนสิ่งที่กล่าวถึง,A1,General & Function Words
+a1-545,onion,noun,คำนาม,หัวหอม,A1,Food & Drink
+a1-546,online,adjective; adverb,คำคุณศัพท์; คำกริยาวิเศษณ์,ผ่านอินเทอร์เน็ต,A1,Science & Technology
+a1-547,only,adjective; adverb,คำคุณศัพท์; คำกริยาวิเศษณ์,เพียง,A1,General & Function Words
+a1-548,open,adjective; verb,คำคุณศัพท์; คำกริยา,เปิดอยู่,A1,Actions & Processes
+a1-549,opinion,noun,คำนาม,"ข้อคิดเห็น, ความเห็น",A1,Ideas & Abstract Concepts
+a1-550,opposite,adjective; adverb; preposition; noun,คำคุณศัพท์; คำกริยาวิเศษณ์; คำบุพบท; คำนาม,ตรงข้ามกับ; อยู่ตรงกันข้าม; สิ่งที่ตรงกันข้าม,A1,General & Function Words
+a1-551,or,conjunction,คำสันธาน,หรือ,A1,General & Function Words
+a1-552,orange,noun; adjective,คำนาม; คำคุณศัพท์,สีส้ม,A1,Ideas & Abstract Concepts
+a1-553,order,noun; verb,คำนาม; คำกริยา,สั่ง,A1,Business & Finance
+a1-554,other,adjective; pronoun,คำคุณศัพท์; คำสรรพนาม,อีกคันหรืออีกสิ่งหนึ่ง,A1,General & Function Words
+a1-555,our,determiner,คำกำหนดนาม,ของเรา,A1,General & Function Words
+a1-556,out,adverb; preposition,คำกริยาวิเศษณ์; คำบุพบท,ออกไป,A1,General & Function Words
+a1-557,outside,adverb,คำกริยาวิเศษณ์,นอก; ด้านนอก; กลางแจ้ง,A1,General & Function Words
+a1-558,over,preposition; adverb,คำบุพบท; คำกริยาวิเศษณ์,จบแล้ว,A1,General & Function Words
+a1-559,own,adjective; pronoun,คำคุณศัพท์; คำสรรพนาม,ของตนเอง; เป็นเจ้าของ,A1,General & Function Words
+a1-560,page,noun,คำนาม,หน้า,A1,Communication & Language
+a1-561,paint,verb; noun,คำกริยา; คำนาม,ทาสี,A1,"Arts, Culture & Media"
+a1-562,painting,noun,คำนาม,จิตรกรรม,A1,"Arts, Culture & Media"
+a1-563,pair,noun,คำนาม,คู่,A1,Ideas & Abstract Concepts
+a1-564,pants,noun,คำนาม,กางเกง,A1,Home & Daily Life
+a1-565,paper,noun,คำนาม,กระดาษ,A1,Education & Learning
+a1-566,paragraph,noun,คำนาม,ย่อหน้า,A1,Communication & Language
+a1-567,parent,noun,คำนาม,"ผู้ปกครอง, แหล่งกำเนิด",A1,People & Relationships
+a1-568,park,noun; verb,คำนาม; คำกริยา,สวนสาธารณะ,A1,Places & Geography
+a1-569,part,noun,คำนาม,ส่วนหนึ่ง,A1,Ideas & Abstract Concepts
+a1-570,partner,noun,คำนาม,คู่ค้า/หุ้นส่วน,A1,People & Relationships
+a1-571,party,noun,คำนาม,ปาร์ตี้,A1,Sports & Leisure
+a1-572,passport,noun,คำนาม,หนังสือเดินทาง,A1,Travel & Transport
+a1-573,past,adjective; noun; preposition,คำคุณศัพท์; คำนาม; คำบุพบท,อดีต; เลยผ่าน; ผ่านไป,A1,"Time, Numbers & Measurement"
+a1-574,pay,verb,คำกริยา,จ่ายเงิน,A1,Business & Finance
+a1-575,pen,noun,คำนาม,ปากกา,A1,Education & Learning
+a1-576,pencil,noun,คำนาม,ดินสอ,A1,Education & Learning
+a1-577,people,noun,คำนาม,คน,A1,People & Relationships
+a1-578,pepper,noun,คำนาม,พริกไทย,A1,Food & Drink
+a1-579,perfect,adjective,คำคุณศัพท์,สมบูรณ์แบบ,A1,Ideas & Abstract Concepts
+a1-580,period,noun,คำนาม,ระยะเวลา,A1,"Time, Numbers & Measurement"
+a1-581,person,noun,คำนาม,คน,A1,People & Relationships
+a1-582,personal,adjective,คำคุณศัพท์,ส่วนตัว,A1,People & Relationships
+a1-583,phone,noun; verb,คำนาม; คำกริยา,โทรศัพท์หา,A1,Communication & Language
+a1-584,photo,noun,คำนาม,ภาพถ่าย,A1,"Arts, Culture & Media"
+a1-585,photograph,noun,คำนาม,ถ่ายภาพ,A1,"Arts, Culture & Media"
+a1-586,phrase,noun,คำนาม,วลี,A1,Communication & Language
+a1-587,piano,noun,คำนาม,เปียโน,A1,"Arts, Culture & Media"
+a1-588,picture,noun,คำนาม,นึกภาพ,A1,"Arts, Culture & Media"
+a1-589,piece,noun,คำนาม,ชิ้น,A1,Ideas & Abstract Concepts
+a1-590,pig,noun,คำนาม,หมู,A1,Animals & Plants
+a1-591,pink,adjective; noun,คำคุณศัพท์; คำนาม,สีชมพู,A1,Ideas & Abstract Concepts
+a1-592,place,noun,คำนาม,สถานที่,A1,Places & Geography
+a1-593,plan,noun; verb,คำนาม; คำกริยา,แผน,A1,Actions & Processes
+a1-594,plane,noun,คำนาม,เครื่องบิน,A1,Travel & Transport
+a1-595,plant,noun,คำนาม,"ต้นไม้, พืช",A1,Animals & Plants
+a1-596,play,verb; noun,คำกริยา; คำนาม,เล่น,A1,Sports & Leisure
+a1-597,player,noun,คำนาม,ผู้เล่น,A1,Sports & Leisure
+a1-598,please,interjection,คำอุทาน,กรุณา; โปรด,A1,General & Function Words
+a1-599,point,noun,คำนาม,ประเด็น,A1,Ideas & Abstract Concepts
+a1-600,police,noun,คำนาม,ตำรวจ,A1,Law & Crime
+a1-601,policeman,noun,คำนาม,ตำรวจ,A1,Law & Crime
+a1-602,pool,noun,คำนาม,สระว่ายน้ำ,A1,Sports & Leisure
+a1-603,poor,adjective,คำคุณศัพท์,ยากจน,A1,Business & Finance
+a1-604,popular,adjective,คำคุณศัพท์,ซึ่งเป็นที่นิยม,A1,Society & Government
+a1-605,positive,adjective,คำคุณศัพท์,เชิงบวก,A1,Ideas & Abstract Concepts
+a1-606,possible,adjective,คำคุณศัพท์,เป็นไปได้,A1,Ideas & Abstract Concepts
+a1-607,post,noun; verb,คำนาม; คำกริยา,โพสต์,A1,Communication & Language
+a1-608,potato,noun,คำนาม,มันฝรั่ง,A1,Food & Drink
+a1-609,pound,noun,คำนาม,ปอนด์,A1,Business & Finance
+a1-610,practice,noun; verb,คำนาม; คำกริยา,ฝึกฝน,A1,Education & Learning
+a1-611,prefer,verb,คำกริยา,ชอบมากกว่า,A1,Personality & Emotions
+a1-612,prepare,verb,คำกริยา,เตรียม,A1,Actions & Processes
+a1-613,present,adjective; noun,คำคุณศัพท์; คำนาม,"ปัจจุบัน; มอบให้, นำเสนอ",A1,"Time, Numbers & Measurement"
+a1-614,pretty,adjective; adverb,คำคุณศัพท์; คำกริยาวิเศษณ์,ค่อนข้าง,A1,General & Function Words
+a1-615,price,noun,คำนาม,ตั้งราคา,A1,Business & Finance
+a1-616,probably,adverb,คำกริยาวิเศษณ์,น่าจะ,A1,General & Function Words
+a1-617,problem,noun,คำนาม,ปัญหา,A1,Ideas & Abstract Concepts
+a1-618,product,noun,คำนาม,ผลิตภัณฑ์,A1,Business & Finance
+a1-619,program,noun,คำนาม,โปรแกรม,A1,Science & Technology
+a1-620,project,noun,คำนาม,โครงการ,A1,Work & Careers
+a1-621,purple,adjective; noun,คำคุณศัพท์; คำนาม,ที่มีสีม่วง,A1,Ideas & Abstract Concepts
+a1-622,put,verb,คำกริยา,วาง; ใส่,A1,Actions & Processes
+a1-623,quarter,noun,คำนาม,หนึ่งในสี่; ย่าน,A1,"Time, Numbers & Measurement"
+a1-624,question,noun,คำนาม,ซักถาม,A1,Communication & Language
+a1-625,quick,adjective,คำคุณศัพท์,รวดเร็ว,A1,Ideas & Abstract Concepts
+a1-626,quickly,adverb,คำกริยาวิเศษณ์,อย่างรวดเร็ว,A1,General & Function Words
+a1-627,quiet,adjective,คำคุณศัพท์,เงียบ,A1,Ideas & Abstract Concepts
+a1-628,quite,adverb,คำกริยาวิเศษณ์,ค่อนข้าง,A1,General & Function Words
+a1-629,radio,noun,คำนาม,วิทยุ,A1,"Arts, Culture & Media"
+a1-630,rain,noun; verb,คำนาม; คำกริยา,ฝนตก,A1,Nature & Environment
+a1-631,read,verb,คำกริยา,อ่าน,A1,Communication & Language
+a1-632,reader,noun,คำนาม,ผู้อ่าน,A1,Communication & Language
+a1-633,reading,noun,คำนาม,การอ่าน,A1,Education & Learning
+a1-634,ready,adjective,คำคุณศัพท์,พร้อม,A1,Actions & Processes
+a1-635,real,adjective,คำคุณศัพท์,จริง,A1,Ideas & Abstract Concepts
+a1-636,really,adverb,คำกริยาวิเศษณ์,จริง ๆ,A1,General & Function Words
+a1-637,reason,noun,คำนาม,เหตุผล; สาเหตุ,A1,Ideas & Abstract Concepts
+a1-638,red,adjective; noun,คำคุณศัพท์; คำนาม,ที่มีสีแดง,A1,Ideas & Abstract Concepts
+a1-639,relax,verb,คำกริยา,ผ่อนคลาย,A1,Personality & Emotions
+a1-640,remember,verb,คำกริยา,จำได้,A1,Actions & Processes
+a1-641,repeat,verb,คำกริยา,พูดซ้ำ,A1,Actions & Processes
+a1-642,report,noun,คำนาม,รายงาน,A1,Communication & Language
+a1-643,restaurant,noun,คำนาม,ร้านอาหาร,A1,Food & Drink
+a1-644,result,noun,คำนาม,ผลลัพธ์,A1,Ideas & Abstract Concepts
+a1-645,return,verb; noun,คำกริยา; คำนาม,คืน,A1,Travel & Transport
+a1-646,rice,noun,คำนาม,ข้าว,A1,Food & Drink
+a1-647,rich,adjective,คำคุณศัพท์,ร่ำรวย,A1,Business & Finance
+a1-648,ride,verb,คำกริยา,ขี่,A1,Travel & Transport
+a1-649,right,adjective; adverb; noun,คำคุณศัพท์; คำกริยาวิเศษณ์; คำนาม,ถูกต้อง; สิทธิ,A1,Ideas & Abstract Concepts
+a1-650,river,noun,คำนาม,แม่น้ำ,A1,Places & Geography
+a1-651,road,noun,คำนาม,ถนน,A1,Travel & Transport
+a1-652,room,noun,คำนาม,ห้อง,A1,Home & Daily Life
+a1-653,routine,noun,คำนาม,กิจวัตร,A1,Home & Daily Life
+a1-654,rule,noun,คำนาม,กฎ,A1,Law & Crime
+a1-655,run,verb,คำกริยา,วิ่ง; การวิ่ง,A1,Actions & Processes
+a1-656,sad,adjective,คำคุณศัพท์,เศร้า,A1,Personality & Emotions
+a1-657,salad,noun,คำนาม,สลัด,A1,Food & Drink
+a1-658,salt,noun,คำนาม,เกลือ,A1,Food & Drink
+a1-659,same,adjective; pronoun; adverb,คำคุณศัพท์; คำสรรพนาม; คำกริยาวิเศษณ์,เดียวกัน; แบบเดียวกัน,A1,General & Function Words
+a1-660,sandwich,noun,คำนาม,แซนด์วิช,A1,Food & Drink
+a1-661,Saturday,noun,คำนาม,วันเสาร์,A1,"Time, Numbers & Measurement"
+a1-662,say,verb,คำกริยา,พูด,A1,Communication & Language
+a1-663,school,noun,คำนาม,โรงเรียน,A1,Education & Learning
+a1-664,science,noun,คำนาม,วิทยาศาสตร์,A1,Science & Technology
+a1-665,scientist,noun,คำนาม,นักวิทยาศาสตร์,A1,Science & Technology
+a1-666,second,determiner,คำกำหนดนาม,ที่สอง; ลำดับที่สอง,A1,"Time, Numbers & Measurement"
+a1-667,second,noun,คำนาม,วินาที,A1,"Time, Numbers & Measurement"
+a1-668,section,noun,คำนาม,ส่วน; หมวด,A1,Ideas & Abstract Concepts
+a1-669,see,verb,คำกริยา,เห็น,A1,Actions & Processes
+a1-670,sell,verb,คำกริยา,ขาย,A1,Business & Finance
+a1-671,send,verb,คำกริยา,ส่ง,A1,Actions & Processes
+a1-672,sentence,noun,คำนาม,ประโยค,A1,Communication & Language
+a1-673,September,noun,คำนาม,กันยายน,A1,"Time, Numbers & Measurement"
+a1-674,seven,numeral,คำบอกจำนวน,เจ็ด,A1,"Time, Numbers & Measurement"
+a1-675,seventeen,numeral,คำบอกจำนวน,สิบเจ็ด,A1,"Time, Numbers & Measurement"
+a1-676,seventy,numeral,คำบอกจำนวน,เจ็ดสิบ,A1,"Time, Numbers & Measurement"
+a1-677,share,verb,คำกริยา,แบ่งให้,A1,Business & Finance
+a1-678,she,pronoun,คำสรรพนาม,เธอ,A1,General & Function Words
+a1-679,sheep,noun,คำนาม,แกะ,A1,Animals & Plants
+a1-680,shirt,noun,คำนาม,เสื้อเชิ้ต,A1,Home & Daily Life
+a1-681,shoe,noun,คำนาม,รองเท้า,A1,Home & Daily Life
+a1-682,shop,noun; verb,คำนาม; คำกริยา,ซื้อของ,A1,Business & Finance
+a1-683,shopping,noun,คำนาม,การซื้อของ,A1,Business & Finance
+a1-684,short,adjective,คำคุณศัพท์,สั้น,A1,"Time, Numbers & Measurement"
+a1-685,should,modal verb; verb,กริยาช่วยแสดงทัศนภาวะ; คำกริยา,ควร,A1,General & Function Words
+a1-686,show,verb; noun,คำกริยา; คำนาม,แสดงให้เห็น,A1,"Arts, Culture & Media"
+a1-687,shower,noun,คำนาม,ฝักบัว; อาบน้ำฝักบัว,A1,Home & Daily Life
+a1-688,sick,adjective,คำคุณศัพท์,ป่วย,A1,Body & Health
+a1-689,similar,adjective,คำคุณศัพท์,คล้ายกัน,A1,Ideas & Abstract Concepts
+a1-690,sing,verb,คำกริยา,ร้องเพลง,A1,"Arts, Culture & Media"
+a1-691,singer,noun,คำนาม,นักร้อง,A1,"Arts, Culture & Media"
+a1-692,sister,noun,คำนาม,พี่สาว; น้องสาว,A1,People & Relationships
+a1-693,sit,verb,คำกริยา,นั่ง,A1,Actions & Processes
+a1-694,situation,noun,คำนาม,สถานการณ์,A1,Ideas & Abstract Concepts
+a1-695,six,numeral,คำบอกจำนวน,หก,A1,"Time, Numbers & Measurement"
+a1-696,sixteen,numeral,คำบอกจำนวน,สิบหก,A1,"Time, Numbers & Measurement"
+a1-697,sixty,numeral,คำบอกจำนวน,หกสิบ,A1,"Time, Numbers & Measurement"
+a1-698,skill,noun,คำนาม,ทักษะ,A1,Ideas & Abstract Concepts
+a1-699,skirt,noun,คำนาม,กระโปรง,A1,Home & Daily Life
+a1-700,sleep,verb,คำกริยา,การนอนหลับ,A1,Body & Health
+a1-701,slow,adjective,คำคุณศัพท์,ทำให้ช้าลง,A1,Ideas & Abstract Concepts
+a1-702,small,adjective,คำคุณศัพท์,เล็ก,A1,"Time, Numbers & Measurement"
+a1-703,smart,adjective,คำคุณศัพท์,ฉลาด,A1,Personality & Emotions
+a1-704,snake,noun,คำนาม,งู,A1,Animals & Plants
+a1-705,snow,noun; verb,คำนาม; คำกริยา,หิมะตก,A1,Nature & Environment
+a1-706,so,adverb; conjunction,คำกริยาวิเศษณ์; คำสันธาน,ดังนั้น,A1,General & Function Words
+a1-707,some,determiner; pronoun,คำกำหนดนาม; คำสรรพนาม,บ้าง,A1,General & Function Words
+a1-708,somebody,pronoun,คำสรรพนาม,บางคน,A1,General & Function Words
+a1-709,someone,pronoun,คำสรรพนาม,บางคน,A1,General & Function Words
+a1-710,something,pronoun,คำสรรพนาม,บางสิ่ง,A1,General & Function Words
+a1-711,sometimes,adverb,คำกริยาวิเศษณ์,บางครั้ง,A1,General & Function Words
+a1-712,son,noun,คำนาม,ลูกชาย,A1,People & Relationships
+a1-713,song,noun,คำนาม,เพลง,A1,"Arts, Culture & Media"
+a1-714,soon,adverb,คำกริยาวิเศษณ์,ในไม่ช้า,A1,"Time, Numbers & Measurement"
+a1-715,sorry,adjective; interjection,คำคุณศัพท์; คำอุทาน,เสียใจ; ขอโทษ,A1,Personality & Emotions
+a1-716,sound,noun; verb,คำนาม; คำกริยา,เสียง,A1,"Arts, Culture & Media"
+a1-717,soup,noun,คำนาม,ซุป,A1,Food & Drink
+a1-718,south,noun; adjective; adverb,คำนาม; คำคุณศัพท์; คำกริยาวิเศษณ์,ทิศใต้; ไปทางใต้,A1,Places & Geography
+a1-719,space,noun,คำนาม,พื้นที่; อวกาศ,A1,Science & Technology
+a1-720,speak,verb,คำกริยา,พูด,A1,Communication & Language
+a1-721,special,adjective,คำคุณศัพท์,พิเศษ,A1,Ideas & Abstract Concepts
+a1-722,spell,verb,คำกริยา,สะกด,A1,Communication & Language
+a1-723,spelling,noun,คำนาม,การสะกดคำ,A1,Communication & Language
+a1-724,spend,verb,คำกริยา,ใช้จ่าย,A1,Business & Finance
+a1-725,sport,noun,คำนาม,กีฬา,A1,Sports & Leisure
+a1-726,spring,noun,คำนาม,ฤดูใบไม้ผลิ,A1,Nature & Environment
+a1-727,stand,verb,คำกริยา,ยืน,A1,Actions & Processes
+a1-728,star,noun,คำนาม,ดาว; ดารา; บุคคลที่มีชื่อเสียง,A1,"Arts, Culture & Media"
+a1-729,start,verb,คำกริยา,เริ่ม,A1,Actions & Processes
+a1-730,statement,noun,คำนาม,คำแถลง; ข้อความ; คำกล่าว,A1,Communication & Language
+a1-731,station,noun,คำนาม,สถานี,A1,Travel & Transport
+a1-732,stay,verb,คำกริยา,พักอยู่,A1,Home & Daily Life
+a1-733,still,adverb,คำกริยาวิเศษณ์,ยังคง,A1,General & Function Words
+a1-734,stop,verb; noun,คำกริยา; คำนาม,หยุด,A1,Actions & Processes
+a1-735,store,noun,คำนาม,เก็บรักษา,A1,Actions & Processes
+a1-736,story,noun,คำนาม,เรื่องราว,A1,"Arts, Culture & Media"
+a1-737,street,noun,คำนาม,ถนน,A1,Places & Geography
+a1-738,strong,adjective,คำคุณศัพท์,แข็งแรง,A1,Body & Health
+a1-739,student,noun,คำนาม,นักเรียน,A1,Education & Learning
+a1-740,study,noun; verb,คำนาม; คำกริยา,"เรียน, ศึกษา",A1,Education & Learning
+a1-741,style,noun,คำนาม,สไตล์,A1,"Arts, Culture & Media"
+a1-742,subject,noun,คำนาม,"วิชา, หัวข้อ",A1,Education & Learning
+a1-743,success,noun,คำนาม,ความสำเร็จ,A1,Ideas & Abstract Concepts
+a1-744,sugar,noun,คำนาม,น้ำตาล,A1,Food & Drink
+a1-745,summer,noun,คำนาม,ฤดูร้อน,A1,Nature & Environment
+a1-746,sun,noun,คำนาม,ดวงอาทิตย์,A1,Nature & Environment
+a1-747,Sunday,noun,คำนาม,วันอาทิตย์,A1,"Time, Numbers & Measurement"
+a1-748,supermarket,noun,คำนาม,ซูเปอร์มาร์เก็ต,A1,Business & Finance
+a1-749,sure,adjective,คำคุณศัพท์,แน่ใจ,A1,Personality & Emotions
+a1-750,sweater,noun,คำนาม,เสื้อกันหนาว,A1,Home & Daily Life
+a1-751,swim,verb,คำกริยา,ว่ายน้ำ,A1,Sports & Leisure
+a1-752,swimming,noun,คำนาม,ว่ายน้ำ,A1,Sports & Leisure
+a1-753,table,noun,คำนาม,ตาราง,A1,Home & Daily Life
+a1-754,take,verb,คำกริยา,ใช้เวลา,A1,Actions & Processes
+a1-755,talk,verb,คำกริยา,คุย,A1,Communication & Language
+a1-756,tall,adjective,คำคุณศัพท์,สูง,A1,Ideas & Abstract Concepts
+a1-757,taxi,noun,คำนาม,รถแท็กซี่,A1,Travel & Transport
+a1-758,tea,noun,คำนาม,ชา,A1,Food & Drink
+a1-759,teach,verb,คำกริยา,สอน,A1,Education & Learning
+a1-760,teacher,noun,คำนาม,ครู,A1,Education & Learning
+a1-761,team,noun,คำนาม,ทีมงาน,A1,Work & Careers
+a1-762,teenager,noun,คำนาม,วัยโจ๋,A1,People & Relationships
+a1-763,telephone,noun; verb,คำนาม; คำกริยา,โทรศัพท์หา,A1,Communication & Language
+a1-764,television,noun,คำนาม,โทรทัศน์,A1,"Arts, Culture & Media"
+a1-765,tell,verb,คำกริยา,บอก,A1,Communication & Language
+a1-766,ten,numeral,คำบอกจำนวน,สิบ,A1,"Time, Numbers & Measurement"
+a1-767,tennis,noun,คำนาม,เทนนิส,A1,Sports & Leisure
+a1-768,terrible,adjective,คำคุณศัพท์,"ที่แย่มาก, เลวร้าย",A1,Personality & Emotions
+a1-769,test,noun; verb,คำนาม; คำกริยา,ทดสอบ,A1,Education & Learning
+a1-770,text,noun,คำนาม,ข้อความ; เนื้อความ; ตัวบท,A1,Communication & Language
+a1-771,than,conjunction,คำสันธาน,กว่า,A1,General & Function Words
+a1-772,thank,verb,คำกริยา,ขอบคุณ,A1,General & Function Words
+a1-773,thanks,interjection; noun,คำอุทาน; คำนาม,ขอบคุณ; คำขอบคุณ,A1,General & Function Words
+a1-774,that,determiner; pronoun; conjunction,คำกำหนดนาม; คำสรรพนาม; คำสันธาน,นั้น; ว่า; ถึงขนาดนั้น,A1,General & Function Words
+a1-775,the,article,คำนำหน้านาม,ที่,A1,General & Function Words
+a1-776,theater,noun,คำนาม,โรงละคร,A1,"Arts, Culture & Media"
+a1-777,their,determiner,คำกำหนดนาม,พวกเขา,A1,General & Function Words
+a1-778,them,pronoun,คำสรรพนาม,พวกเขา,A1,General & Function Words
+a1-779,then,adverb,คำกริยาวิเศษณ์,จากนั้น,A1,General & Function Words
+a1-780,there,adverb,คำกริยาวิเศษณ์,ที่นั่น,A1,General & Function Words
+a1-781,they,pronoun,คำสรรพนาม,พวกเขา,A1,General & Function Words
+a1-782,thing,noun,คำนาม,สิ่ง,A1,General & Function Words
+a1-783,think,verb,คำกริยา,คิด,A1,Ideas & Abstract Concepts
+a1-784,third,ordinal numeral,คำบอกลำดับ,ลำดับที่สาม; ที่สาม,A1,"Time, Numbers & Measurement"
+a1-785,thirsty,adjective,คำคุณศัพท์,กระหายน้ำ,A1,Food & Drink
+a1-786,thirteen,numeral,คำบอกจำนวน,สิบสาม,A1,"Time, Numbers & Measurement"
+a1-787,thirty,numeral,คำบอกจำนวน,สามสิบ,A1,"Time, Numbers & Measurement"
+a1-788,this,determiner; pronoun,คำกำหนดนาม; คำสรรพนาม,นี้; ถึงขนาดนี้,A1,General & Function Words
+a1-789,thousand,numeral,คำบอกจำนวน,หนึ่งพัน; พัน,A1,"Time, Numbers & Measurement"
+a1-790,three,numeral,คำบอกจำนวน,สาม,A1,"Time, Numbers & Measurement"
+a1-791,through,preposition; adverb,คำบุพบท; คำกริยาวิเศษณ์,ผ่าน,A1,General & Function Words
+a1-792,Thursday,noun,คำนาม,วันพฤหัสบดี,A1,"Time, Numbers & Measurement"
+a1-793,ticket,noun,คำนาม,ตั๋ว,A1,Travel & Transport
+a1-794,time,noun,คำนาม,เวลา,A1,"Time, Numbers & Measurement"
+a1-795,tired,adjective,คำคุณศัพท์,เหนื่อย,A1,Body & Health
+a1-796,title,noun,คำนาม,ชื่อเรื่อง,A1,Communication & Language
+a1-797,to,preposition,คำบุพบท,ไปยัง,A1,General & Function Words
+a1-798,today,adverb; noun,คำกริยาวิเศษณ์; คำนาม,ในวันนี้,A1,"Time, Numbers & Measurement"
+a1-799,together,adverb,คำกริยาวิเศษณ์,"ร่วมกัน, ด้วยกัน",A1,General & Function Words
+a1-800,toilet,noun,คำนาม,ห้องน้ำ,A1,Home & Daily Life
+a1-801,tomato,noun,คำนาม,มะเขือเทศ,A1,Food & Drink
+a1-802,tomorrow,adverb; noun,คำกริยาวิเศษณ์; คำนาม,ในวันพรุ่งนี้,A1,"Time, Numbers & Measurement"
+a1-803,tonight,adverb; noun,คำกริยาวิเศษณ์; คำนาม,ในคืนนี้,A1,"Time, Numbers & Measurement"
+a1-804,too,adverb,คำกริยาวิเศษณ์,เกินไป,A1,General & Function Words
+a1-805,tooth,noun,คำนาม,ฟัน,A1,Body & Health
+a1-806,topic,noun,คำนาม,หัวข้อ,A1,Communication & Language
+a1-807,tourist,noun,คำนาม,นักท่องเที่ยว,A1,Travel & Transport
+a1-808,town,noun,คำนาม,เมือง,A1,Places & Geography
+a1-809,traffic,noun,คำนาม,การจราจร,A1,Travel & Transport
+a1-810,train,noun,คำนาม,รถไฟ,A1,Travel & Transport
+a1-811,travel,verb; noun,คำกริยา; คำนาม,เดินทาง,A1,Travel & Transport
+a1-812,tree,noun,คำนาม,ต้นไม้,A1,Animals & Plants
+a1-813,trip,noun,คำนาม,การเดินทาง,A1,Travel & Transport
+a1-814,truck,noun,คำนาม,รถบรรทุก,A1,Travel & Transport
+a1-815,true,adjective,คำคุณศัพท์,จริง,A1,Ideas & Abstract Concepts
+a1-816,try,verb,คำกริยา,ลองทำ,A1,Actions & Processes
+a1-817,T-shirt,noun,คำนาม,เสื้อยืด,A1,Home & Daily Life
+a1-818,Tuesday,noun,คำนาม,วันอังคาร,A1,"Time, Numbers & Measurement"
+a1-819,turn,verb; noun,คำกริยา; คำนาม,เลี้ยว,A1,Actions & Processes
+a1-820,TV,noun,คำนาม,ทีวี,A1,"Arts, Culture & Media"
+a1-821,twelve,numeral,คำบอกจำนวน,สิบสอง,A1,"Time, Numbers & Measurement"
+a1-822,twenty,numeral,คำบอกจำนวน,ยี่สิบ,A1,"Time, Numbers & Measurement"
+a1-823,twice,adverb,คำกริยาวิเศษณ์,สองครั้ง,A1,"Time, Numbers & Measurement"
+a1-824,two,numeral,คำบอกจำนวน,สอง,A1,"Time, Numbers & Measurement"
+a1-825,type,noun,คำนาม,"ชนิด, ประเภท",A1,Ideas & Abstract Concepts
+a1-826,umbrella,noun,คำนาม,ร่ม,A1,Home & Daily Life
+a1-827,uncle,noun,คำนาม,ลุง,A1,People & Relationships
+a1-828,under,preposition; adverb,คำบุพบท; คำกริยาวิเศษณ์,ใต้,A1,General & Function Words
+a1-829,understand,verb,คำกริยา,เข้าใจ,A1,Actions & Processes
+a1-830,university,noun,คำนาม,มหาวิทยาลัย,A1,Education & Learning
+a1-831,until,conjunction; preposition,คำสันธาน; คำบุพบท,จนกระทั่ง,A1,General & Function Words
+a1-832,up,adverb; preposition,คำกริยาวิเศษณ์; คำบุพบท,ขึ้น,A1,General & Function Words
+a1-833,upstairs,adverb,คำกริยาวิเศษณ์,อยู่ชั้นบน,A1,Places & Geography
+a1-834,us,pronoun,คำสรรพนาม,พวกเรา,A1,General & Function Words
+a1-835,use,verb,คำกริยา,ใช้,A1,Actions & Processes
+a1-836,useful,adjective,คำคุณศัพท์,มีประโยชน์,A1,Ideas & Abstract Concepts
+a1-837,usually,adverb,คำกริยาวิเศษณ์,โดยปกติ,A1,General & Function Words
+a1-838,vacation,noun,คำนาม,วันหยุด,A1,Sports & Leisure
+a1-839,vegetable,noun,คำนาม,พืชผัก,A1,Food & Drink
+a1-840,very,adverb,คำกริยาวิเศษณ์,มาก,A1,General & Function Words
+a1-841,video,noun,คำนาม,วิดีโอ,A1,"Arts, Culture & Media"
+a1-842,visit,verb; noun,คำกริยา; คำนาม,ไปเยี่ยมชมหรือไปเยือน,A1,Travel & Transport
+a1-843,visitor,noun,คำนาม,ผู้เยี่ยมชม,A1,Travel & Transport
+a1-844,wait,verb,คำกริยา,รอ,A1,Actions & Processes
+a1-845,waiter,noun,คำนาม,บริกร,A1,Work & Careers
+a1-846,wake,verb,คำกริยา,ตื่น,A1,Actions & Processes
+a1-847,walk,verb; noun,คำกริยา; คำนาม,เดิน,A1,Actions & Processes
+a1-848,wall,noun,คำนาม,ผนัง,A1,Home & Daily Life
+a1-849,want,verb,คำกริยา,ต้องการ,A1,Actions & Processes
+a1-850,warm,adjective,คำคุณศัพท์,อุ่น,A1,Nature & Environment
+a1-851,wash,verb,คำกริยา,ล้าง,A1,Actions & Processes
+a1-852,watch,verb; noun,คำกริยา; คำนาม,"ดู, เฝ้าดู",A1,Actions & Processes
+a1-853,water,noun,คำนาม,รดน้ำ,A1,Nature & Environment
+a1-854,way,noun,คำนาม,เส้นทาง,A1,Travel & Transport
+a1-855,we,pronoun,คำสรรพนาม,เรา,A1,General & Function Words
+a1-856,wear,verb,คำกริยา,สวมใส่,A1,Actions & Processes
+a1-857,weather,noun,คำนาม,สภาพอากาศ,A1,Nature & Environment
+a1-858,website,noun,คำนาม,เว็บไซต์,A1,Science & Technology
+a1-859,Wednesday,noun,คำนาม,วันพุธ,A1,"Time, Numbers & Measurement"
+a1-860,week,noun,คำนาม,สัปดาห์,A1,"Time, Numbers & Measurement"
+a1-861,weekend,noun,คำนาม,วันสุดสัปดาห์,A1,"Time, Numbers & Measurement"
+a1-862,welcome,interjection; verb; adjective,คำอุทาน; คำกริยา; คำคุณศัพท์,ซึ่งเป็นที่ยินดี; การต้อนรับ,A1,General & Function Words
+a1-863,well,adverb; adjective; interjection,คำกริยาวิเศษณ์; คำคุณศัพท์; คำอุทาน,ได้ดี,A1,General & Function Words
+a1-864,west,noun; adjective; adverb,คำนาม; คำคุณศัพท์; คำกริยาวิเศษณ์,ทิศตะวันตก; ไปทางตะวันตก,A1,Places & Geography
+a1-865,what,pronoun; determiner,คำสรรพนาม; คำกำหนดนาม,อะไร,A1,General & Function Words
+a1-866,when,adverb; pronoun; conjunction,คำกริยาวิเศษณ์; คำสรรพนาม; คำสันธาน,เมื่อ; เวลาไหน,A1,General & Function Words
+a1-867,where,adverb; conjunction,คำกริยาวิเศษณ์; คำสันธาน,ที่ไหน,A1,General & Function Words
+a1-868,which,pronoun; determiner,คำสรรพนาม; คำกำหนดนาม,คันไหน,A1,General & Function Words
+a1-869,white,adjective; noun,คำคุณศัพท์; คำนาม,ที่เป็นสีขาว,A1,Ideas & Abstract Concepts
+a1-870,who,pronoun,คำสรรพนาม,ใคร,A1,General & Function Words
+a1-871,why,adverb,คำกริยาวิเศษณ์,ทำไม,A1,General & Function Words
+a1-872,wife,noun,คำนาม,ภรรยา,A1,People & Relationships
+a1-873,will,modal verb; verb,กริยาช่วยแสดงทัศนภาวะ; คำกริยา,จะ,A1,General & Function Words
+a1-874,win,verb,คำกริยา,ชนะ,A1,Actions & Processes
+a1-875,window,noun,คำนาม,หน้าต่าง,A1,Home & Daily Life
+a1-876,wine,noun,คำนาม,ไวน์,A1,Food & Drink
+a1-877,winter,noun,คำนาม,ฤดูหนาว,A1,Nature & Environment
+a1-878,with,preposition,คำบุพบท,ด้วย,A1,General & Function Words
+a1-879,without,preposition,คำบุพบท,โดยไม่ต้อง,A1,General & Function Words
+a1-880,woman,noun,คำนาม,ผู้หญิง,A1,People & Relationships
+a1-881,wonderful,adjective,คำคุณศัพท์,วิเศษมาก,A1,Personality & Emotions
+a1-882,word,noun,คำนาม,คำ,A1,Communication & Language
+a1-883,work,verb; noun,คำกริยา; คำนาม,ทำงาน,A1,Work & Careers
+a1-884,worker,noun,คำนาม,คนงาน,A1,Work & Careers
+a1-885,world,noun,คำนาม,โลก,A1,Places & Geography
+a1-886,would,modal verb; verb,กริยาช่วยแสดงทัศนภาวะ; คำกริยา,จะ,A1,General & Function Words
+a1-887,write,verb,คำกริยา,เขียน,A1,Communication & Language
+a1-888,writer,noun,คำนาม,นักเขียน,A1,Communication & Language
+a1-889,writing,noun,คำนาม,การเขียน,A1,Communication & Language
+a1-890,wrong,adjective,คำคุณศัพท์,ผิด; ความผิด,A1,Ideas & Abstract Concepts
+a1-891,yard,noun,คำนาม,"สนาม, หลา",A1,Places & Geography
+a1-892,yeah,interjection,คำอุทาน,ใช่,A1,General & Function Words
+a1-893,year,noun,คำนาม,ปี,A1,"Time, Numbers & Measurement"
+a1-894,yellow,adjective; noun,คำคุณศัพท์; คำนาม,ที่เป็นสีเหลือง,A1,Ideas & Abstract Concepts
+a1-895,yes,interjection,คำอุทาน,ใช่,A1,General & Function Words
+a1-896,yesterday,adverb; noun,คำกริยาวิเศษณ์; คำนาม,เมื่อวาน,A1,"Time, Numbers & Measurement"
+a1-897,you,pronoun,คำสรรพนาม,คุณ,A1,General & Function Words
+a1-898,young,adjective,คำคุณศัพท์,คนหนุ่มสาว,A1,People & Relationships
+a1-899,your,determiner,คำกำหนดนาม,ของคุณ,A1,General & Function Words
+a1-900,yourself,pronoun,คำสรรพนาม,ตัวคุณเอง,A1,People & Relationships

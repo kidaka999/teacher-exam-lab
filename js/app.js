@@ -1253,21 +1253,83 @@ $("#nextQuestion").addEventListener("click",()=>{if(currentIndex<examQuestions.l
 $("#submitExam").addEventListener("click",()=>finishExam(false));
 
 // A1 vocabulary practice: bilingual prompt direction, four randomized answers + E = ไม่รู้.
+
+// CEFR vocabulary counts and availability
 const vocabCounts = getVocabularyCounts();
 const levelAvailability = getLevelAvailability();
-$("#vocabBankCount").textContent = vocabCounts.all.toLocaleString("th-TH");
-$("#vocabHeaderCount").textContent = vocabCounts.all.toLocaleString("th-TH");
-["A1","A2","B1","B2"].forEach(level=>$("#count"+level).textContent=vocabCounts[level].toLocaleString("th-TH"));
-$("#countAll").textContent=vocabCounts.all.toLocaleString("th-TH");
-if(levelAvailability.C1 || levelAvailability.C2) $(".level-all b").textContent="A1–C2";
-["C1","C2"].forEach(level=>{
-  const pending = $(`.level-pending[data-level='${level}']`);
-  if(!levelAvailability[level]) return;
-  const input = pending.querySelector("input");
-  input.disabled = false;
-  pending.classList.remove("level-pending");
-  pending.querySelector("small").innerHTML = `Available · <i>${vocabCounts[level].toLocaleString("th-TH")}</i> คำ`;
+
+const CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+
+// Update total vocabulary counts
+$("#vocabBankCount").textContent =
+  vocabCounts.all.toLocaleString("th-TH");
+
+$("#vocabHeaderCount").textContent =
+  vocabCounts.all.toLocaleString("th-TH");
+
+// Update individual CEFR level counts
+CEFR_LEVELS.forEach(level => {
+  const countEl = $(`#count${level}`);
+
+  if (countEl) {
+    countEl.textContent =
+      (vocabCounts[level] ?? 0).toLocaleString("th-TH");
+  }
 });
+
+// Update all-level count
+$("#countAll").textContent =
+  vocabCounts.all.toLocaleString("th-TH");
+
+// Determine highest available CEFR level
+const highestAvailableLevel = ["C2", "C1", "B2", "B1", "A2", "A1"]
+  .find(level => levelAvailability[level]) || "B2";
+
+$(".level-all b").textContent = `A1–${highestAvailableLevel}`;
+
+// Update C1 and C2 cards
+const levelDescriptions = {
+  C1: "Advanced",
+  C2: "Proficiency"
+};
+
+["C1", "C2"].forEach(level => {
+  // Find card using data-level, not level-pending
+  const card = $(`[data-level="${level}"]`);
+
+  if (!card) {
+    console.warn(`CEFR card not found: ${level}`);
+    return;
+  }
+
+  const input = card.querySelector(
+    `input[name="vocabLevel"][value="${level}"]`
+  );
+
+  const small = card.querySelector("small");
+
+  const count = vocabCounts[level] ?? 0;
+  const available = Boolean(levelAvailability[level]) && count > 0;
+
+  // Enable or disable the level
+  if (input) {
+    input.disabled = !available;
+  }
+
+  // Apply pending style only when unavailable
+  card.classList.toggle("level-pending", !available);
+
+  // Update card description and count
+  if (small) {
+    if (available) {
+      small.innerHTML =
+        `${levelDescriptions[level]} · <i id="count${level}">${count.toLocaleString("th-TH")}</i> คำ`;
+    } else {
+      small.textContent = "Coming soon";
+    }
+  }
+});
+
 function resetVocabSetup(){
   clearTimeout(vocabFlashTimer);
   vocabFlashTimer=null;

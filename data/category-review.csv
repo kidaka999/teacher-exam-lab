@@ -1,0 +1,72 @@
+﻿ID,English,POS,POS_TH,Meaning_TH,CEFR,Category,Reason,Confidence,SourceFile
+a1-016,again,adverb,คำกริยาวิเศษณ์,อีกครั้ง,A1,General & Function Words,function_pos_fallback,0.98,a1-vocabulary.csv
+a1-614,pretty,adjective; adverb,คำคุณศัพท์; คำกริยาวิเศษณ์,ค่อนข้าง,A1,General & Function Words,function_pos_fallback,0.98,a1-vocabulary.csv
+a1-626,quickly,adverb,คำกริยาวิเศษณ์,อย่างรวดเร็ว,A1,General & Function Words,function_pos_fallback,0.98,a1-vocabulary.csv
+a1-659,same,adjective; pronoun; adverb,คำคุณศัพท์; คำสรรพนาม; คำกริยาวิเศษณ์,เดียวกัน; แบบเดียวกัน,A1,General & Function Words,function_pos_fallback,0.98,a1-vocabulary.csv
+a1-799,together,adverb,คำกริยาวิเศษณ์,"ร่วมกัน, ด้วยกัน",A1,General & Function Words,function_pos_fallback,0.98,a1-vocabulary.csv
+a2-0027,anymore,adv.,คำกริยาวิเศษณ์,อีกต่อไป,A2,General & Function Words,general_fallback,0.98,a2-vocabulary.csv
+a2-0028,anyway,adv.,คำกริยาวิเศษณ์,อยู่แล้ว,A2,General & Function Words,general_fallback,0.98,a2-vocabulary.csv
+a2-0056,badly,adv.,คำกริยาวิเศษณ์,ไม่ดี,A2,General & Function Words,general_fallback,0.98,a2-vocabulary.csv
+a2-0183,definitely,adv.,คำกริยาวิเศษณ์,แน่นอน,A2,General & Function Words,general_fallback,0.98,a2-vocabulary.csv
+a2-0223,easily,adv.,คำกริยาวิเศษณ์,ได้อย่างง่ายดาย,A2,General & Function Words,general_fallback,0.98,a2-vocabulary.csv
+a2-0245,especially,adv.,คำกริยาวิเศษณ์,โดยเฉพาะอย่างยิ่ง,A2,General & Function Words,general_fallback,0.98,a2-vocabulary.csv
+a2-0251,exactly,adv.,คำกริยาวิเศษณ์,อย่างแน่นอน,A2,General & Function Words,general_fallback,0.98,a2-vocabulary.csv
+a2-0253,except,prep.,คำบุพบท,ยกเว้น / เว้นแต่ว่า,A2,General & Function Words,general_fallback,0.98,a2-vocabulary.csv
+a2-0263,extremely,adv.,คำกริยาวิเศษณ์,อย่างยิ่ง,A2,General & Function Words,general_fallback,0.98,a2-vocabulary.csv
+a2-0352,including,prep.,คำบุพบท,รวมไปถึง,A2,General & Function Words,general_fallback,0.98,a2-vocabulary.csv
+a2-0362,instead,adv.,คำกริยาวิเศษณ์,แทนที่จะ,A2,General & Function Words,general_fallback,0.98,a2-vocabulary.csv
+a2-0418,loudly,adv.,คำกริยาวิเศษณ์,อย่างดัง,A2,General & Function Words,general_fallback,0.98,a2-vocabulary.csv
+a2-0451,mostly,adv.,คำกริยาวิเศษณ์,ส่วนใหญ่,A2,General & Function Words,general_fallback,0.98,a2-vocabulary.csv
+a2-0460,nearly,adv.,คำกริยาวิเศษณ์,เกือบ,A2,General & Function Words,general_fallback,0.98,a2-vocabulary.csv
+a2-0470,normally,adv.,คำกริยาวิเศษณ์,ปกติ,A2,General & Function Words,general_fallback,0.98,a2-vocabulary.csv
+a2-0501,per,prep.,คำบุพบท,ต่อ,A2,General & Function Words,general_fallback,0.98,a2-vocabulary.csv
+a2-0552,quietly,adv.,คำกริยาวิเศษณ์,อย่างเงียบ ๆ,A2,General & Function Words,general_fallback,0.98,a2-vocabulary.csv
+a2-0652,slowly,adv.,คำกริยาวิเศษณ์,อย่างช้า ๆ,A2,General & Function Words,general_fallback,0.98,a2-vocabulary.csv
+a2-0750,unfortunately,adv.,คำกริยาวิเศษณ์,น่าเสียดาย,A2,General & Function Words,general_fallback,0.98,a2-vocabulary.csv
+a2-0790,wow,exclam.,คำอุทาน,ว้าว,A2,General & Function Words,function_pos_fallback,0.98,a2-vocabulary.csv
+b1-0001,absolutely,adv.,คำกริยาวิเศษณ์,อย่างแน่นอน,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0268,generally,adv.,คำกริยาวิเศษณ์,โดยทั่วไป,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0287,hardly,adv.,คำกริยาวิเศษณ์,แทบจะไม่,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0290,heavily,adv.,คำกริยาวิเศษณ์,อย่างหนัก,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0317,incredibly,adv.,คำกริยาวิเศษณ์,อย่างไม่น่าเชื่อ,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0318,indeed,adv.,คำกริยาวิเศษณ์,แน่นอน,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0372,mainly,adv.,คำกริยาวิเศษณ์,ส่วนใหญ่,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0376,meanwhile,adv.,คำกริยาวิเศษณ์,ในระหว่างนั้น,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0396,necessarily,adv.,คำกริยาวิเศษณ์,โดยจำเป็น,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0403,obviously,adv.,คำกริยาวิเศษณ์,เห็นได้ชัด,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0412,originally,adv.,คำกริยาวิเศษณ์,เดิมที,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0422,particularly,adv.,คำกริยาวิเศษณ์,โดยเฉพาะอย่างยิ่ง,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0428,perfectly,adv.,คำกริยาวิเศษณ์,อย่างสมบูรณ์แบบ,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0453,possibly,adv.,คำกริยาวิเศษณ์,อาจจะ,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0484,properly,adv.,คำกริยาวิเศษณ์,อย่างเหมาะสม,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0501,rarely,adv.,คำกริยาวิเศษณ์,ไม่บ่อย,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0575,similarly,adv.,คำกริยาวิเศษณ์,ในทำนองเดียวกัน,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0576,simply,adv.,คำกริยาวิเศษณ์,เพียงแค่,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0580,slightly,adv.,คำกริยาวิเศษณ์,เล็กน้อย,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0586,specifically,adv.,คำกริยาวิเศษณ์,โดยเฉพาะ,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0603,strongly,adv.,คำกริยาวิเศษณ์,อย่างยิ่ง,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0615,surely,adv.,คำกริยาวิเศษณ์,แน่นอน,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0632,therefore,adv.,คำกริยาวิเศษณ์,ดังนั้น,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0633,though,"conj., adv.","คำสันธาน, คำกริยาวิเศษณ์",แม้ว่า,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0644,totally,adv.,คำกริยาวิเศษณ์,โดยสิ้นเชิง,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0656,typically,adv.,คำกริยาวิเศษณ์,โดยทั่วไปแล้ว,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0665,unless,conj.,คำสันธาน,เว้นแต่,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0666,unlike,prep.,คำบุพบท,ไม่เหมือน,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0690,whatever,det./pron.,det./pron.,อะไรก็ตามที่,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b1-0692,whether,conj.,คำสันธาน,ไม่ว่า/หรือไม่,B1,General & Function Words,general_fallback,0.98,b1-vocabulary.csv
+b2-0029,apparently,adv.,คำกริยาวิเศษณ์,เห็นได้ชัดว่า,B2,General & Function Words,general_fallback,0.98,b2-vocabulary.csv
+b2-0203,entirely,adv.,คำกริยาวิเศษณ์,โดยสิ้นเชิง,B2,General & Function Words,general_fallback,0.98,b2-vocabulary.csv
+b2-0245,fully,adv.,คำกริยาวิเศษณ์,อย่างเต็มที่,B2,General & Function Words,general_fallback,0.98,b2-vocabulary.csv
+b2-0249,furthermore,adv.,คำกริยาวิเศษณ์,นอกจากนี้,B2,General & Function Words,general_fallback,0.98,b2-vocabulary.csv
+b2-0320,largely,adv.,คำกริยาวิเศษณ์,ส่วนใหญ่,B2,General & Function Words,general_fallback,0.98,b2-vocabulary.csv
+b2-0363,nevertheless,adv.,คำกริยาวิเศษณ์,อย่างไรก็ตาม,B2,General & Function Words,general_fallback,0.98,b2-vocabulary.csv
+b2-0385,otherwise,adv.,คำกริยาวิเศษณ์,มิฉะนั้น,B2,General & Function Words,general_fallback,0.98,b2-vocabulary.csv
+b2-0394,partly,adv.,คำกริยาวิเศษณ์,บางส่วน,B2,General & Function Words,general_fallback,0.98,b2-vocabulary.csv
+b2-0445,relatively,adv.,คำกริยาวิเศษณ์,ค่อนข้าง,B2,General & Function Words,general_fallback,0.98,b2-vocabulary.csv
+b2-0501,significantly,adv.,คำกริยาวิเศษณ์,อย่างมีนัยสำคัญ,B2,General & Function Words,general_fallback,0.98,b2-vocabulary.csv
+b2-0510,somewhat,adv.,คำกริยาวิเศษณ์,ค่อนข้าง,B2,General & Function Words,general_fallback,0.98,b2-vocabulary.csv
+b2-0548,thus,adv.,คำกริยาวิเศษณ์,ดังนั้น,B2,General & Function Words,general_fallback,0.98,b2-vocabulary.csv
+b2-0556,truly,adv.,คำกริยาวิเศษณ์,อย่างแท้จริง,B2,General & Function Words,general_fallback,0.98,b2-vocabulary.csv
+b2-0587,whereas,conj.,คำสันธาน,ในขณะที่,B2,General & Function Words,general_fallback,0.98,b2-vocabulary.csv
+b2-0588,wherever,conj.,คำสันธาน,ที่ไหนก็ได้,B2,General & Function Words,general_fallback,0.98,b2-vocabulary.csv
+b2-0591,widely,adv.,คำกริยาวิเศษณ์,อย่างกว้างขวาง,B2,General & Function Words,general_fallback,0.98,b2-vocabulary.csv

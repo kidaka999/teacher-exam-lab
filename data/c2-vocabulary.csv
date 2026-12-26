@@ -1,0 +1,585 @@
+﻿index,ID,English,POS,POS_TH,Meaning_TH,CEFR,Category
+0,c2-0001,abate,v.,คำกริยา,บรรเทาลง; ลดความรุนแรง,C2,Actions & Processes
+1,c2-0002,abdicate,v.,คำกริยา,สละราชสมบัติ; สละตำแหน่งหรือความรับผิดชอบ,C2,Society & Government
+2,c2-0003,aberration,n.,คำนาม,ความผิดปกติ; สิ่งที่เบี่ยงเบนจากปกติ,C2,Law & Crime
+3,c2-0004,abet,v.,คำกริยา,ช่วยเหลือหรือสนับสนุนการกระทำผิด,C2,Law & Crime
+4,c2-0005,abeyance,n.,คำนาม,ภาวะพักไว้ชั่วคราว; การระงับไว้,C2,Ideas & Abstract Concepts
+5,c2-0006,abhor,v.,คำกริยา,เกลียดชังอย่างยิ่ง; รังเกียจ,C2,Personality & Emotions
+6,c2-0007,abject,adj.,คำคุณศัพท์,ต่ำต้อยอย่างน่าเวทนา; สิ้นหวังอย่างยิ่ง,C2,Personality & Emotions
+7,c2-0008,abjure,v.,คำกริยา,สละหรือปฏิเสธความเชื่ออย่างเป็นทางการ,C2,"Arts, Culture & Media"
+8,c2-0009,abrogate,v.,คำกริยา,ยกเลิกกฎหมายหรือข้อตกลงอย่างเป็นทางการ,C2,Law & Crime
+9,c2-0010,abscond,v.,คำกริยา,หลบหนี; หลบหนีไปพร้อมเงินหรือทรัพย์สิน,C2,Law & Crime
+10,c2-0011,absolve,v.,คำกริยา,ยกโทษให้; ปลดเปลื้องจากความผิด,C2,Law & Crime
+11,c2-0012,abstain,v.,คำกริยา,งดเว้น; ไม่เข้าร่วมลงคะแนน,C2,Personality & Emotions
+12,c2-0013,abstinence,n.,คำนาม,การงดเว้น; การละเว้นจากสิ่งเสพติดหรือกิจกรรมบางอย่าง,C2,Body & Health
+13,c2-0014,abstruse,adj.,คำคุณศัพท์,เข้าใจยาก; ซับซ้อนมาก,C2,Body & Health
+14,c2-0015,abyss,n.,คำนาม,เหวลึก; ความลึกสุดหยั่ง,C2,Nature & Environment
+15,c2-0016,accede,v.,คำกริยา,ยินยอม; เข้ารับตำแหน่งหรือบัลลังก์,C2,Society & Government
+16,c2-0017,accentuate,v.,คำกริยา,เน้นให้เด่นชัด; ทำให้เห็นชัดขึ้น,C2,Communication & Language
+17,c2-0018,accolade,n.,คำนาม,เกียรติยศ; รางวัลหรือคำยกย่อง,C2,Society & Government
+18,c2-0019,accomplice,n.,คำนาม,ผู้สมรู้ร่วมคิด; ผู้ร่วมกระทำผิด,C2,Law & Crime
+19,c2-0020,accost,v.,คำกริยา,เข้าไปทักหรือเผชิญหน้าอย่างก้าวร้าว,C2,Personality & Emotions
+20,c2-0021,accredit,v.,คำกริยา,รับรองอย่างเป็นทางการ; มอบอำนาจให้,C2,Education & Learning
+21,c2-0022,accrue,v.,คำกริยา,สะสมเพิ่มขึ้น; เกิดผลประโยชน์สะสม,C2,Business & Finance
+22,c2-0023,acerbic,adj.,คำคุณศัพท์,เสียดสีอย่างเจ็บแสบ; ขมขื่น,C2,Personality & Emotions
+23,c2-0024,acquiesce,v.,คำกริยา,ยอมตามอย่างไม่เต็มใจ; ยอมรับโดยไม่โต้แย้ง,C2,Communication & Language
+24,c2-0025,acquiescence,n.,คำนาม,การยินยอมอย่างไม่เต็มใจ; การยอมตาม,C2,Ideas & Abstract Concepts
+25,c2-0026,acquit,v.,คำกริยา,ตัดสินให้พ้นผิด,C2,Law & Crime
+26,c2-0027,acrimonious,adj.,คำคุณศัพท์,ขมขื่นและเต็มไปด้วยความเกลียดชัง; เผ็ดร้อน,C2,Personality & Emotions
+27,c2-0028,acrimony,n.,คำนาม,ความขมขื่น; ความเป็นปฏิปักษ์,C2,Personality & Emotions
+28,c2-0029,acuity,n.,คำนาม,ความเฉียบคม; ความสามารถในการรับรู้,C2,Ideas & Abstract Concepts
+29,c2-0030,acumen,n.,คำนาม,ความเฉียบแหลม; ไหวพริบในการตัดสินใจ,C2,Personality & Emotions
+30,c2-0031,adage,n.,คำนาม,สุภาษิต; คำกล่าวที่สืบต่อกันมา,C2,Communication & Language
+31,c2-0032,adamant,adj.,คำคุณศัพท์,แน่วแน่ไม่เปลี่ยนใจ; ดื้อดึง,C2,Personality & Emotions
+32,c2-0033,adherence,n.,คำนาม,การยึดมั่น; การปฏิบัติตามอย่างเคร่งครัด,C2,Society & Government
+33,c2-0034,admonish,v.,คำกริยา,ตักเตือน; ว่ากล่าวอย่างจริงจัง,C2,Communication & Language
+34,c2-0035,adroit,adj.,คำคุณศัพท์,คล่องแคล่ว; เชี่ยวชาญและมีไหวพริบ,C2,Personality & Emotions
+35,c2-0036,adulation,n.,คำนาม,การยกยออย่างเกินจริง; การชื่นชมอย่างหลงใหล,C2,Society & Government
+36,c2-0037,advent,n.,คำนาม,การมาถึง; การเริ่มต้นของสิ่งสำคัญ,C2,"Time, Numbers & Measurement"
+37,c2-0038,adversary,n.,คำนาม,คู่ต่อสู้; ฝ่ายตรงข้าม,C2,Society & Government
+38,c2-0039,adversity,n.,คำนาม,ความยากลำบาก; เคราะห์ร้าย,C2,Body & Health
+39,c2-0040,aegis,n.,คำนาม,การคุ้มครอง; การอุปถัมภ์,C2,Society & Government
+40,c2-0041,affable,adj.,คำคุณศัพท์,เป็นมิตร; เข้าถึงง่าย,C2,People & Relationships
+41,c2-0042,affectation,n.,คำนาม,การเสแสร้ง; กิริยาท่าทางที่ไม่เป็นธรรมชาติ,C2,Body & Health
+42,c2-0043,affidavit,n.,คำนาม,คำให้การเป็นลายลักษณ์อักษรที่สาบานตน,C2,Law & Crime
+43,c2-0044,affinity,n.,คำนาม,ความผูกพัน; ความคล้ายคลึงหรือความชอบโดยธรรมชาติ,C2,Nature & Environment
+44,c2-0045,affliction,n.,คำนาม,ความทุกข์ทรมาน; โรคหรือปัญหาที่สร้างความเดือดร้อน,C2,Body & Health
+45,c2-0046,alacrity,n.,คำนาม,ความกระตือรือร้นและฉับไว,C2,Personality & Emotions
+46,c2-0047,alchemy,n.,คำนาม,การเล่นแร่แปรธาตุ; การเปลี่ยนแปลงอย่างน่าอัศจรรย์,C2,Science & Technology
+47,c2-0048,allegiance,n.,คำนาม,ความจงรักภักดี; ความภักดีต่อกลุ่มหรือบุคคล,C2,People & Relationships
+48,c2-0049,allegory,n.,คำนาม,เรื่องเปรียบเทียบเชิงสัญลักษณ์; อุปมานิทัศน์,C2,"Arts, Culture & Media"
+49,c2-0050,alleviate,v.,คำกริยา,บรรเทา; ทำให้ความเจ็บปวดหรือปัญหาลดลง,C2,Body & Health
+50,c2-0051,allude,v.,คำกริยา,กล่าวพาดพิง; อ้างถึงโดยไม่กล่าวตรง ๆ,C2,Communication & Language
+51,c2-0052,allusion,n.,คำนาม,การพาดพิง; การกล่าวถึงโดยนัย,C2,Communication & Language
+52,c2-0053,aloof,adj.,คำคุณศัพท์,วางตัวห่างเหิน; ไม่เป็นมิตร,C2,People & Relationships
+53,c2-0054,altercation,n.,คำนาม,การทะเลาะวิวาท; การโต้เถียงอย่างรุนแรง,C2,Society & Government
+54,c2-0055,altruistic,adj.,คำคุณศัพท์,เห็นแก่ผู้อื่น; เสียสละเพื่อผู้อื่น,C2,Personality & Emotions
+55,c2-0056,amalgamation,n.,คำนาม,การรวมเข้าด้วยกัน; การควบรวม,C2,Business & Finance
+56,c2-0057,ambiguity,n.,คำนาม,ความกำกวม; ความหมายที่ตีความได้หลายทาง,C2,Communication & Language
+57,c2-0058,ambivalent,adj.,คำคุณศัพท์,มีความรู้สึกสองจิตสองใจ; ลังเลเพราะมีทั้งสองด้าน,C2,Personality & Emotions
+58,c2-0059,ameliorate,v.,คำกริยา,ทำให้ดีขึ้น; ปรับปรุงให้ดีขึ้น,C2,Actions & Processes
+59,c2-0060,amenable,adj.,คำคุณศัพท์,พร้อมให้ความร่วมมือ; ยอมรับคำแนะนำได้,C2,People & Relationships
+60,c2-0061,anachronism,n.,คำนาม,สิ่งที่ผิดยุคสมัย; ความคลาดเคลื่อนทางเวลา,C2,"Arts, Culture & Media"
+61,c2-0062,analogous,adj.,คำคุณศัพท์,คล้ายคลึงกัน; เทียบเคียงกันได้,C2,Education & Learning
+62,c2-0063,anarchy,n.,คำนาม,ภาวะไร้รัฐบาลหรือกฎหมาย; ความไร้ระเบียบ,C2,Law & Crime
+63,c2-0064,anathema,n.,คำนาม,สิ่งที่รังเกียจอย่างยิ่ง; สิ่งต้องห้าม,C2,Society & Government
+64,c2-0065,anecdote,n.,คำนาม,เรื่องเล่าสั้น ๆ จากประสบการณ์; เกร็ดเล่า,C2,Communication & Language
+65,c2-0066,anguish,n.,คำนาม,ความเจ็บปวดรวดร้าวทางใจ; ความทุกข์ทรมาน,C2,Personality & Emotions
+66,c2-0067,animosity,n.,คำนาม,ความเป็นปฏิปักษ์; ความเกลียดชัง,C2,Personality & Emotions
+67,c2-0068,annihilation,n.,คำนาม,การทำลายล้างจนสิ้นซาก,C2,Actions & Processes
+68,c2-0069,anomaly,n.,คำนาม,ความผิดปกติ; สิ่งที่แตกต่างจากแบบแผน,C2,Law & Crime
+69,c2-0070,antagonise,v.,คำกริยา,ทำให้เป็นปรปักษ์; ยั่วยุให้ไม่พอใจ,C2,Communication & Language
+70,c2-0071,antecedent,n.,คำนาม,สิ่งที่เกิดก่อน; เหตุหรือปัจจัยก่อนหน้า,C2,Education & Learning
+71,c2-0072,antidote,n.,คำนาม,ยาแก้พิษ; สิ่งที่ช่วยแก้ผลเสีย,C2,Body & Health
+72,c2-0073,antipathy,n.,คำนาม,ความไม่ชอบอย่างรุนแรง; ความเกลียดชัง,C2,Personality & Emotions
+73,c2-0074,antiquated,adj.,คำคุณศัพท์,ล้าสมัย; เก่าเกินกว่าจะใช้ได้,C2,"Time, Numbers & Measurement"
+74,c2-0075,antiquity,n.,คำนาม,สมัยโบราณ; โบราณวัตถุ,C2,"Arts, Culture & Media"
+75,c2-0076,antithesis,n.,คำนาม,สิ่งที่ตรงกันข้ามอย่างสิ้นเชิง; ข้อเสนอที่ตรงข้าม,C2,Education & Learning
+76,c2-0077,apathetic,adj.,คำคุณศัพท์,ไม่แยแส; ขาดความสนใจหรือความกระตือรือร้น,C2,People & Relationships
+77,c2-0078,aperture,n.,คำนาม,ช่องเปิด; รูรับแสงของกล้อง,C2,Science & Technology
+78,c2-0079,apex,n.,คำนาม,จุดสูงสุด; ยอด,C2,Education & Learning
+79,c2-0080,aplomb,n.,คำนาม,ความมั่นใจและความสุขุม; ความนิ่ง,C2,Personality & Emotions
+80,c2-0081,apparition,n.,คำนาม,ภาพหลอน; สิ่งที่ปรากฏคล้ายผี,C2,"Arts, Culture & Media"
+81,c2-0082,appease,v.,คำกริยา,ทำให้สงบ; เอาใจเพื่อยุติความขัดแย้ง,C2,People & Relationships
+82,c2-0083,apprehension,n.,คำนาม,ความวิตกกังวล; ความเข้าใจหรือการรับรู้,C2,Personality & Emotions
+83,c2-0084,apprehensive,adj.,คำคุณศัพท์,วิตกกังวล; หวาดหวั่น,C2,Personality & Emotions
+84,c2-0085,aptitude,n.,คำนาม,ความถนัด; ความสามารถโดยธรรมชาติ,C2,Nature & Environment
+85,c2-0086,arbiter,n.,คำนาม,ผู้ชี้ขาด; ผู้ตัดสินข้อพิพาท,C2,Law & Crime
+86,c2-0087,arcane,adj.,คำคุณศัพท์,ลึกลับและเข้าใจยาก; เป็นความรู้เฉพาะกลุ่ม,C2,Body & Health
+87,c2-0088,archetype,n.,คำนาม,ต้นแบบ; แบบอย่างดั้งเดิม,C2,Education & Learning
+88,c2-0089,archipelago,n.,คำนาม,หมู่เกาะ,C2,Places & Geography
+89,c2-0090,ardour,n.,คำนาม,ความเร่าร้อน; ความกระตือรือร้นอย่างแรงกล้า,C2,Personality & Emotions
+90,c2-0091,arduous,adj.,คำคุณศัพท์,ยากลำบากและต้องใช้ความพยายามมาก,C2,Body & Health
+91,c2-0092,armistice,n.,คำนาม,การสงบศึก; ข้อตกลงหยุดรบชั่วคราว,C2,Society & Government
+92,c2-0093,arrogance,n.,คำนาม,ความหยิ่งยโส; ความทะนงตน,C2,Personality & Emotions
+93,c2-0094,artifice,n.,คำนาม,เล่ห์เหลี่ยม; กลวิธีที่ประดิษฐ์ขึ้น,C2,Communication & Language
+94,c2-0095,artisan,n.,คำนาม,ช่างฝีมือ; ผู้ผลิตงานหัตถกรรม,C2,People & Relationships
+95,c2-0096,ascendancy,n.,คำนาม,อำนาจหรืออิทธิพลเหนือกว่า; ความเป็นใหญ่,C2,Society & Government
+96,c2-0097,ascertain,v.,คำกริยา,ตรวจสอบให้แน่ชัด; สืบให้รู้แน่นอน,C2,Education & Learning
+97,c2-0098,aspersion,n.,คำนาม,คำกล่าวร้าย; การใส่ร้าย,C2,Communication & Language
+98,c2-0099,assiduous,adj.,คำคุณศัพท์,ขยันหมั่นเพียร; เอาใจใส่อย่างต่อเนื่อง,C2,People & Relationships
+99,c2-0100,assuage,v.,คำกริยา,บรรเทา; ทำให้ความรู้สึกลดลง,C2,Personality & Emotions
+100,c2-0101,astute,adj.,คำคุณศัพท์,เฉียบแหลม; มีไหวพริบในการตัดสินใจ,C2,Personality & Emotions
+101,c2-0102,atone,v.,คำกริยา,ชดใช้ความผิด; ไถ่บาป,C2,Law & Crime
+102,c2-0103,attrition,n.,คำนาม,การลดลงทีละน้อย; การสึกกร่อน; การสูญเสียกำลังคน,C2,"Time, Numbers & Measurement"
+103,c2-0104,audacity,n.,คำนาม,ความกล้าบ้าบิ่น; ความอุกอาจ,C2,Personality & Emotions
+104,c2-0105,augment,v.,คำกริยา,เพิ่มพูน; ขยายให้มากขึ้น,C2,Body & Health
+105,c2-0106,auspicious,adj.,คำคุณศัพท์,เป็นลางดี; มีแนวโน้มที่ดี,C2,Actions & Processes
+106,c2-0107,austere,adj.,คำคุณศัพท์,เข้มงวด; เรียบง่ายไม่หรูหรา; ขาดความอบอุ่น,C2,Personality & Emotions
+107,c2-0108,autocracy,n.,คำนาม,ระบอบเผด็จการที่ผู้ปกครองมีอำนาจเด็ดขาด,C2,Society & Government
+108,c2-0109,avarice,n.,คำนาม,ความโลภ; ความละโมบ,C2,Personality & Emotions
+109,c2-0110,aversion,n.,คำนาม,ความไม่ชอบอย่างมาก; ความรังเกียจ,C2,"Time, Numbers & Measurement"
+110,c2-0111,axiom,n.,คำนาม,สัจพจน์; ข้อความที่ยอมรับว่าเป็นจริงโดยไม่ต้องพิสูจน์,C2,Education & Learning
+111,c2-0112,backlash,n.,คำนาม,กระแสต่อต้านอย่างรุนแรง; ปฏิกิริยาตอบโต้,C2,Body & Health
+112,c2-0113,baleful,adj.,คำคุณศัพท์,เป็นภัย; มีลักษณะคุกคามหรือชั่วร้าย,C2,Personality & Emotions
+113,c2-0114,banal,adj.,คำคุณศัพท์,ธรรมดาจนซ้ำซาก; ไร้ความแปลกใหม่,C2,Communication & Language
+114,c2-0115,barrage,n.,คำนาม,การโจมตีหรือคำถามจำนวนมากอย่างต่อเนื่อง,C2,"Time, Numbers & Measurement"
+115,c2-0116,bastion,n.,คำนาม,ป้อมปราการ; แหล่งมั่นคงที่คุ้มครองสิ่งใดสิ่งหนึ่ง,C2,Society & Government
+116,c2-0117,beguile,v.,คำกริยา,ล่อลวง; ทำให้หลงใหลหรือเคลิบเคลิ้ม,C2,Actions & Processes
+117,c2-0118,behemoth,n.,คำนาม,สิ่งหรือองค์กรขนาดมหึมาและทรงอำนาจ,C2,"Time, Numbers & Measurement"
+118,c2-0119,belie,v.,คำกริยา,ขัดแย้งกับภาพที่เห็น; แสดงว่าไม่เป็นความจริง,C2,Education & Learning
+119,c2-0120,bellicose,adj.,คำคุณศัพท์,ชอบทะเลาะวิวาท; ก้าวร้าวพร้อมต่อสู้,C2,Personality & Emotions
+120,c2-0121,belligerent,adj.,คำคุณศัพท์,เป็นปฏิปักษ์; ก้าวร้าวและพร้อมต่อสู้,C2,Personality & Emotions
+121,c2-0122,bellwether,n.,คำนาม,ตัวบ่งชี้แนวโน้ม; ผู้นำที่ผู้อื่นทำตาม,C2,Society & Government
+122,c2-0123,bemoan,v.,คำกริยา,คร่ำครวญ; แสดงความเสียใจต่อสิ่งที่เกิดขึ้น,C2,Communication & Language
+123,c2-0124,benefactor,n.,คำนาม,ผู้มีอุปการคุณ; ผู้บริจาค,C2,People & Relationships
+124,c2-0125,benevolence,n.,คำนาม,ความเมตตากรุณา; ความปรารถนาดี,C2,Personality & Emotions
+125,c2-0126,benevolent,adj.,คำคุณศัพท์,เมตตากรุณา; มีเจตนาดี,C2,People & Relationships
+126,c2-0127,bequeath,v.,คำกริยา,ยกมรดกให้; มอบให้เป็นมรดก,C2,Law & Crime
+127,c2-0128,bequest,n.,คำนาม,ทรัพย์สินที่ยกให้เป็นมรดก,C2,Law & Crime
+128,c2-0129,berate,v.,คำกริยา,ตำหนิอย่างรุนแรง; ต่อว่า,C2,Communication & Language
+129,c2-0130,bereavement,n.,คำนาม,การสูญเสียบุคคลอันเป็นที่รัก; ความโศกเศร้าจากการสูญเสีย,C2,People & Relationships
+130,c2-0131,bereft,adj.,คำคุณศัพท์,สูญเสียสิ่งสำคัญ; ปราศจาก,C2,Personality & Emotions
+131,c2-0132,beseech,v.,คำกริยา,วิงวอน; ขอร้องอย่างจริงจัง,C2,Communication & Language
+132,c2-0133,beset,v.,คำกริยา,รุมเร้าด้วยปัญหา; คุกคามอย่างต่อเนื่อง,C2,Actions & Processes
+133,c2-0134,bestow,v.,คำกริยา,มอบให้; ประทาน,C2,Communication & Language
+134,c2-0135,bewitching,adj.,คำคุณศัพท์,มีเสน่ห์จนหลงใหล; น่าหลงใหล,C2,People & Relationships
+135,c2-0136,bigotry,n.,คำนาม,ความมีอคติอย่างรุนแรง; ความไม่ยอมรับความเห็นต่าง,C2,Society & Government
+136,c2-0137,blasphemy,n.,คำนาม,การดูหมิ่นสิ่งศักดิ์สิทธิ์; การหมิ่นศาสนา,C2,"Arts, Culture & Media"
+137,c2-0138,blithe,adj.,คำคุณศัพท์,ร่าเริงไร้กังวล; ไม่ใส่ใจความร้ายแรง,C2,People & Relationships
+138,c2-0139,boisterous,adj.,คำคุณศัพท์,อึกทึกครึกโครม; คึกคะนอง,C2,Personality & Emotions
+139,c2-0140,bombastic,adj.,คำคุณศัพท์,ใช้ถ้อยคำโอ้อวดเกินจริง; พูดใหญ่โต,C2,Communication & Language
+140,c2-0141,boon,n.,คำนาม,สิ่งที่เป็นประโยชน์หรือพรอันประเสริฐ,C2,Ideas & Abstract Concepts
+141,c2-0142,boorish,adj.,คำคุณศัพท์,หยาบคาย; ไร้มารยาท,C2,Body & Health
+142,c2-0143,bounty,n.,คำนาม,รางวัลนำจับ; ของกำนัล; ความอุดมสมบูรณ์,C2,Society & Government
+143,c2-0144,bourgeoisie,n.,คำนาม,ชนชั้นกระฎุมพี; ชนชั้นกลางที่มีทรัพย์สิน,C2,Society & Government
+144,c2-0145,brandish,v.,คำกริยา,แกว่งหรือชูสิ่งของอย่างข่มขู่,C2,Actions & Processes
+145,c2-0146,bravado,n.,คำนาม,การแสดงความกล้าหาญเพื่อปกปิดความกลัว; การวางท่า,C2,Personality & Emotions
+146,c2-0147,brevity,n.,คำนาม,ความสั้นกระชับ; การใช้คำอย่างประหยัด,C2,Communication & Language
+147,c2-0148,brinkmanship,n.,คำนาม,การเสี่ยงผลักสถานการณ์ให้ใกล้จุดวิกฤตเพื่อกดดันฝ่ายตรงข้าม,C2,Society & Government
+148,c2-0149,brusque,adj.,คำคุณศัพท์,ห้วน; พูดจาตรงกระด้าง,C2,Communication & Language
+149,c2-0150,bulwark,n.,คำนาม,ปราการป้องกัน; สิ่งที่ช่วยคุ้มครอง,C2,Society & Government
+150,c2-0151,burgeon,v.,คำกริยา,เติบโตหรือเพิ่มจำนวนอย่างรวดเร็ว,C2,"Time, Numbers & Measurement"
+151,c2-0152,buttress,"n., v.",คำนาม; คำกริยา,สิ่งค้ำยัน; สนับสนุนให้มั่นคง,C2,Actions & Processes
+152,c2-0153,cabal,n.,คำนาม,กลุ่มลับที่ร่วมกันวางแผนเพื่อผลประโยชน์,C2,Society & Government
+153,c2-0154,cacophony,n.,คำนาม,เสียงอึกทึกไม่ไพเราะ; ความสับสนของเสียง,C2,"Arts, Culture & Media"
+154,c2-0155,cadence,n.,คำนาม,จังหวะหรือท่วงทำนองของเสียงพูดหรือดนตรี,C2,"Arts, Culture & Media"
+155,c2-0156,cajole,v.,คำกริยา,เกลี้ยกล่อมด้วยคำพูดหวานหรือการประจบ,C2,Communication & Language
+156,c2-0157,calibre,n.,คำนาม,ระดับคุณภาพหรือความสามารถ; ขนาดเส้นผ่านศูนย์กลาง,C2,"Time, Numbers & Measurement"
+157,c2-0158,callous,adj.,คำคุณศัพท์,ใจดำ; ไม่รู้สึกเห็นอกเห็นใจ,C2,Personality & Emotions
+158,c2-0159,camaraderie,n.,คำนาม,ความสนิทสนมและสามัคคีในกลุ่ม,C2,People & Relationships
+159,c2-0160,candour,n.,คำนาม,ความตรงไปตรงมา; ความเปิดเผยจริงใจ,C2,Communication & Language
+160,c2-0161,cantankerous,adj.,คำคุณศัพท์,ขี้หงุดหงิด; ชอบหาเรื่องหรือโต้เถียง,C2,People & Relationships
+161,c2-0162,capitulate,v.,คำกริยา,ยอมจำนน; ยอมแพ้ต่อแรงกดดัน,C2,Actions & Processes
+162,c2-0163,capricious,adj.,คำคุณศัพท์,เปลี่ยนแปลงง่ายตามอารมณ์; คาดเดาไม่ได้,C2,Personality & Emotions
+163,c2-0164,castigate,v.,คำกริยา,ตำหนิหรือลงโทษอย่างรุนแรง,C2,Law & Crime
+164,c2-0165,cataclysm,n.,คำนาม,ภัยพิบัติครั้งใหญ่; เหตุการณ์เปลี่ยนแปลงรุนแรง,C2,Nature & Environment
+165,c2-0166,catharsis,n.,คำนาม,การระบายอารมณ์จนรู้สึกโล่งใจ; การชำระจิตใจ,C2,Personality & Emotions
+166,c2-0167,caustic,adj.,คำคุณศัพท์,กัดกร่อน; เสียดสีอย่างเจ็บแสบ,C2,Science & Technology
+167,c2-0168,caveat,n.,คำนาม,ข้อควรระวัง; เงื่อนไขหรือคำเตือนประกอบ,C2,Law & Crime
+168,c2-0169,censure,"n., v.",คำนาม; คำกริยา,การตำหนิอย่างเป็นทางการ; ตำหนิอย่างเป็นทางการ,C2,Law & Crime
+169,c2-0170,cessation,n.,คำนาม,การยุติ; การหยุดลง,C2,Actions & Processes
+170,c2-0171,chagrin,n.,คำนาม,ความผิดหวังหรืออับอายอย่างยิ่ง,C2,Law & Crime
+171,c2-0172,charlatan,n.,คำนาม,คนหลอกลวงที่แอบอ้างว่ามีความเชี่ยวชาญ,C2,Society & Government
+172,c2-0173,chasm,n.,คำนาม,ช่องว่างลึก; ความแตกต่างอย่างมาก,C2,"Time, Numbers & Measurement"
+173,c2-0174,chastise,v.,คำกริยา,ตำหนิหรือลงโทษเพื่อให้สำนึก,C2,Communication & Language
+174,c2-0175,chicanery,n.,คำนาม,กลอุบายหลอกลวง; เล่ห์เหลี่ยมทางกฎหมาย,C2,Law & Crime
+175,c2-0176,chide,v.,คำกริยา,ตำหนิ; ว่ากล่าว,C2,Communication & Language
+176,c2-0177,chronology,n.,คำนาม,ลำดับเหตุการณ์ตามเวลา; วิชาลำดับเวลา,C2,"Time, Numbers & Measurement"
+177,c2-0178,churlish,adj.,คำคุณศัพท์,หยาบคาย; ไม่เป็นมิตร,C2,Body & Health
+178,c2-0179,circumspect,adj.,คำคุณศัพท์,รอบคอบ; ระมัดระวังในการตัดสินใจ,C2,People & Relationships
+179,c2-0180,circumvent,v.,คำกริยา,หลีกเลี่ยงกฎหรืออุปสรรคด้วยกลวิธี,C2,Actions & Processes
+180,c2-0181,clandestine,adj.,คำคุณศัพท์,ลับ ๆ; ที่ทำอย่างปกปิด,C2,Society & Government
+181,c2-0182,clemency,n.,คำนาม,ความเมตตาในการลดโทษ; การอภัยโทษ,C2,Personality & Emotions
+182,c2-0183,clique,n.,คำนาม,กลุ่มคนวงในที่ปิดกั้นคนนอก,C2,Society & Government
+183,c2-0184,clout,n.,คำนาม,อิทธิพล; อำนาจต่อรอง,C2,Society & Government
+184,c2-0185,coalesce,v.,คำกริยา,รวมตัวเข้าด้วยกัน; หลอมรวม,C2,Actions & Processes
+185,c2-0186,coerce,v.,คำกริยา,บังคับขู่เข็ญ; ใช้กำลังหรืออำนาจให้ยอมทำ,C2,Law & Crime
+186,c2-0187,coercion,n.,คำนาม,การบังคับขู่เข็ญ; การใช้กำลังบังคับ,C2,Law & Crime
+187,c2-0188,cogent,adj.,คำคุณศัพท์,มีเหตุผลหนักแน่น; น่าเชื่อถือ,C2,Education & Learning
+188,c2-0189,cohesion,n.,คำนาม,ความเป็นอันหนึ่งอันเดียวกัน; ความยึดเหนี่ยว,C2,Society & Government
+189,c2-0190,collude,v.,คำกริยา,สมคบคิดกันอย่างลับ ๆ เพื่อกระทำผิด,C2,Law & Crime
+190,c2-0191,collusion,n.,คำนาม,การสมรู้ร่วมคิด; การตกลงลับเพื่อเอาเปรียบ,C2,Law & Crime
+191,c2-0192,colossal,adj.,คำคุณศัพท์,ใหญ่โตมหาศาล; มหึมา,C2,Law & Crime
+192,c2-0193,commensurate,adj.,คำคุณศัพท์,ได้สัดส่วนกับ; เหมาะสมกับระดับหรือขนาด,C2,"Time, Numbers & Measurement"
+193,c2-0194,commiserate,v.,คำกริยา,แสดงความเห็นอกเห็นใจต่อความทุกข์ของผู้อื่น,C2,Personality & Emotions
+194,c2-0195,compatriot,n.,คำนาม,เพื่อนร่วมชาติ; คนชาติเดียวกัน,C2,People & Relationships
+195,c2-0196,complacency,n.,คำนาม,ความพึงพอใจในตนเองจนประมาท; ความชะล่าใจ,C2,Personality & Emotions
+196,c2-0197,complacent,adj.,คำคุณศัพท์,พึงพอใจในตนเองจนไม่ระวัง; ชะล่าใจ,C2,People & Relationships
+197,c2-0198,complicity,n.,คำนาม,การมีส่วนรู้เห็นในการกระทำผิด; การสมรู้ร่วมคิด,C2,Law & Crime
+198,c2-0199,compulsion,n.,คำนาม,แรงบังคับภายใน; ความรู้สึกที่ต้องทำอย่างห้ามไม่ได้,C2,Personality & Emotions
+199,c2-0200,conciliatory,adj.,คำคุณศัพท์,ประนีประนอม; มุ่งลดความขัดแย้ง,C2,Communication & Language
+200,c2-0201,condescension,n.,คำนาม,การวางท่าข่มผู้อื่น; การดูถูกอย่างแฝงนัย,C2,Personality & Emotions
+201,c2-0202,condone,v.,คำกริยา,เพิกเฉยหรือยอมรับการกระทำผิด,C2,Society & Government
+202,c2-0203,confiscate,v.,คำกริยา,ยึดหรือริบทรัพย์สินโดยอำนาจ,C2,Law & Crime
+203,c2-0204,conflagration,n.,คำนาม,อัคคีภัยครั้งใหญ่; เพลิงไหม้รุนแรง,C2,Nature & Environment
+204,c2-0205,confluence,n.,คำนาม,จุดที่แม่น้ำไหลมาบรรจบ; การมาบรรจบกัน,C2,Places & Geography
+205,c2-0206,confound,v.,คำกริยา,ทำให้สับสน; หักล้างสิ่งที่คาดไว้,C2,Ideas & Abstract Concepts
+206,c2-0207,conjecture,n.,คำนาม,การคาดเดาจากข้อมูลไม่ครบ; คาดคะเน,C2,Education & Learning
+207,c2-0208,connive,v.,คำกริยา,สมรู้ร่วมคิดอย่างลับ ๆ; เพิกเฉยโดยมีเจตนา,C2,Law & Crime
+208,c2-0209,connoisseur,n.,คำนาม,ผู้เชี่ยวชาญหรือผู้มีรสนิยมสูงในเรื่องหนึ่ง,C2,"Arts, Culture & Media"
+209,c2-0210,connotation,n.,คำนาม,ความหมายแฝง; นัยทางความรู้สึกของคำ,C2,Personality & Emotions
+210,c2-0211,consortium,n.,คำนาม,กลุ่มองค์กรที่ร่วมมือกัน; สมาคมธุรกิจ,C2,Business & Finance
+211,c2-0212,consternation,n.,คำนาม,ความตกใจและกังวลอย่างมาก,C2,"Time, Numbers & Measurement"
+212,c2-0213,construe,v.,คำกริยา,ตีความ; เข้าใจความหมายในแง่ใดแง่หนึ่ง,C2,Communication & Language
+213,c2-0214,consummation,n.,คำนาม,การทำให้สำเร็จสมบูรณ์; การบรรลุขั้นสุดท้าย,C2,Actions & Processes
+214,c2-0215,contagion,n.,คำนาม,การแพร่เชื้อ; การแพร่กระจายของอิทธิพล,C2,Body & Health
+215,c2-0216,contemptible,adj.,คำคุณศัพท์,น่ารังเกียจ; สมควรถูกดูหมิ่น,C2,Personality & Emotions
+216,c2-0217,contingency,n.,คำนาม,เหตุการณ์ที่อาจเกิดขึ้น; แผนรองรับเหตุฉุกเฉิน,C2,Ideas & Abstract Concepts
+217,c2-0218,continuum,n.,คำนาม,ความต่อเนื่องจากระดับหนึ่งไปอีกระดับหนึ่ง,C2,"Time, Numbers & Measurement"
+218,c2-0219,contravene,v.,คำกริยา,ฝ่าฝืนกฎหมายหรือกฎระเบียบ,C2,Law & Crime
+219,c2-0220,contrition,n.,คำนาม,ความสำนึกผิดอย่างแท้จริง,C2,Personality & Emotions
+220,c2-0221,conundrum,n.,คำนาม,ปัญหาที่ยากและซับซ้อน; ปริศนาที่แก้ยาก,C2,Body & Health
+221,c2-0222,convene,v.,คำกริยา,เรียกประชุม; มารวมตัวกันอย่างเป็นทางการ,C2,Society & Government
+222,c2-0223,convergence,n.,คำนาม,การมาบรรจบกัน; การรวมเข้าหาจุดเดียวกัน,C2,Education & Learning
+223,c2-0224,convivial,adj.,คำคุณศัพท์,รื่นเริง; ชอบเข้าสังคมและบรรยากาศเป็นกันเอง,C2,Body & Health
+224,c2-0225,convoluted,adj.,คำคุณศัพท์,ซับซ้อนวกวน; เข้าใจยาก,C2,Body & Health
+225,c2-0226,copious,adj.,คำคุณศัพท์,มีจำนวนมาก; มากมายเหลือเฟือ,C2,"Time, Numbers & Measurement"
+226,c2-0227,cordial,adj.,คำคุณศัพท์,อบอุ่นเป็นมิตร; จริงใจ,C2,People & Relationships
+227,c2-0228,corollary,n.,คำนาม,ผลสืบเนื่องที่ตามมาอย่างมีเหตุผล; ข้อสรุปตามมา,C2,Education & Learning
+228,c2-0229,corroborate,v.,คำกริยา,ยืนยันด้วยหลักฐานเพิ่มเติม; สนับสนุนให้เชื่อถือ,C2,Law & Crime
+229,c2-0230,countenance,v.,คำกริยา,ยอมรับหรือสนับสนุน; เผชิญหรือรับมือกับสิ่งใดสิ่งหนึ่ง,C2,People & Relationships
+230,c2-0231,covet,v.,คำกริยา,ปรารถนาสิ่งของของผู้อื่นอย่างแรงกล้า,C2,Personality & Emotions
+231,c2-0232,craven,adj.,คำคุณศัพท์,ขี้ขลาด; ขลาดกลัว,C2,People & Relationships
+232,c2-0233,credulous,adj.,คำคุณศัพท์,เชื่อคนง่าย; ถูกหลอกได้ง่าย,C2,People & Relationships
+233,c2-0234,creed,n.,คำนาม,หลักความเชื่อ; หลักศรัทธา,C2,"Arts, Culture & Media"
+234,c2-0235,crevasse,n.,คำนาม,รอยแยกลึกในธารน้ำแข็ง,C2,Nature & Environment
+235,c2-0236,crucible,n.,คำนาม,เบ้าหลอม; สถานการณ์ที่หล่อหลอมหรือทดสอบคน,C2,Ideas & Abstract Concepts
+236,c2-0237,crux,n.,คำนาม,ประเด็นสำคัญที่สุด; หัวใจของปัญหา,C2,Education & Learning
+237,c2-0238,culminate,v.,คำกริยา,ถึงจุดสูงสุด; ลงเอยด้วย,C2,Actions & Processes
+238,c2-0239,culpable,adj.,คำคุณศัพท์,มีความผิด; สมควรถูกตำหนิ,C2,Law & Crime
+239,c2-0240,culprit,n.,คำนาม,ผู้กระทำผิด; สาเหตุของปัญหา,C2,Law & Crime
+240,c2-0241,cunning,adj.,คำคุณศัพท์,มีเล่ห์เหลี่ยม; เจ้าเล่ห์,C2,Personality & Emotions
+241,c2-0242,cupidity,n.,คำนาม,ความโลภ; ความอยากได้ไม่รู้จักพอ,C2,Body & Health
+242,c2-0243,cursory,adj.,คำคุณศัพท์,คร่าว ๆ; รีบ ๆ โดยไม่ละเอียด,C2,Education & Learning
+243,c2-0244,curtail,v.,คำกริยา,ลดทอน; จำกัดให้สั้นลง,C2,Actions & Processes
+244,c2-0245,dearth,n.,คำนาม,การขาดแคลน; จำนวนที่มีไม่เพียงพอ,C2,"Time, Numbers & Measurement"
+245,c2-0246,debacle,n.,คำนาม,ความล้มเหลวอย่างสิ้นเชิง; ความพินาศ,C2,Actions & Processes
+246,c2-0247,debilitate,v.,คำกริยา,ทำให้อ่อนแอลง; บั่นทอนกำลัง,C2,Body & Health
+247,c2-0248,debonair,adj.,คำคุณศัพท์,สง่างามและมีเสน่ห์; สุภาพมีสไตล์,C2,People & Relationships
+248,c2-0249,debunk,v.,คำกริยา,หักล้างความเชื่อผิด; เปิดโปงว่าไม่จริง,C2,"Arts, Culture & Media"
+249,c2-0250,decadence,n.,คำนาม,ความเสื่อมถอยทางศีลธรรมหรือวัฒนธรรม,C2,"Arts, Culture & Media"
+250,c2-0251,deceitful,adj.,คำคุณศัพท์,หลอกลวง; ไม่ซื่อสัตย์,C2,People & Relationships
+251,c2-0252,decimate,v.,คำกริยา,ทำลายหรือทำให้ลดลงอย่างรุนแรง,C2,Actions & Processes
+252,c2-0253,decorous,adj.,คำคุณศัพท์,สุภาพเหมาะสม; ถูกกาลเทศะ,C2,Personality & Emotions
+253,c2-0254,decorum,n.,คำนาม,ความสุภาพเหมาะสม; มารยาทตามกาลเทศะ,C2,Body & Health
+254,c2-0255,decrepit,adj.,คำคุณศัพท์,ทรุดโทรมเพราะเก่า; อ่อนแอจากวัยหรือการใช้งาน,C2,Body & Health
+255,c2-0256,decry,v.,คำกริยา,ประณามอย่างเปิดเผย; วิจารณ์อย่างรุนแรง,C2,Communication & Language
+256,c2-0257,defamation,n.,คำนาม,การหมิ่นประมาท; การทำให้เสียชื่อเสียง,C2,Law & Crime
+257,c2-0258,deference,n.,คำนาม,การให้เกียรติและยอมตาม; ความเคารพ,C2,Society & Government
+258,c2-0259,defunct,adj.,คำคุณศัพท์,เลิกดำเนินงานแล้ว; ไม่มีผลบังคับใช้อีก,C2,Society & Government
+259,c2-0260,deity,n.,คำนาม,เทพเจ้า; เทวดา,C2,"Arts, Culture & Media"
+260,c2-0261,deleterious,adj.,คำคุณศัพท์,เป็นอันตราย; ก่อให้เกิดผลเสีย,C2,Body & Health
+261,c2-0262,deliberation,n.,คำนาม,การไตร่ตรองอย่างรอบคอบ; การปรึกษาหารือ,C2,Education & Learning
+262,c2-0263,delineate,v.,คำกริยา,อธิบายหรือกำหนดขอบเขตให้ชัดเจน,C2,Communication & Language
+263,c2-0264,delirium,n.,คำนาม,ภาวะเพ้อคลั่ง; อาการสับสนอย่างรุนแรง,C2,Body & Health
+264,c2-0265,deluge,n.,คำนาม,น้ำท่วมใหญ่; สิ่งที่ถาโถมเข้ามาจำนวนมาก,C2,"Time, Numbers & Measurement"
+265,c2-0266,demagogue,n.,คำนาม,นักปลุกปั่นมวลชนด้วยคำพูดเร้าอารมณ์,C2,Communication & Language
+266,c2-0267,demarcation,n.,คำนาม,การกำหนดเส้นแบ่ง; การแบ่งเขต,C2,Law & Crime
+267,c2-0268,demeanour,n.,คำนาม,กิริยาท่าทาง; พฤติกรรมที่แสดงออก,C2,Body & Health
+268,c2-0269,demise,n.,คำนาม,การสิ้นสุด; การถึงแก่อสัญกรรม,C2,Actions & Processes
+269,c2-0270,demur,v.,คำกริยา,คัดค้านอย่างสุภาพ; แสดงความลังเล,C2,Communication & Language
+270,c2-0271,demure,adj.,คำคุณศัพท์,สงบเสงี่ยม; เรียบร้อย,C2,People & Relationships
+271,c2-0272,denigrate,v.,คำกริยา,ดูหมิ่น; ทำให้เสื่อมเสียชื่อเสียง,C2,Communication & Language
+272,c2-0273,denouement,n.,คำนาม,บทสรุปของเรื่อง; การคลี่คลายตอนท้าย,C2,"Arts, Culture & Media"
+273,c2-0274,deplete,v.,คำกริยา,ทำให้ลดลงหรือหมดไป; ใช้จนพร่อง,C2,Actions & Processes
+274,c2-0275,deplorable,adj.,คำคุณศัพท์,น่าเสียใจอย่างยิ่ง; เลวร้ายจนรับไม่ได้,C2,Ideas & Abstract Concepts
+275,c2-0276,deplore,v.,คำกริยา,เสียใจหรือประณามอย่างยิ่ง,C2,Communication & Language
+276,c2-0277,depravity,n.,คำนาม,ความเสื่อมทรามทางศีลธรรม; ความเลวร้าย,C2,Society & Government
+277,c2-0278,derelict,"adj., n.",คำคุณศัพท์; คำนาม,ถูกทอดทิ้งและทรุดโทรม; ผู้ละทิ้งหน้าที่,C2,Society & Government
+278,c2-0279,deride,v.,คำกริยา,เยาะเย้ย; ดูหมิ่น,C2,Body & Health
+279,c2-0280,derisive,adj.,คำคุณศัพท์,เยาะเย้ย; แสดงความดูถูก,C2,Body & Health
+280,c2-0281,derogatory,adj.,คำคุณศัพท์,ดูหมิ่น; ทำให้เสื่อมเสีย,C2,Communication & Language
+281,c2-0282,desecrate,v.,คำกริยา,ลบหลู่สิ่งศักดิ์สิทธิ์; ทำลายสถานที่ศักดิ์สิทธิ์,C2,"Arts, Culture & Media"
+282,c2-0283,desolation,n.,คำนาม,ความรกร้าง; ความหดหู่สิ้นหวัง,C2,Places & Geography
+283,c2-0284,despondent,adj.,คำคุณศัพท์,สิ้นหวัง; หดหู่อย่างมาก,C2,"Time, Numbers & Measurement"
+284,c2-0285,destitute,adj.,คำคุณศัพท์,ยากจนข้นแค้น; ขาดแคลนสิ่งจำเป็น,C2,Body & Health
+285,c2-0286,desultory,adj.,คำคุณศัพท์,ไร้ทิศทาง; ไม่ต่อเนื่องและไม่มีจุดหมาย,C2,Ideas & Abstract Concepts
+286,c2-0287,detachment,n.,คำนาม,ความไม่ยึดติด; ความวางเฉย; หน่วยทหารที่แยกออกไป,C2,Society & Government
+287,c2-0288,deter,v.,คำกริยา,ยับยั้ง; ทำให้ไม่กล้าหรือไม่คิดจะทำ,C2,Actions & Processes
+288,c2-0289,detestable,adj.,คำคุณศัพท์,น่ารังเกียจอย่างยิ่ง,C2,Personality & Emotions
+289,c2-0290,detriment,n.,คำนาม,ความเสียหาย; ผลเสีย,C2,Ideas & Abstract Concepts
+290,c2-0291,detrimental,adj.,คำคุณศัพท์,เป็นผลเสีย; ก่อให้เกิดความเสียหาย,C2,Ideas & Abstract Concepts
+291,c2-0292,deviation,n.,คำนาม,การเบี่ยงเบน; ความแตกต่างจากมาตรฐาน,C2,Education & Learning
+292,c2-0293,devious,adj.,คำคุณศัพท์,เจ้าเล่ห์; ไม่ตรงไปตรงมา,C2,Personality & Emotions
+293,c2-0294,devoid,adj.,คำคุณศัพท์,ปราศจาก; ไม่มีสิ่งใดเลย,C2,"Time, Numbers & Measurement"
+294,c2-0295,dexterity,n.,คำนาม,ความคล่องแคล่วของมือหรือความชำนาญ,C2,Work & Careers
+295,c2-0296,diaspora,n.,คำนาม,การพลัดถิ่นของกลุ่มคน; ชุมชนผู้พลัดถิ่น,C2,Places & Geography
+296,c2-0297,diatribe,n.,คำนาม,คำพูดหรือข้อเขียนโจมตีอย่างรุนแรง,C2,Communication & Language
+297,c2-0298,dichotomy,n.,คำนาม,การแบ่งออกเป็นสองขั้วที่ตรงข้ามกัน,C2,Education & Learning
+298,c2-0299,didactic,adj.,คำคุณศัพท์,มุ่งสั่งสอน; เน้นให้บทเรียน,C2,Education & Learning
+299,c2-0300,diffident,adj.,คำคุณศัพท์,ขาดความมั่นใจ; ขี้อาย,C2,Personality & Emotions
+300,c2-0301,diligence,n.,คำนาม,ความขยันหมั่นเพียร; ความเอาใจใส่,C2,Work & Careers
+301,c2-0302,diligently,adv.,คำกริยาวิเศษณ์,อย่างขยันขันแข็ง; อย่างรอบคอบ,C2,General & Function Words
+302,c2-0303,ebullient,adj.,คำคุณศัพท์,ร่าเริงและกระตือรือร้นอย่างล้นเหลือ,C2,People & Relationships
+303,c2-0304,eccentric,adj.,คำคุณศัพท์,แปลกประหลาดไม่เหมือนใคร; มีพฤติกรรมแหวกแนว,C2,People & Relationships
+304,c2-0305,eclectic,adj.,คำคุณศัพท์,ผสมผสานจากหลายแหล่งหรือหลายแนวคิด,C2,"Arts, Culture & Media"
+305,c2-0306,edict,n.,คำนาม,ประกาศหรือคำสั่งอย่างเป็นทางการ,C2,Communication & Language
+306,c2-0307,edifice,n.,คำนาม,อาคารขนาดใหญ่; โครงสร้างทางความคิด,C2,Home & Daily Life
+307,c2-0308,efficacious,adj.,คำคุณศัพท์,มีประสิทธิผล; ให้ผลตามที่ต้องการ,C2,Body & Health
+308,c2-0309,effigy,n.,คำนาม,หุ่นจำลองบุคคลที่ใช้แทนเพื่อประณามหรือประกอบพิธี,C2,People & Relationships
+309,c2-0310,effrontery,n.,คำนาม,ความกล้าหน้าด้าน; ความอวดดีอย่างไม่ละอาย,C2,Personality & Emotions
+310,c2-0311,effusive,adj.,คำคุณศัพท์,แสดงความรู้สึกอย่างล้นเหลือ; กระตือรือร้นเกินพอดี,C2,Personality & Emotions
+311,c2-0312,egregious,adj.,คำคุณศัพท์,เลวร้ายอย่างเห็นได้ชัด; ร้ายแรงอย่างยิ่ง,C2,Ideas & Abstract Concepts
+312,c2-0313,elated,adj.,คำคุณศัพท์,ปลาบปลื้ม; ดีใจอย่างมาก,C2,"Time, Numbers & Measurement"
+313,c2-0314,elation,n.,คำนาม,ความปลาบปลื้ม; ความดีใจอย่างยิ่ง,C2,Personality & Emotions
+314,c2-0315,elicit,v.,คำกริยา,ดึงหรือกระตุ้นให้เกิดคำตอบหรือปฏิกิริยา,C2,Body & Health
+315,c2-0316,eloquent,adj.,คำคุณศัพท์,พูดหรือเขียนได้ไพเราะและโน้มน้าวใจ,C2,Communication & Language
+316,c2-0317,elucidate,v.,คำกริยา,อธิบายให้ชัดเจน; ทำให้กระจ่าง,C2,Communication & Language
+317,c2-0318,elusive,adj.,คำคุณศัพท์,จับต้องหรือเข้าใจได้ยาก; หลบหลีกเก่ง,C2,Body & Health
+318,c2-0319,emaciated,adj.,คำคุณศัพท์,ผอมแห้งอย่างมาก; ซูบผอม,C2,"Time, Numbers & Measurement"
+319,c2-0320,emanate,v.,คำกริยา,แผ่ออกมา; มีต้นกำเนิดมาจาก,C2,Actions & Processes
+320,c2-0321,emancipate,v.,คำกริยา,ปลดปล่อยจากการกดขี่หรือข้อจำกัด,C2,Society & Government
+321,c2-0322,embargo,n.,คำนาม,การห้ามค้าขาย; มาตรการคว่ำบาตรทางการค้า,C2,Society & Government
+322,c2-0323,embellish,v.,คำกริยา,ตกแต่งให้สวยงาม; เพิ่มรายละเอียดให้เรื่องราว,C2,Communication & Language
+323,c2-0324,embezzle,v.,คำกริยา,ยักยอกเงินหรือทรัพย์สินที่ได้รับมอบหมาย,C2,Law & Crime
+324,c2-0325,emissary,n.,คำนาม,ทูต; ผู้แทนที่ถูกส่งไปทำภารกิจ,C2,Work & Careers
+325,c2-0326,emulate,v.,คำกริยา,พยายามเลียนแบบให้เทียบเท่าหรือเหนือกว่า,C2,Body & Health
+326,c2-0327,enclave,n.,คำนาม,ดินแดนหรือกลุ่มพื้นที่ที่ถูกล้อมรอบด้วยอีกเขตหนึ่ง,C2,Places & Geography
+327,c2-0328,encroach,v.,คำกริยา,รุกล้ำ; ค่อย ๆ ล่วงเข้าไปในเขตหรือสิทธิของผู้อื่น,C2,Law & Crime
+328,c2-0329,endemic,adj.,คำคุณศัพท์,ที่พบเป็นประจำในพื้นที่หนึ่ง; ประจำถิ่น,C2,Body & Health
+329,c2-0330,endow,v.,คำกริยา,มอบคุณสมบัติหรือทรัพย์สินให้; ให้ทุน,C2,Business & Finance
+330,c2-0331,enervate,v.,คำกริยา,ทำให้อ่อนแรง; บั่นทอนพลัง,C2,Body & Health
+331,c2-0332,engender,v.,คำกริยา,ก่อให้เกิด; ทำให้เกิดขึ้น,C2,Actions & Processes
+332,c2-0333,enigma,n.,คำนาม,ปริศนา; บุคคลหรือสิ่งที่เข้าใจยาก,C2,Body & Health
+333,c2-0334,enigmatic,adj.,คำคุณศัพท์,ลึกลับ; ยากแก่การเข้าใจ,C2,Body & Health
+334,c2-0335,enmity,n.,คำนาม,ความเป็นศัตรู; ความเกลียดชัง,C2,Personality & Emotions
+335,c2-0336,ennui,n.,คำนาม,ความเบื่อหน่ายอย่างลึกซึ้ง; ความเซ็ง,C2,Personality & Emotions
+336,c2-0337,enormity,n.,คำนาม,ความร้ายแรงมหาศาล; ความชั่วร้ายอย่างใหญ่หลวง,C2,Law & Crime
+337,c2-0338,ensue,v.,คำกริยา,เกิดตามมา; ตามมาภายหลัง,C2,"Time, Numbers & Measurement"
+338,c2-0339,entail,v.,คำกริยา,ก่อให้เกิด; ทำให้จำเป็นต้องมี,C2,Actions & Processes
+339,c2-0340,enthrall,v.,คำกริยา,ทำให้หลงใหล; สะกดใจ,C2,Personality & Emotions
+340,c2-0341,entourage,n.,คำนาม,คณะผู้ติดตาม; กลุ่มผู้ใกล้ชิดบุคคลสำคัญ,C2,People & Relationships
+341,c2-0342,entreat,v.,คำกริยา,วิงวอน; ขอร้องอย่างจริงจัง,C2,Communication & Language
+342,c2-0343,entropy,n.,คำนาม,เอนโทรปี; ระดับความไม่เป็นระเบียบในระบบ,C2,Science & Technology
+343,c2-0344,enumerate,v.,คำกริยา,แจกแจงเป็นข้อ ๆ; ระบุจำนวน,C2,"Time, Numbers & Measurement"
+344,c2-0345,ephemeral,adj.,คำคุณศัพท์,อยู่เพียงชั่วคราว; ไม่ยั่งยืน,C2,"Time, Numbers & Measurement"
+345,c2-0346,epiphany,n.,คำนาม,การตระหนักรู้อย่างฉับพลัน; ความเข้าใจที่เกิดขึ้นทันที,C2,Ideas & Abstract Concepts
+346,c2-0347,epitaph,n.,คำนาม,คำจารึกบนหลุมศพ,C2,"Arts, Culture & Media"
+347,c2-0348,epitome,n.,คำนาม,ตัวอย่างที่สมบูรณ์แบบ; สิ่งที่เป็นแบบฉบับของสิ่งหนึ่ง,C2,Education & Learning
+348,c2-0349,epoch,n.,คำนาม,ยุคสมัย; ช่วงเวลาสำคัญในประวัติศาสตร์,C2,"Arts, Culture & Media"
+349,c2-0350,equanimity,n.,คำนาม,ความสงบทางใจ; ความมั่นคงทางอารมณ์,C2,Personality & Emotions
+350,c2-0351,equilibrium,n.,คำนาม,สมดุล; ภาวะสมดุล,C2,Science & Technology
+351,c2-0352,equivocal,adj.,คำคุณศัพท์,กำกวม; ตีความได้หลายทาง,C2,Communication & Language
+352,c2-0353,eradicate,v.,คำกริยา,กำจัดให้หมดสิ้น; ถอนรากถอนโคน,C2,Society & Government
+353,c2-0354,erudite,adj.,คำคุณศัพท์,มีความรู้ลึกซึ้ง; คงแก่เรียน,C2,Education & Learning
+354,c2-0355,erudition,n.,คำนาม,ความรู้ลึกซึ้ง; ความรอบรู้,C2,Education & Learning
+355,c2-0356,escapade,n.,คำนาม,การผจญภัยหรือพฤติกรรมเสี่ยงที่น่าตื่นเต้น,C2,Sports & Leisure
+356,c2-0357,eschew,v.,คำกริยา,หลีกเลี่ยงอย่างตั้งใจ; งดเว้น,C2,Personality & Emotions
+357,c2-0358,esoteric,adj.,คำคุณศัพท์,เข้าใจได้เฉพาะผู้เชี่ยวชาญหรือคนวงใน,C2,Education & Learning
+358,c2-0359,espouse,v.,คำกริยา,สนับสนุนแนวคิด; รับเอาความเชื่อหรือหลักการ,C2,"Arts, Culture & Media"
+359,c2-0360,ethereal,adj.,คำคุณศัพท์,เบาบางงดงามราวกับไม่ใช่ของโลก; ละมุนเหนือจริง,C2,"Arts, Culture & Media"
+360,c2-0361,ethos,n.,คำนาม,จิตวิญญาณหรือค่านิยมหลักของกลุ่มหรือสังคม,C2,Society & Government
+361,c2-0362,eulogy,n.,คำนาม,คำกล่าวสดุดีผู้เสียชีวิต,C2,Communication & Language
+362,c2-0363,euphemism,n.,คำนาม,คำสุภาพที่ใช้แทนคำตรงหรือคำรุนแรง,C2,Communication & Language
+363,c2-0364,euphoria,n.,คำนาม,ความสุขเคลิบเคลิ้มอย่างยิ่ง,C2,Personality & Emotions
+364,c2-0365,evanescent,adj.,คำคุณศัพท์,เลือนหายอย่างรวดเร็ว; ไม่ถาวร,C2,"Time, Numbers & Measurement"
+365,c2-0366,exacerbate,v.,คำกริยา,ทำให้ปัญหาหรือสถานการณ์แย่ลง,C2,Actions & Processes
+366,c2-0367,exacting,adj.,คำคุณศัพท์,เรียกร้องความพยายามสูง; เข้มงวดมาก,C2,Body & Health
+367,c2-0368,exalt,v.,คำกริยา,ยกย่องอย่างสูง; เชิดชู,C2,Society & Government
+368,c2-0369,excruciating,adj.,คำคุณศัพท์,เจ็บปวดอย่างแสนสาหัส; ทรมานมาก,C2,Body & Health
+369,c2-0370,execrable,adj.,คำคุณศัพท์,เลวร้ายอย่างยิ่ง; น่ารังเกียจ,C2,Personality & Emotions
+370,c2-0371,exemplify,v.,คำกริยา,ยกตัวอย่างให้เห็นชัด; เป็นตัวอย่างของ,C2,Ideas & Abstract Concepts
+371,c2-0372,exhort,v.,คำกริยา,กระตุ้นหรือเรียกร้องอย่างหนักแน่น,C2,Communication & Language
+372,c2-0373,exigency,n.,คำนาม,สถานการณ์เร่งด่วน; ความจำเป็นฉุกเฉิน,C2,"Time, Numbers & Measurement"
+373,c2-0374,exodus,n.,คำนาม,การอพยพหรือเคลื่อนย้ายออกครั้งใหญ่,C2,Places & Geography
+374,c2-0375,exonerate,v.,คำกริยา,พิสูจน์ว่าพ้นผิด; ปลดเปลื้องข้อกล่าวหา,C2,Law & Crime
+375,c2-0376,exorbitant,adj.,คำคุณศัพท์,สูงเกินสมควร; แพงเกินไป,C2,Business & Finance
+376,c2-0377,expediency,n.,คำนาม,ความเหมาะสมในทางปฏิบัติ; ประโยชน์เฉพาะหน้า,C2,Education & Learning
+377,c2-0378,expedient,adj.,คำคุณศัพท์,เหมาะในทางปฏิบัติ; เป็นประโยชน์ในสถานการณ์นั้น,C2,Ideas & Abstract Concepts
+378,c2-0379,expedite,v.,คำกริยา,เร่งรัดให้เสร็จเร็วขึ้น; อำนวยให้ดำเนินการรวดเร็ว,C2,Work & Careers
+379,c2-0380,exponent,n.,คำนาม,ผู้สนับสนุนแนวคิด; เลขชี้กำลัง,C2,Education & Learning
+380,c2-0381,exposition,n.,คำนาม,การอธิบายอย่างละเอียด; นิทรรศการ,C2,Communication & Language
+381,c2-0382,expound,v.,คำกริยา,อธิบายหรือขยายความอย่างละเอียด,C2,Body & Health
+382,c2-0383,expunge,v.,คำกริยา,ลบออกอย่างสิ้นเชิง; ลบออกจากบันทึก,C2,Law & Crime
+383,c2-0384,exquisite,adj.,คำคุณศัพท์,ประณีตงดงาม; ละเอียดอ่อนอย่างยิ่ง,C2,"Arts, Culture & Media"
+384,c2-0385,extol,v.,คำกริยา,ยกย่องสรรเสริญอย่างมาก,C2,"Time, Numbers & Measurement"
+385,c2-0386,extraneous,adj.,คำคุณศัพท์,ไม่เกี่ยวข้อง; เป็นส่วนเกิน,C2,Ideas & Abstract Concepts
+386,c2-0387,extricate,v.,คำกริยา,ช่วยให้หลุดพ้นจากสถานการณ์ลำบาก,C2,Actions & Processes
+387,c2-0388,exuberant,adj.,คำคุณศัพท์,ร่าเริงมีพลังอย่างล้นเหลือ; อุดมสมบูรณ์,C2,People & Relationships
+388,c2-0389,exude,v.,คำกริยา,แผ่หรือปล่อยออกมา; แสดงคุณลักษณะอย่างชัดเจน,C2,Actions & Processes
+389,c2-0390,exultation,n.,คำนาม,ความยินดีหรือชัยชนะอย่างล้นเหลือ,C2,Personality & Emotions
+390,c2-0391,fabricate,v.,คำกริยา,สร้างหรือผลิต; กุเรื่องขึ้น,C2,Communication & Language
+391,c2-0392,fabrication,n.,คำนาม,การผลิต; เรื่องที่แต่งขึ้นหรือคำโกหก,C2,Communication & Language
+392,c2-0393,facet,n.,คำนาม,แง่มุม; ด้านหนึ่งของเรื่อง,C2,Education & Learning
+393,c2-0394,facetious,adj.,คำคุณศัพท์,พูดเล่นในเรื่องที่ควรจริงจัง; ประชดขบขัน,C2,Communication & Language
+394,c2-0395,fallacious,adj.,คำคุณศัพท์,มีเหตุผลผิดพลาด; ไม่สมเหตุสมผล,C2,Education & Learning
+395,c2-0396,fallacy,n.,คำนาม,เหตุผลวิบัติ; ความเชื่อที่ผิดพลาด,C2,"Arts, Culture & Media"
+396,c2-0397,fallibility,n.,คำนาม,ความผิดพลาดได้; ความไม่สมบูรณ์ของมนุษย์,C2,Law & Crime
+397,c2-0398,fanaticism,n.,คำนาม,ความคลั่งไคล้อย่างสุดโต่ง; ความคลั่งศรัทธา,C2,Society & Government
+398,c2-0399,farce,n.,คำนาม,เรื่องตลกไร้สาระ; เหตุการณ์ที่น่าขันและไม่น่าเชื่อถือ,C2,"Arts, Culture & Media"
+399,c2-0400,farcical,adj.,คำคุณศัพท์,น่าขันจนเหมือนเรื่องตลก; ไร้สาระ,C2,"Arts, Culture & Media"
+400,c2-0401,fastidious,adj.,คำคุณศัพท์,พิถีพิถันมาก; เลือกมาก,C2,People & Relationships
+401,c2-0402,fathom,v.,คำกริยา,เข้าใจอย่างลึกซึ้ง; หยั่งความลึก,C2,Ideas & Abstract Concepts
+402,c2-0403,fatuous,adj.,คำคุณศัพท์,โง่เขลาอย่างน่าขัน; ไร้สาระ,C2,Personality & Emotions
+403,c2-0404,fauna,n.,คำนาม,สัตว์ประจำถิ่น; กลุ่มสัตว์ในพื้นที่หนึ่ง,C2,Animals & Plants
+404,c2-0405,feckless,adj.,คำคุณศัพท์,ไร้ความรับผิดชอบ; ไม่มีประสิทธิภาพ,C2,People & Relationships
+405,c2-0406,feign,v.,คำกริยา,แสร้งทำ; เสแสร้งแสดงอาการ,C2,Body & Health
+406,c2-0407,feisty,adj.,คำคุณศัพท์,กล้าหาญและมีพลัง; ไม่ยอมคน,C2,People & Relationships
+407,c2-0408,ferocious,adj.,คำคุณศัพท์,ดุร้าย; รุนแรงมาก,C2,Personality & Emotions
+408,c2-0409,fervent,adj.,คำคุณศัพท์,แรงกล้า; กระตือรือร้นอย่างจริงจัง,C2,People & Relationships
+409,c2-0410,fervour,n.,คำนาม,ความเร่าร้อน; ความกระตือรือร้นอย่างแรงกล้า,C2,Personality & Emotions
+410,c2-0411,fiasco,n.,คำนาม,ความล้มเหลวอย่างน่าอับอาย; ความพังพินาศ,C2,Actions & Processes
+411,c2-0412,fickle,adj.,คำคุณศัพท์,เปลี่ยนใจง่าย; ไม่แน่นอน,C2,People & Relationships
+412,c2-0413,fidelity,n.,คำนาม,ความซื่อสัตย์; ความเที่ยงตรง,C2,Ideas & Abstract Concepts
+413,c2-0414,figment,n.,คำนาม,สิ่งที่จินตนาการขึ้น; ภาพที่ไม่มีอยู่จริง,C2,Ideas & Abstract Concepts
+414,c2-0415,finesse,n.,คำนาม,ความประณีตและทักษะ; ความสามารถในการจัดการอย่างละเอียดอ่อน,C2,Work & Careers
+415,c2-0416,fissure,n.,คำนาม,รอยแยก; รอยแตก,C2,Science & Technology
+416,c2-0417,flagrant,adj.,คำคุณศัพท์,ชัดเจนอย่างน่าตกใจ; ร้ายแรงจนเห็นได้ชัด,C2,Law & Crime
+417,c2-0418,fleeting,adj.,คำคุณศัพท์,ชั่วครู่; ผ่านไปอย่างรวดเร็ว,C2,"Time, Numbers & Measurement"
+418,c2-0419,flimsy,adj.,คำคุณศัพท์,บอบบาง; ไม่มีน้ำหนักหรือเหตุผลเพียงพอ,C2,Home & Daily Life
+419,c2-0420,flout,v.,คำกริยา,ฝ่าฝืนอย่างเปิดเผย; ไม่เคารพกฎ,C2,Law & Crime
+420,c2-0421,flux,n.,คำนาม,การเปลี่ยนแปลงต่อเนื่อง; ภาวะไม่หยุดนิ่ง,C2,Ideas & Abstract Concepts
+421,c2-0422,fodder,n.,คำนาม,อาหารสัตว์; สิ่งที่ถูกนำไปใช้เป็นวัตถุดิบ,C2,Animals & Plants
+422,c2-0423,foible,n.,คำนาม,ข้อบกพร่องเล็ก ๆ; นิสัยเสียเฉพาะตัว,C2,Personality & Emotions
+423,c2-0424,folly,n.,คำนาม,ความโง่เขลา; การกระทำที่ไม่ฉลาด,C2,Personality & Emotions
+424,c2-0425,foment,v.,คำกริยา,ปลุกปั่น; กระตุ้นให้เกิดความขัดแย้ง,C2,Society & Government
+425,c2-0426,foray,n.,คำนาม,การเข้าไปลองทำสิ่งใหม่; การจู่โจมระยะสั้น,C2,Actions & Processes
+426,c2-0427,forbearance,n.,คำนาม,ความอดกลั้น; ความอดทนอดกลั้น,C2,Personality & Emotions
+427,c2-0428,forestall,v.,คำกริยา,ป้องกันหรือขัดขวางล่วงหน้า; ชิงลงมือก่อน,C2,Actions & Processes
+428,c2-0429,forgo,v.,คำกริยา,สละ; ยอมงดเว้นสิ่งที่ต้องการ,C2,Personality & Emotions
+429,c2-0430,forlorn,adj.,คำคุณศัพท์,อ้างว้าง; สิ้นหวัง; ถูกทอดทิ้ง,C2,Personality & Emotions
+430,c2-0431,formidable,adj.,คำคุณศัพท์,น่าเกรงขาม; ยากจะเอาชนะ,C2,Body & Health
+431,c2-0432,forsake,v.,คำกริยา,ทอดทิ้ง; ละทิ้งความเชื่อหรือความรับผิดชอบ,C2,"Arts, Culture & Media"
+432,c2-0433,fortitude,n.,คำนาม,ความเข้มแข็งอดทน; ความกล้าหาญเมื่อต้องเผชิญปัญหา,C2,Personality & Emotions
+433,c2-0434,fortuitous,adj.,คำคุณศัพท์,เกิดขึ้นโดยบังเอิญแต่เป็นผลดี; โชคดีโดยไม่คาดคิด,C2,Actions & Processes
+434,c2-0435,fractious,adj.,คำคุณศัพท์,หงุดหงิดง่าย; ชอบโต้เถียง,C2,People & Relationships
+435,c2-0436,fraught,adj.,คำคุณศัพท์,เต็มไปด้วยความเสี่ยงหรือความกังวล,C2,Personality & Emotions
+436,c2-0437,frenetic,adj.,คำคุณศัพท์,วุ่นวายและเร่งรีบอย่างมาก,C2,"Time, Numbers & Measurement"
+437,c2-0438,frenzy,n.,คำนาม,ภาวะคลุ้มคลั่ง; ความตื่นเต้นหรือกิจกรรมอย่างบ้าคลั่ง,C2,Personality & Emotions
+438,c2-0439,frivolous,adj.,คำคุณศัพท์,ไม่จริงจัง; ไร้สาระ,C2,Personality & Emotions
+439,c2-0440,frugal,adj.,คำคุณศัพท์,ประหยัด; ใช้จ่ายอย่างรอบคอบ,C2,People & Relationships
+440,c2-0441,fruition,n.,คำนาม,การบรรลุผล; การเกิดผลสำเร็จ,C2,Work & Careers
+441,c2-0442,fulsome,adj.,คำคุณศัพท์,มากเกินพอดีจนดูไม่จริงใจ; ประจบสอพลอ,C2,Communication & Language
+442,c2-0443,furtive,adj.,คำคุณศัพท์,ลับ ๆ ล่อ ๆ; พยายามไม่ให้ผู้อื่นเห็น,C2,Body & Health
+443,c2-0444,futility,n.,คำนาม,ความไร้ประโยชน์; การไม่มีทางสำเร็จ,C2,Ideas & Abstract Concepts
+444,c2-0445,gaffe,n.,คำนาม,การพูดหรือทำสิ่งที่น่าอับอายโดยไม่ตั้งใจ,C2,Communication & Language
+445,c2-0446,gambit,n.,คำนาม,กลยุทธ์หรือการเปิดเกมเพื่อให้ได้เปรียบ,C2,Ideas & Abstract Concepts
+446,c2-0447,garish,adj.,คำคุณศัพท์,ฉูดฉาดจนเกินงาม; สีสันจัดจ้าน,C2,"Arts, Culture & Media"
+447,c2-0448,garner,v.,คำกริยา,รวบรวม; ได้รับการสนับสนุนหรือความสนใจ,C2,Actions & Processes
+448,c2-0449,garrulous,adj.,คำคุณศัพท์,พูดมาก; ช่างพูดไม่หยุด,C2,People & Relationships
+449,c2-0450,gauche,adj.,คำคุณศัพท์,เก้งก้าง; ขาดความสง่างามหรือมารยาท,C2,Body & Health
+450,c2-0451,gauntlet,n.,คำนาม,บททดสอบที่ยากลำบาก; ถุงมือเกราะ,C2,Body & Health
+451,c2-0452,genealogy,n.,คำนาม,ลำดับวงศ์ตระกูล; การศึกษาสายตระกูล,C2,People & Relationships
+452,c2-0453,genial,adj.,คำคุณศัพท์,เป็นมิตรและร่าเริง; อบอุ่น,C2,People & Relationships
+453,c2-0454,germane,adj.,คำคุณศัพท์,เกี่ยวข้องโดยตรง; ตรงประเด็น,C2,Education & Learning
+454,c2-0455,gestation,n.,คำนาม,ระยะเวลาตั้งครรภ์; กระบวนการก่อรูป,C2,Body & Health
+455,c2-0456,gingerly,adv.,คำกริยาวิเศษณ์,อย่างระมัดระวัง; อย่างประหม่า,C2,Personality & Emotions
+456,c2-0457,gist,n.,คำนาม,ใจความสำคัญ; แก่นของเรื่อง,C2,Communication & Language
+457,c2-0458,glean,v.,คำกริยา,รวบรวมข้อมูลทีละเล็กละน้อย; เก็บเกี่ยว,C2,Education & Learning
+458,c2-0459,glib,adj.,คำคุณศัพท์,พูดคล่องแต่ขาดความจริงใจหรือความลึกซึ้ง,C2,Communication & Language
+459,c2-0460,glossary,n.,คำนาม,อภิธานศัพท์; รายการคำศัพท์พร้อมคำอธิบาย,C2,Education & Learning
+460,c2-0461,gluttony,n.,คำนาม,ความตะกละ; การกินมากเกินไป,C2,Food & Drink
+461,c2-0462,grandeur,n.,คำนาม,ความยิ่งใหญ่อลังการ; ความโอ่อ่า,C2,"Arts, Culture & Media"
+462,c2-0463,gratification,n.,คำนาม,ความพึงพอใจ; การได้รับสิ่งที่ปรารถนา,C2,Personality & Emotions
+463,c2-0464,gratuitous,adj.,คำคุณศัพท์,เกินความจำเป็น; ไม่มีเหตุผลรองรับ,C2,Ideas & Abstract Concepts
+464,c2-0465,gravity,n.,คำนาม,แรงโน้มถ่วง; ความร้ายแรงหรือความจริงจัง,C2,Science & Technology
+465,c2-0466,gregarious,adj.,คำคุณศัพท์,ชอบเข้าสังคม; ชอบอยู่รวมกันเป็นกลุ่ม,C2,People & Relationships
+466,c2-0467,grievance,n.,คำนาม,ความคับข้องใจ; ข้อร้องเรียน,C2,Society & Government
+467,c2-0468,grovel,v.,คำกริยา,ประจบประแจง; ยอมก้มหัวอย่างน่าเวทนา,C2,Personality & Emotions
+468,c2-0469,gruelling,adj.,คำคุณศัพท์,หนักหน่วงและเหน็ดเหนื่อยมาก,C2,Body & Health
+469,c2-0470,guile,n.,คำนาม,เล่ห์เหลี่ยม; กลอุบาย,C2,Personality & Emotions
+470,c2-0471,gullible,adj.,คำคุณศัพท์,เชื่อคนง่าย; ถูกหลอกง่าย,C2,People & Relationships
+471,c2-0472,hackneyed,adj.,คำคุณศัพท์,ซ้ำซากจนหมดความน่าสนใจ,C2,Communication & Language
+472,c2-0473,halcyon,adj.,คำคุณศัพท์,สงบสุขและรุ่งเรือง โดยเฉพาะในอดีต,C2,"Time, Numbers & Measurement"
+473,c2-0474,hallmark,n.,คำนาม,ลักษณะเด่นที่ใช้บ่งชี้คุณภาพหรือเอกลักษณ์,C2,Ideas & Abstract Concepts
+474,c2-0475,hamper,v.,คำกริยา,ขัดขวาง; ทำให้ดำเนินการได้ยาก,C2,Body & Health
+475,c2-0476,haphazard,adj.,คำคุณศัพท์,สะเปะสะปะ; ไม่มีการวางแผน,C2,Actions & Processes
+476,c2-0477,hapless,adj.,คำคุณศัพท์,โชคร้าย; เคราะห์ร้าย,C2,People & Relationships
+477,c2-0478,harangue,"n., v.",คำนาม; คำกริยา,คำพูดยืดยาวที่ตำหนิอย่างรุนแรง; กล่าวตำหนิยืดยาว,C2,Body & Health
+478,c2-0479,harbinger,n.,คำนาม,สิ่งบอกเหตุล่วงหน้า; สัญญาณของสิ่งที่จะเกิดขึ้น,C2,Actions & Processes
+479,c2-0480,harness,v.,คำกริยา,ควบคุมและนำมาใช้ให้เกิดประโยชน์; เทียมสัตว์,C2,Animals & Plants
+480,c2-0481,hasten,v.,คำกริยา,เร่งให้เร็วขึ้น; รีบทำ,C2,"Time, Numbers & Measurement"
+481,c2-0482,haughty,adj.,คำคุณศัพท์,หยิ่งยโส; วางท่าสูงส่ง,C2,People & Relationships
+482,c2-0483,havoc,n.,คำนาม,ความเสียหายหรือความโกลาหลอย่างรุนแรง,C2,Society & Government
+483,c2-0484,hearsay,n.,คำนาม,คำบอกเล่าที่ไม่ได้เห็นหรือพิสูจน์ด้วยตนเอง,C2,Communication & Language
+484,c2-0485,hedonistic,adj.,คำคุณศัพท์,ยึดความสุขและความเพลิดเพลินเป็นหลัก,C2,Personality & Emotions
+485,c2-0486,heed,v.,คำกริยา,ใส่ใจ; เอาใจใส่คำเตือน,C2,Communication & Language
+486,c2-0487,hegemony,n.,คำนาม,อำนาจครอบงำ; ความเป็นใหญ่เหนือกลุ่มอื่น,C2,Society & Government
+487,c2-0488,heinous,adj.,คำคุณศัพท์,ชั่วร้ายอย่างยิ่ง; โหดเหี้ยม,C2,Law & Crime
+488,c2-0489,heirloom,n.,คำนาม,มรดกตกทอดของครอบครัว,C2,Home & Daily Life
+489,c2-0490,henceforth,adv.,คำกริยาวิเศษณ์,นับจากนี้เป็นต้นไป,C2,Communication & Language
+490,c2-0491,heresy,n.,คำนาม,ความเชื่อที่ขัดต่อหลักศาสนาหรือหลักคำสอน,C2,"Arts, Culture & Media"
+491,c2-0492,hiatus,n.,คำนาม,ช่วงหยุดพัก; ช่องว่างชั่วคราว,C2,"Time, Numbers & Measurement"
+492,c2-0493,hindrance,n.,คำนาม,อุปสรรค; สิ่งกีดขวาง,C2,Actions & Processes
+493,c2-0494,hitherto,adv.,คำกริยาวิเศษณ์,จนถึงขณะนี้; ก่อนหน้านี้,C2,Communication & Language
+494,c2-0495,hoard,v.,คำกริยา,กักตุน; สะสมไว้โดยไม่แบ่งปัน,C2,Personality & Emotions
+495,c2-0496,holocaust,n.,คำนาม,การสังหารหมู่; โดยเฉพาะเหตุการณ์ฆ่าล้างเผ่าพันธุ์ชาวยิวในสงครามโลกครั้งที่สอง,C2,"Arts, Culture & Media"
+496,c2-0497,jaded,adj.,คำคุณศัพท์,เบื่อหน่ายเพราะประสบการณ์ซ้ำ ๆ; หมดความตื่นเต้น,C2,Personality & Emotions
+497,c2-0498,jargon,n.,คำนาม,ศัพท์เฉพาะทาง; ภาษาที่เข้าใจเฉพาะกลุ่ม,C2,Communication & Language
+498,c2-0499,jaundiced,adj.,คำคุณศัพท์,มองโลกในแง่ร้ายหรือด้วยอคติ; เห็นแก่ตัว,C2,People & Relationships
+499,c2-0500,jeopardise,v.,คำกริยา,ทำให้ตกอยู่ในอันตราย; เสี่ยงต่อการสูญเสีย,C2,Actions & Processes
+500,c2-0501,jingoism,n.,คำนาม,ชาตินิยมแบบก้าวร้าว; การสนับสนุนสงครามอย่างคลั่งชาติ,C2,Personality & Emotions
+501,c2-0502,jocular,adj.,คำคุณศัพท์,ขี้เล่น; ชอบพูดตลก,C2,People & Relationships
+502,c2-0503,jubilation,n.,คำนาม,ความยินดีอย่างล้นเหลือ; การเฉลิมฉลองชัยชนะ,C2,Personality & Emotions
+503,c2-0504,judicious,adj.,คำคุณศัพท์,สุขุมรอบคอบ; ใช้วิจารณญาณอย่างเหมาะสม,C2,People & Relationships
+504,c2-0505,juggernaut,n.,คำนาม,พลังหรือองค์กรขนาดใหญ่ที่ยากจะหยุดยั้ง,C2,Body & Health
+505,c2-0506,juncture,n.,คำนาม,ช่วงหัวเลี้ยวหัวต่อ; จุดเชื่อมต่อ,C2,"Time, Numbers & Measurement"
+506,c2-0507,jurisprudence,n.,คำนาม,นิติปรัชญา; ทฤษฎีและหลักการทางกฎหมาย,C2,Law & Crime
+507,c2-0508,juxtapose,v.,คำกริยา,วางสิ่งสองสิ่งไว้เคียงกันเพื่อเปรียบเทียบ,C2,Ideas & Abstract Concepts
+508,c2-0509,labyrinth,n.,คำนาม,เขาวงกต; โครงสร้างที่ซับซ้อนสับสน,C2,Places & Geography
+509,c2-0510,lackadaisical,adj.,คำคุณศัพท์,เฉื่อยชา; ขาดความกระตือรือร้น,C2,People & Relationships
+510,c2-0511,lacklustre,adj.,คำคุณศัพท์,จืดชืด; ไม่น่าประทับใจ,C2,"Arts, Culture & Media"
+511,c2-0512,laconic,adj.,คำคุณศัพท์,พูดน้อยแต่ได้ใจความ; ใช้ถ้อยคำสั้นกระชับ,C2,Communication & Language
+512,c2-0513,laggard,n.,คำนาม,ผู้ที่ล้าหลัง; ผู้ที่ตามไม่ทัน,C2,Society & Government
+513,c2-0514,lambaste,v.,คำกริยา,วิจารณ์หรือตำหนิอย่างรุนแรง,C2,Communication & Language
+514,c2-0515,lament,v.,คำกริยา,คร่ำครวญ; แสดงความเสียใจอย่างมาก,C2,"Time, Numbers & Measurement"
+515,c2-0516,lamentable,adj.,คำคุณศัพท์,น่าเสียใจ; น่าเสียดายอย่างยิ่ง,C2,Personality & Emotions
+516,c2-0517,languid,adj.,คำคุณศัพท์,เชื่องช้า; อ่อนแรง; ไม่มีชีวิตชีวา,C2,Body & Health
+517,c2-0518,languish,v.,คำกริยา,ทรุดโทรม; อ่อนแรง; ซบเซา,C2,Body & Health
+518,c2-0519,larceny,n.,คำนาม,การลักทรัพย์,C2,Law & Crime
+519,c2-0520,largesse,n.,คำนาม,ความเอื้อเฟื้ออย่างมาก; การให้ทรัพย์สินอย่างใจกว้าง,C2,"Time, Numbers & Measurement"
+520,c2-0521,latent,adj.,คำคุณศัพท์,แฝงอยู่; ยังไม่ปรากฏชัด,C2,Science & Technology
+521,c2-0522,latitude,n.,คำนาม,เส้นรุ้ง; อิสระในการตัดสินใจ,C2,Places & Geography
+522,c2-0523,laud,v.,คำกริยา,สรรเสริญ; ยกย่อง,C2,Communication & Language
+523,c2-0524,laudable,adj.,คำคุณศัพท์,น่ายกย่อง; ควรแก่การชื่นชม,C2,Personality & Emotions
+524,c2-0525,leeway,n.,คำนาม,ความยืดหยุ่นหรือช่องว่างในการตัดสินใจ,C2,Work & Careers
+525,c2-0526,lenient,adj.,คำคุณศัพท์,ผ่อนปรน; ไม่เข้มงวด,C2,People & Relationships
+526,c2-0527,lethargic,adj.,คำคุณศัพท์,เฉื่อยชา; ง่วงซึม,C2,People & Relationships
+527,c2-0528,lethargy,n.,คำนาม,ความเฉื่อยชา; อาการอ่อนเพลีย,C2,Body & Health
+528,c2-0529,levity,n.,คำนาม,ความไม่จริงจัง; ความเบาสมอง,C2,Communication & Language
+529,c2-0530,lexicon,n.,คำนาม,คลังคำศัพท์; ศัพท์เฉพาะของภาษา,C2,Communication & Language
+530,c2-0531,liaison,n.,คำนาม,การประสานงาน; ความสัมพันธ์หรือการติดต่อระหว่างกลุ่ม,C2,Work & Careers
+531,c2-0532,lineage,n.,คำนาม,เชื้อสาย; สายตระกูล,C2,People & Relationships
+532,c2-0533,litany,n.,คำนาม,รายการยืดยาว; บทสวดซ้ำ ๆ,C2,Body & Health
+533,c2-0534,litigant,n.,คำนาม,คู่ความ; ผู้ที่เกี่ยวข้องในคดีความ,C2,Law & Crime
+534,c2-0535,litigious,adj.,คำคุณศัพท์,ชอบฟ้องร้อง; เกี่ยวข้องกับการดำเนินคดี,C2,Law & Crime
+535,c2-0536,loathe,v.,คำกริยา,เกลียดชังอย่างยิ่ง,C2,Personality & Emotions
+536,c2-0537,longevity,n.,คำนาม,อายุยืน; ความยืนยาว,C2,Body & Health
+537,c2-0538,loophole,n.,คำนาม,ช่องโหว่ของกฎหมายหรือกฎระเบียบ,C2,Law & Crime
+538,c2-0539,loquacious,adj.,คำคุณศัพท์,ช่างพูด; พูดมาก,C2,People & Relationships
+539,c2-0540,lucid,adj.,คำคุณศัพท์,ชัดเจนเข้าใจง่าย; มีสติแจ่มใส,C2,Ideas & Abstract Concepts
+540,c2-0541,ludicrous,adj.,คำคุณศัพท์,ไร้สาระจนน่าขัน; เหลวไหล,C2,Ideas & Abstract Concepts
+541,c2-0542,lugubrious,adj.,คำคุณศัพท์,เศร้าหมอง; หม่นหมองเกินไป,C2,Personality & Emotions
+542,c2-0543,lukewarm,adj.,คำคุณศัพท์,อุ่น ๆ; ไม่กระตือรือร้นหรือไม่สนับสนุนเต็มที่,C2,Personality & Emotions
+543,c2-0544,luminary,n.,คำนาม,บุคคลผู้มีชื่อเสียงหรือความสามารถโดดเด่น,C2,People & Relationships
+544,c2-0545,luminous,adj.,คำคุณศัพท์,เปล่งแสง; สว่างไสว; ชัดเจน,C2,Science & Technology
+545,c2-0546,lustre,n.,คำนาม,ความแวววาว; ความรุ่งโรจน์,C2,"Arts, Culture & Media"
+546,c2-0547,luxuriant,adj.,คำคุณศัพท์,อุดมสมบูรณ์และหนาแน่น; เขียวชอุ่ม,C2,Nature & Environment
+547,c2-0548,magnanimous,adj.,คำคุณศัพท์,ใจกว้างและมีน้ำใจ; ไม่ถือโทษ,C2,People & Relationships
+548,c2-0549,maelstrom,n.,คำนาม,กระแสน้ำวน; สถานการณ์วุ่นวายรุนแรง,C2,Nature & Environment
+549,c2-0550,magnate,n.,คำนาม,ผู้มีอิทธิพลหรือมหาเศรษฐีในธุรกิจ,C2,Business & Finance
+550,c2-0551,mainstay,n.,คำนาม,สิ่งหรือบุคคลหลักที่ค้ำจุนระบบ,C2,Ideas & Abstract Concepts
+551,c2-0552,malady,n.,คำนาม,โรคภัย; ความเจ็บป่วย,C2,Body & Health
+552,c2-0553,malaise,n.,คำนาม,ความไม่สบายกายหรือใจ; ความรู้สึกซบเซา,C2,Body & Health
+553,c2-0554,malevolent,adj.,คำคุณศัพท์,มุ่งร้าย; มีเจตนาร้าย,C2,Personality & Emotions
+554,c2-0555,malfeasance,n.,คำนาม,การประพฤติมิชอบ; การกระทำผิดในหน้าที่,C2,Law & Crime
+555,c2-0556,malice,n.,คำนาม,ความมุ่งร้าย; เจตนาร้าย,C2,Personality & Emotions
+556,c2-0557,malign,v.,คำกริยา,พูดให้ร้าย; ใส่ร้าย,C2,Communication & Language
+557,c2-0558,malleable,adj.,คำคุณศัพท์,ดัดแปลงหรือขึ้นรูปได้; ปรับเปลี่ยนได้ง่าย,C2,Science & Technology
+558,c2-0559,malodorous,adj.,คำคุณศัพท์,มีกลิ่นเหม็น,C2,Nature & Environment
+559,c2-0560,marauder,n.,คำนาม,ผู้ปล้นสะดม; ผู้บุกปล้น,C2,Law & Crime
+560,c2-0561,martyrdom,n.,คำนาม,การพลีชีพ; การยอมตายเพื่อความเชื่อ,C2,"Arts, Culture & Media"
+561,c2-0562,masochism,n.,คำนาม,แนวโน้มที่พึงพอใจจากความเจ็บปวดหรือความทุกข์,C2,Personality & Emotions
+562,c2-0563,materialism,n.,คำนาม,วัตถุนิยม; การให้ความสำคัญกับทรัพย์สิน,C2,Society & Government
+563,c2-0564,matriarch,n.,คำนาม,หญิงผู้เป็นผู้นำครอบครัวหรือกลุ่ม,C2,People & Relationships
+564,c2-0565,maudlin,adj.,คำคุณศัพท์,อ่อนไหวจนแสดงอารมณ์มากเกินไป; ซาบซึ้งเกินเหตุ,C2,Personality & Emotions
+565,c2-0566,maverick,n.,คำนาม,ผู้คิดหรือทำแตกต่างจากคนส่วนใหญ่; ผู้ไม่เดินตามกรอบ,C2,Society & Government
+566,c2-0567,maxim,n.,คำนาม,คติพจน์; หลักปฏิบัติสั้น ๆ,C2,Communication & Language
+567,c2-0568,mayhem,n.,คำนาม,ความโกลาหลรุนแรง; การทำลายล้าง,C2,Society & Government
+568,c2-0569,meagre,adj.,คำคุณศัพท์,น้อยมาก; ขาดแคลน; ไม่เพียงพอ,C2,"Time, Numbers & Measurement"
+569,c2-0570,mediocrity,n.,คำนาม,ความธรรมดาที่ไม่โดดเด่น; คุณภาพปานกลาง,C2,Ideas & Abstract Concepts
+570,c2-0571,melancholy,"n., adj.",คำนาม; คำคุณศัพท์,ความเศร้าหมอง; เศร้าหมอง,C2,Personality & Emotions
+571,c2-0572,melee,n.,คำนาม,การต่อสู้ชุลมุน; ความโกลาหลของคนจำนวนมาก,C2,"Time, Numbers & Measurement"
+572,c2-0573,mendacious,adj.,คำคุณศัพท์,ไม่จริงใจ; ชอบโกหก,C2,People & Relationships
+573,c2-0574,meticulous,adj.,คำคุณศัพท์,พิถีพิถัน; ใส่ใจรายละเอียดอย่างมาก,C2,"Time, Numbers & Measurement"
+574,c2-0575,mettle,n.,คำนาม,ความกล้าหาญและความมุ่งมั่น; ความเข้มแข็ง,C2,Personality & Emotions
+575,c2-0576,microcosm,n.,คำนาม,ภาพจำลองขนาดเล็กของระบบใหญ่; โลกย่อส่วน,C2,Science & Technology
+576,c2-0577,minion,n.,คำนาม,ลูกน้องหรือผู้ติดตามที่ทำตามคำสั่ง,C2,Society & Government
+577,c2-0578,minutiae,n.,คำนาม,รายละเอียดปลีกย่อยเล็กน้อย,C2,Education & Learning
+578,c2-0579,misanthrope,n.,คำนาม,ผู้เกลียดชังมนุษย์หรือไม่ชอบเข้าสังคม,C2,Personality & Emotions
+579,c2-0580,mischievous,adj.,คำคุณศัพท์,ซุกซน; ชอบก่อกวนเล็ก ๆ น้อย ๆ,C2,People & Relationships
+580,c2-0581,misgiving,n.,คำนาม,ความหวั่นใจ; ความสงสัยหรือกังวล,C2,Personality & Emotions
+581,c2-0582,mishap,n.,คำนาม,เหตุร้ายเล็กน้อย; อุบัติเหตุที่ไม่คาดคิด,C2,Actions & Processes
+582,c2-0583,misnomer,n.,คำนาม,ชื่อเรียกที่ไม่ถูกต้องหรือทำให้เข้าใจผิด,C2,Communication & Language
+583,c2-0584,misogyny,n.,คำนาม,ความเกลียดชังหรืออคติต่อผู้หญิง,C2,Society & Government
